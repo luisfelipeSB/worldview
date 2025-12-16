@@ -1,0 +1,4 @@
+- Affected entities:
+	- Workers
+- Influences:
+	- [[High degree of occupational stress and burnout]]

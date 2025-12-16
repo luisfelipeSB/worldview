@@ -1,0 +1,3 @@
+- Affected entities:
+	- Private Enterprises
+	- Regulatory Agencies

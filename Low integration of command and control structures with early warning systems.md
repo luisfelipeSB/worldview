@@ -1,0 +1,4 @@
+- Affected entities:
+	- Intelligence Agencies
+- Influences:
+	- [[Low efficacy of early warning systems]]

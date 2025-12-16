@@ -1,0 +1,6 @@
+- Contexts:
+	- Large nations with isolated rural regions
+- Affected entities:
+	- Rural Populations
+	- Indigenous Peoples
+	- Isolated Communities

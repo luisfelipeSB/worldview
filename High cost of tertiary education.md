@@ -1,0 +1,7 @@
+- Contexts:
+	- Nations with predominantly market-based higher education systems
+- Affected entities:
+	- Young Adults
+	- The Lower Class
+	- The Lower-Middle Class
+	- Students in Tertiary Education

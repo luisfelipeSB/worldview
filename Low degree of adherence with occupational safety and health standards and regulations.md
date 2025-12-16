@@ -1,0 +1,4 @@
+- Affected entities:
+	- Workers
+- Influences:
+	- High rate of occupational hazards in certain sectors

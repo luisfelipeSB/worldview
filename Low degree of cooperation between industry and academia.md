@@ -1,0 +1,5 @@
+- Affected entities:
+	- Learners
+	- Private Enterprises
+- Influences:
+	- [[Low degree of alignment between curricula and labor market needs (structural unemployment or skills gap)]]

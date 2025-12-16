@@ -1,0 +1,2 @@
+- Affected entities:
+	- The Working Class

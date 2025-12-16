@@ -1,0 +1,4 @@
+- Affected entities:
+	- Workers
+- Influences:
+	- [[Low efficacy of leadership development]]

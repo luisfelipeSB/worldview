@@ -1,0 +1,13 @@
+- ## Problems & Solutions
+	- High rate of market concentration in certain sectors
+	- High complexity of regulatory requirements
+	- Low degree of adherence with industry standards and regulations
+	- Low efficacy of internal controls in large enterprises
+	-
+	- Here break it down into some representative problems for each industry.
+- ## Structure
+	- Industry Taxonomy
+	- [each industry, following the taxonomy]
+- ## Ideas
+	- Loose
+		- Hierarchy of hazard controls

@@ -1,0 +1,2 @@
+- [[High degree of mismanagement in private enterprises]]
+- [[Low adoption of participatory management practices in corporations]]

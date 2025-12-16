@@ -1,0 +1,5 @@
+- Affected entities:
+	- Trade Unions
+	- Private Enterprises
+- Influences:
+	- [[High rate of strike action]]

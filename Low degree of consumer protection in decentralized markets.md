@@ -1,0 +1,4 @@
+- Contexts:
+	- Nations with vast unregulated decentralized finance platforms
+- Affected entities:
+	- Consumers (crypto account owners)

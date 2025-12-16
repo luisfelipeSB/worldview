@@ -1,0 +1,5 @@
+- Affected entities:
+	- Private Enterprises
+	- Regulatory Agencies
+- Influences:
+	- [[High rate of financial statement manipulation]]

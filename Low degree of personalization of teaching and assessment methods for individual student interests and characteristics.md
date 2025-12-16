@@ -1,0 +1,3 @@
+- Affected entities:
+	- Learners
+	- People with Disabilities (learners with special needs)

@@ -1,0 +1,8 @@
+- Contexts:
+	- Large nations with isolated rural regions
+- Affected entities:
+	- Rural Populations
+	- Isolated Communities
+	- Indigenous Peoples
+- Influences:
+	- [[Low accessibility to digital education resources in remote communities]]

@@ -1,0 +1,10 @@
+- Affected entities:
+	- Armed Forces
+	- Intelligence Agencies
+	- Border Control Agencies
+- Influences:
+	- [[Low efficacy of intelligence cycle management]]
+	- [[Low efficacy of an incident command system]]
+	- [[Low degree of combat readiness]]
+	- [[Low resilience of command and control structures]]
+	- [[Low degree of accountability over national security failures]]

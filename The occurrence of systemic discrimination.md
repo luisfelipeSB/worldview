@@ -1,0 +1,5 @@
+- Affected entities:
+	- Minorities
+- Influences:
+	- [[Low degree of inclusion or Low rate of enrolment and retention of learners among socially vulnerable groups]]
+	- [[Low degree of implementation of special education infrastructures]]

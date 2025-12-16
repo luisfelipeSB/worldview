@@ -1,0 +1,4 @@
+- Affected entities:
+	- Citizens (crypto account owners)
+	- Private Enterprises (crypto account owners)
+	- Civil Society Entities (crypto account owners)

@@ -1,0 +1,3 @@
+- Affected entities:
+	- Workers
+- [[Low degree of employee engagement]]

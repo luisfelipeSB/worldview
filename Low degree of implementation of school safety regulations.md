@@ -1,0 +1,5 @@
+- Affected entities:
+	- Learners
+	- Educators
+- Influences:
+	- [[High rate of bullying in learning environments]]

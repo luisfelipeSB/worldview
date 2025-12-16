@@ -1,0 +1,5 @@
+- Affected entities:
+	- Private Enterprises
+- Influences:
+	- [[Low accuracy and reliability of financial reporting]]
+	- [[Low reliability and comparability of non-financial reporting]]

@@ -1,0 +1,6 @@
+- Contexts:
+	- Nations experiencing rapid transformation in the labor market
+	- Nations experiencing population ageing
+- Affected entities:
+	- Adult Learners
+	- The Unemployed

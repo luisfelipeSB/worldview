@@ -1,0 +1,4 @@
+- [[High concentration of risk in centralized governance institutions]]
+- [[Low degree of civic engagement]]
+- [[High degree of political polarization]]
+- [[The occurrence of systemic discrimination]]

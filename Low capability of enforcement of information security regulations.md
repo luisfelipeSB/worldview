@@ -1,0 +1,8 @@
+- Contexts:
+	- Nations experiencing rapid digitalization
+- Affected entities:
+	- Private Enterprises
+	- Governance Bodies
+	- Infrastructural Entities
+- Influences:
+	- [[Low degree of cyber resilience]]

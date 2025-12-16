@@ -1,0 +1,4 @@
+- Affected entities:
+	- Trade Unions
+- Influences:
+	- [[Low degree of union bargaining power]]

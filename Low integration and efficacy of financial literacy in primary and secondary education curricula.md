@@ -1,0 +1,4 @@
+- Affected entities:
+	- Students in Primary/Secondary Education
+- Influences:
+	- [[High barriers to entry for usage of financial instruments]]

@@ -1,0 +1,3 @@
+- [[High degree of mismanagement in education institutions]]
+- [[Low amount of investment in education institutions]]
+- [[High degree of educational inequality]]

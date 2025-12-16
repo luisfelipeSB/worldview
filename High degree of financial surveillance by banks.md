@@ -1,0 +1,5 @@
+- Contexts:
+	- Authoritarian nations
+- Affected entities:
+	- Citizens
+	- Civil Society Entities

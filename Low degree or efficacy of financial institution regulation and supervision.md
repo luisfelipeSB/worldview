@@ -1,0 +1,6 @@
+- Contexts:
+	- Nations that engage in regulatory economics at a low degree
+- Affected entities:
+	- Financial Institutions (banks, financial decentralized autonomous organizations)
+- Influences:
+	- [[Low efficacy of illicit trade and fraud detection and prevention in payment systems]]

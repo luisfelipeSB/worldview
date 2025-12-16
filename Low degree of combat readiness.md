@@ -1,0 +1,4 @@
+- Affected entities:
+	- Armed Forces
+- Influences:
+	- [[Low efficacy of mobilization protocols during national security crises]]

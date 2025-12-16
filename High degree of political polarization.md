@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[Low integration and efficacy of civic education in primary and secondary education curricula]]

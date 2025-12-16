@@ -1,0 +1,3 @@
+- Affected entities:
+	- The Working Class
+	- Private Enterprises

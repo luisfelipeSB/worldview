@@ -1,0 +1,4 @@
+- Affected entities:
+	- Workers
+- Influences:
+	- [[High rate of workplace harassment and discrimination]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Armed Forces
+	- Intelligence Agencies
+	- Border Control Agencies

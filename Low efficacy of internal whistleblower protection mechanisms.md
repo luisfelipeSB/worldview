@@ -1,0 +1,5 @@
+- Affected entities:
+	- Workers
+	- Governance Entities
+	- Economic Entities
+	- Civil Society Entities

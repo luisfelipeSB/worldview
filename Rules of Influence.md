@@ -1,0 +1,4 @@
+- Within each chapter, we *identify* a hierarchy of problems and problem categories. Problem categories may identify their own sets of problems and problem subcategories, recursively.
+- A problem may *influence* any other problem (including itself), or a whole category.
+- For a problem to influence a category, it means that it influences all problems in that category, either directly or indirectly.
+- If a problem encompasses another problem, then the smaller problem influences the larger problem.

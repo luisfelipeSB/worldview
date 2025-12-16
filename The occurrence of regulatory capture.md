@@ -1,0 +1,3 @@
+- Affected entities:
+	- Civil Servants
+	- Executive Agencies

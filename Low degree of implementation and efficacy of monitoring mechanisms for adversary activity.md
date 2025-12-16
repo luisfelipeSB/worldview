@@ -1,0 +1,2 @@
+- Affected entities:
+	- Intelligence Agencies

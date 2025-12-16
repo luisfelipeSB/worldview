@@ -1,0 +1,3 @@
+- Affected entities:
+	- Governance Entities
+	- Civil Society Entities

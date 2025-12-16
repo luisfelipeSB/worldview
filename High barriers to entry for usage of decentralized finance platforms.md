@@ -1,0 +1,4 @@
+- Contexts:
+	- Nations experiencing rapid digitalization
+- Affected entities:
+	- Citizens

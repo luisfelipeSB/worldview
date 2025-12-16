@@ -1,0 +1,7 @@
+- Affected entities:
+	- Education Institutions
+	- Educators
+- Influeces:
+	- [[High degree of occupational stress, burnout, and turnover among educators]]
+	- [[Low degree of cooperation between industry and academia]]
+	- [[Low degree of implementation of school safety regulations]]

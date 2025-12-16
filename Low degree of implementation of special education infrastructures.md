@@ -1,0 +1,4 @@
+- Affected entities:
+	- Socially Vulnerable Groups
+- Influences:
+	- [[Low degree of inclusion or Low rate of enrolment and retention of learners among socially vulnerable groups]]

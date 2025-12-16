@@ -1,0 +1,6 @@
+- Contexts:
+	- Nations with a culture of competitive academic achievement
+- Affected entities:
+	- Learners
+- Influences:
+	- [[High rate of bullying in learning environments]]

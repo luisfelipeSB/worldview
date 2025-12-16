@@ -1,0 +1,5 @@
+- [[Low efficacy of workplace health promotion mechanisms]]
+- [[Low efficacy of conflict resolution mechanisms in workplaces]]
+- [[Low efficacy of internal business communication mechanisms]]
+- [[Low degree of alignment between individual and organizational values]]
+- [[Low degree of worker autonomy]]

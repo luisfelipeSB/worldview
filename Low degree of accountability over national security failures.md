@@ -1,0 +1,6 @@
+- Affected entities:
+	- Armed Forces
+	- Intelligence Agencies
+	- Border Control Agencies
+	- Executive Agencies
+	- The Judiciary

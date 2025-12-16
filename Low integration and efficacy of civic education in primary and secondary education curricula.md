@@ -1,0 +1,4 @@
+- Affected entities:
+	- Students in Primary/Secondary Education
+- Influences:
+	- [[The occurrence of systemic discrimination]]

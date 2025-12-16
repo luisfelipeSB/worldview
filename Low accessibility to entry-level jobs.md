@@ -1,0 +1,2 @@
+- Affected entities:
+	- Entry-Level Workers

@@ -1,0 +1,169 @@
+- Demographic Entities
+  collapsed:: true
+	- General Population Segments
+		- General Public
+		- Citizens
+		- Non-Citizens
+		- Urban Populations
+		- Rural Populations
+		- Indigenous Peoples
+		- Immigrants
+	- Age Groups
+	  collapsed:: true
+		- Infants
+		- Children
+		- Adolescents
+		- Young Adults
+		- Adults
+		- Elders
+	- Households
+		- Single-Parent Families
+		- Nuclear Families
+		- Extended Families
+	- Social Classes
+	  collapsed:: true
+		- The Lower Class
+		- The Lower-Middle Class
+		- The Middle Class
+		- The Middle-Upper Class
+		- The Upper Class
+	- Socially Vulnerable Groups
+		- Minorities
+		  id:: 6920bd5f-235d-4ebd-974e-723a710a2985
+		- People with Disabilities
+		- People with Chronic Conditions
+		- The Homeless
+		- Refugees
+		- Isolated Communities
+- Governance Entities
+	- Governance Bodies
+		- The Legislative
+		- Executive Agencies
+			- Administrative Agencies
+			- Regulatory Agencies
+			- Development Agencies
+			- Independent Bureaus
+		- The Judiciary
+		- Civil Servants
+	- Security Agencies
+		- Police
+		- Armed Forces
+		- Intelligence Agencies
+		- Border Control Agencies
+	- Social Service Institutions
+		- Schools
+		- Universities
+		- Hospitals/Clinics
+		- First Responders
+- Civil Society Entities
+	- Community Organizations
+		- Community Associations
+		- Cooperative Societies
+		- Cultural Organizations
+		- Religious Organizations
+		- Online Communities
+		  collapsed:: true
+			- Digital Platform Users
+			- Content Creators
+			- Influencers
+	- Non-Governmental Organizations
+		- Humanitarian Organizations
+		- Environmental Organizations
+		- Advocacy Groups
+		- Labor Unions
+- Economic Entities
+	- The Unemployed
+	- Workers
+		- Informal Workers
+		- Freelancers
+		- Outsourced Workers
+		- Entry-Level Workers
+		- The Precariat
+		- The Working Class
+		- The Professional-Managerial Class
+	- Trade Unions
+	- Private Enterprises
+		- Small-Medium Scale Private Enterprises
+			- Startups
+			- Micro Enterprises
+			- Small and Medium Enterprises
+		- Large Scale Private Enterprises
+			- Large Enterprises
+			- Multinational Enterprises
+			- Monopolies/Oligopolies
+	- Economic Agents
+		- Consumers
+		- Producers
+		- Borrowers
+	- Financial Institutions
+	- Financial Actors
+		- Shareholders
+		- Retail Investors
+		- Institutional Investors
+		- Creditors/Lenders
+- Infrastructural Entities
+  collapsed:: true
+	- Utility Infrastructure Providers & Systems
+		- Electrical Utility Companies
+		- Electrical Grids
+		- Water Utility Companies
+		- Water Supply Networks
+		- Sewage Networks
+		- Waste Management Companies
+		- Waste Management Systems
+	- Urban Infrastructure Providers & Buildings
+		- Construction Companies
+		- Residential Buildings
+		- Commercial Buildings
+		- Office Buildings
+		- Civil Construction Companies
+		- Public Buildings
+		- Public Spaces
+	- Transport Infrastructure Providers & Systems
+		- Road Authorities
+		- Road Construction Companies
+		- Road Networks
+		- Road Network Operators
+		- Rail Authorities
+		- Rail Construction Companies
+		- Rail Networks
+		- Rail Network Operators
+		- Automotive Manufacturers
+		- Port Authorities
+		- Ports
+		- Airport Authorities
+		- Airports
+		- Postal Service Providers
+	- ICT Infrastructure Providers & Systems
+		- Internet Service Providers
+		- Telecommunications Networks
+		- Network Operators
+		- Cloud Service Providers
+		- Data Centers
+		- Cloud Operators
+		- Peer-to-Peer Networks
+		- Peer-to-Peer Node Operators
+		- Digital Service Platforms
+		- Payment Service Providers
+		- E-Commerce Platforms
+- Academia
+	- Learners
+		- Students in Primary/Secondary Education
+		- Students in Tertiary Education
+		- Vocational Trainees
+		- Adult Learners
+	- Educators
+	- Education Institutions
+	- Knowledge Institutions
+		- Research Institutes
+		- Public Policy Institutes
+		- Learned Societies
+- Vocations
+	- Entrepreneurs
+	- Farmers
+- Environmental Entities
+  collapsed:: true
+	- Ecosystems
+	  collapsed:: true
+		- Local Fauna
+		- Local Flora

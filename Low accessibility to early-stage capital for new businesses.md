@@ -1,0 +1,5 @@
+- Affected entities:
+	- The Professional-Managerial Class
+	- Small-Medium Scale Private Enterprises
+- Influences:
+	- [[High rate of new business failure]]

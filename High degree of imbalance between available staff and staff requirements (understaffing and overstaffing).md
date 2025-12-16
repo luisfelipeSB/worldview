@@ -1,0 +1,4 @@
+- Affected entities:
+	- Private Enterprises
+- Influences:
+	- [[Low amount of education professionals in the labor market]]

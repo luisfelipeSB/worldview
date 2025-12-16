@@ -1,0 +1,4 @@
+- Affected entities:
+	- Workers
+- Influences:
+	- [[Low degree of adherence with occupational safety and health standards and regulations]]

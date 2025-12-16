@@ -1,0 +1,6 @@
+- Contexts:
+	- Nations experiencing rapid digitalization
+- Affected entities:
+	- Citizens
+	- Private Enterprises
+	- Civil Society Entities

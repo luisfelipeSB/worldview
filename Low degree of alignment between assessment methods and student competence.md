@@ -1,0 +1,4 @@
+- Affected entities:
+	- Learners
+- Influences:
+	- [[Low efficacy of pedagogy education]]
