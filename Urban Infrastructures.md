@@ -1,19 +1,9 @@
-- ## Problems & Solutions
-	-
-- ## Structure
-	- The
+## Problems
+	- [[Problems of spatial planning]]
+	- [[Problems of housing and community planning]]
 - ## Ideas
 	- Loose
-		- Expensive and bad housing
-		- Bad walkability
-		- Urban isolation
-		- Bad public spaces
-		- Disconnection with nature
-		-
-		- Far from balanced cities
-		- Chaotic evolution
-		- Lack of national strategy
-		- ---
+	  collapsed:: true
 		- Living Spaces
 		  Residential construction focuses on "highly varied, spacious high-tech multipurpose green buildings". All buildings must adhere to standards for safety, comfort, sustainability, and incentivizing the formation of strong communities.
 		- Smart Buildings: Buildings are typically multipurpose (residences, offices, markets, gyms). They are self-sufficient, with smart systems for energy generation, water collection, and waste management.

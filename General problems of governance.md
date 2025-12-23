@@ -1,4 +1,6 @@
 - [[High concentration of risk in centralized governance institutions]]
-- [[Low degree of civic engagement]]
+- [[Low degree of incentive for civic engagement]]
+- [[Low degree of public trust in government institutions]]
 - [[High degree of political polarization]]
 - [[The occurrence of systemic discrimination]]
+- Institutional resilience, continuity of government!

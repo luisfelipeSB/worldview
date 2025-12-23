@@ -1,0 +1,2 @@
+- Affected entities:
+	- All Entities (to varying degrees)

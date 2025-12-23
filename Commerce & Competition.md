@@ -1,4 +1,5 @@
-- ## Problems, Solutions, and Implementations
+- ## Problems
+	- High concentration of risk in monopolies or oligopolies ?
 	- .
 		- Anti-competitive practices
 	- .

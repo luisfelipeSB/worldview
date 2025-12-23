@@ -1,0 +1,2 @@
+- Affected entities:
+	- Students in Primary/Secondary Education

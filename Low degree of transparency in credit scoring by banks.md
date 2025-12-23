@@ -1,4 +1,2 @@
-- Contexts:
-	- Nations with monopolistic or oligopolistic banking sectors
 - Affected entities:
 	- Borrowers

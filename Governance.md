@@ -1,9 +1,10 @@
-- ## Problems & Solutions
+- ## Problems
 	- [[General problems of governance]]
 - ## Structure
-	- [[The Legislative Power]]
-	- [[The Executive Power]]
-	- [[The Judiciary Power]]
+	- [[Records Management]]
+	- [[The Legislative]]
+	- [[The Executive]]
+	- [[The Judiciary]]
 	- [[Public Security]]
 	- [[National Security]]
 - ## Ideas

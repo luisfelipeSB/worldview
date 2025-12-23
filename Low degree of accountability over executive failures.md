@@ -1,0 +1,5 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low degree of public trust in government institutions]]
+	- [[The occurrence of abuse of discretionary executive powers]]

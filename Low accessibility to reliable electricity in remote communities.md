@@ -1,0 +1,6 @@
+- Affected entities:
+	- Rural Populations
+	- Indigenous Peoples
+	- Isolated Communities
+- Influences:
+	- Low accessibility to broadband Internet in remote communities (the digital divide)

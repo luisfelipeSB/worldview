@@ -1,0 +1,4 @@
+- Affected entities:
+	- Water Utility Companies
+- Influences:
+	- [[Low reliability of water supply networks]]

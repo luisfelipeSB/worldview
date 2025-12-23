@@ -1,4 +1,0 @@
-- ## Problems & Solutions
-	- j
-- ## Ideas
-	- Loose

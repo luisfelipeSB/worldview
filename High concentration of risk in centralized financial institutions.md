@@ -1,6 +1,2 @@
-- Contexts:
-	- Nations reliant on centralized financial institutions
 - Affected entities:
 	- Financial Institutions
-- Influences:
-	- [[Problems of centralized financial technologies]]

@@ -1,0 +1,7 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low degree of demographic or ideological representativeness in legislatures]]
+	- [[Low degree of public participation in legislative processes]]
+	- [[Low degree of adherence to campaign promises by legislators]]
+	- [[Low efficacy of public opinion measurement mechanisms]]

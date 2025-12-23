@@ -1,4 +1,4 @@
-- ## Problems & Solutions
+- ## Problems
 	- [[Low degree and efficacy of mental health awareness and education]]
 	- Get inspired by medical futurist
 - ## Structure

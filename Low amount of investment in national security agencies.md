@@ -3,7 +3,6 @@
 	- Intelligence Agencies
 	- Border Control Agencies
 - Influences:
-	- [[Problems of governance in national security]]
 	- [[Low efficacy of intelligence cycle management]]
 	- [[Low efficacy of an incident command system]]
 	- [[Low degree of combat readiness]]

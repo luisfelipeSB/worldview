@@ -1,0 +1,5 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low degree of civic engagement]]
+	- Low degree of incentive for community engagement

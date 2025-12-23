@@ -2,8 +2,7 @@
 	- [[Education]]
 	- [[Healthcare]]
 	- [[Emergency Services]]
-	- [[Welfare Spending]]
-	- [[Civil Registration]]
+	- [[Social Security]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

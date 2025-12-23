@@ -1,0 +1,4 @@
+- Affected entities:
+	- Marginalized Communities
+- Influences:
+	- [[High degree of economic water scarcity]]

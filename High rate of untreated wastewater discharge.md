@@ -1,0 +1,4 @@
+- Affected entities:
+	- Ecosystems
+- Influences:
+	- [[High degree of contamination of water sources]]

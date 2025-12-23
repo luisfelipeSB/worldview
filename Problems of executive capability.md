@@ -1,0 +1,4 @@
+- [[Low efficacy of the electoral system in selecting qualified government leadership]]
+- [[Low quality of structural organization of executive bodies]]
+- [[Low efficacy, agility, and flexibility of executive processes]]
+- [[Low efficacy of communication of regulatory changes to affected entities]]

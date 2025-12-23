@@ -1,0 +1,5 @@
+- Affected entities:
+	- The Legislative
+- Influences:
+	- [[Low agility of legislative processes]]
+	- [[High rate of legislative gridlock]]

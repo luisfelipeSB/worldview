@@ -1,10 +1,9 @@
-- ## Problems & Solutions
+- ## Problems
 	- [[Problems of national threat intelligence and detection]]
 	- [[Problems of national threat response]]
 	- [[Problems of governance in national security]]
-- ## Structure
-	- The
 - ## Ideas
+  collapsed:: true
 	- Loose
 		- Lack of intel
 		- Lack of weapons

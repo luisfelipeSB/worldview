@@ -1,0 +1,5 @@
+- [[Low transparency of governmental records usage by governance entities and third parties]]
+- [[Low usage and efficacy of usage of governmental records for public administration]]
+- [[Low accessibility to governmental records for legitimate uses]]
+- [[High rate of unauthorized disclosure of governmental records]]
+- [[High rate of unauthorized manipulation of governmental records]]

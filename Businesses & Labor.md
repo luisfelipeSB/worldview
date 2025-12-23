@@ -1,6 +1,6 @@
-- ## Problems & Solutions
+## Problems
 	- [[Problems of business formation and growth]]
-	- [[Problems of corporate governance, ethics, and compliance]]
+	- [[Problems of governance in businesses]]
 	- [[Problems of corporate accounting and finance]]
 	- [[Problems of human capital and talent management]]
 	- [[Problems of organizational culture and employee engagement]]

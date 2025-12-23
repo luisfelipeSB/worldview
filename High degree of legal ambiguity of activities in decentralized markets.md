@@ -1,5 +1,3 @@
-- Contexts:
-	- Nations experiencing rapid digitalization
 - Affected entities:
 	- Private Enterprises (who manage decentralized finance platforms)
 	- Online Communities (who manage decentralized finance platforms)

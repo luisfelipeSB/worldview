@@ -1,3 +1,7 @@
 - Affected entities:
 	- Private Enterprises
 	- Governance Entities
+- Influences:
+	- [[High concentration of risk in centralized governance institutions]]
+	- [[High concentration of risk in centralized financial institutions]]
+	- [[High concentration of risk in centralized critical infrastructures]]

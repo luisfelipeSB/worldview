@@ -1,4 +1,4 @@
-- Contexts:
-	- Nations reliant on centralized governance institutions
 - Affected entities:
-	- Governance Entities (centralized)
+	- Governance Entities
+- Influences:
+	- [[High susceptibility of government officials to corruption]]

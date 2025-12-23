@@ -1,5 +1,7 @@
+- All Entities
+- Most Entities
+- Any Entity
 - Demographic Entities
-  collapsed:: true
 	- General Population Segments
 		- General Public
 		- Citizens
@@ -21,7 +23,6 @@
 		- Nuclear Families
 		- Extended Families
 	- Social Classes
-	  collapsed:: true
 		- The Lower Class
 		- The Lower-Middle Class
 		- The Middle Class
@@ -35,28 +36,35 @@
 		- The Homeless
 		- Refugees
 		- Isolated Communities
+		- Marginalized Communities
+		  collapsed:: true
 - Governance Entities
 	- Governance Bodies
 		- The Legislative
-		- Executive Agencies
-			- Administrative Agencies
-			- Regulatory Agencies
-			- Development Agencies
-			- Independent Bureaus
+		- The Executive
+			- Executive Ministries
+			- Executive Agencies
+				- Administrative Agencies
+				- Regulatory Agencies
+				- Development Agencies
+				- Independent Bureaus
 		- The Judiciary
 		- Civil Servants
 	- Security Agencies
+	  collapsed:: true
 		- Police
 		- Armed Forces
 		- Intelligence Agencies
 		- Border Control Agencies
 	- Social Service Institutions
+	  collapsed:: true
 		- Schools
 		- Universities
 		- Hospitals/Clinics
 		- First Responders
 - Civil Society Entities
 	- Community Organizations
+		- Local Communities
 		- Community Associations
 		- Cooperative Societies
 		- Cultural Organizations
@@ -82,6 +90,7 @@
 		- The Working Class
 		- The Professional-Managerial Class
 	- Trade Unions
+	- Employers
 	- Private Enterprises
 		- Small-Medium Scale Private Enterprises
 			- Startups
@@ -96,14 +105,18 @@
 		- Producers
 		- Borrowers
 	- Financial Institutions
+		- Banks
+		- Central Banks
+		- Stock Exchanges
 	- Financial Actors
 		- Shareholders
 		- Retail Investors
+		- Stockbrokers
 		- Institutional Investors
 		- Creditors/Lenders
 - Infrastructural Entities
-  collapsed:: true
 	- Utility Infrastructure Providers & Systems
+	  collapsed:: true
 		- Electrical Utility Companies
 		- Electrical Grids
 		- Water Utility Companies
@@ -120,6 +133,7 @@
 		- Public Buildings
 		- Public Spaces
 	- Transport Infrastructure Providers & Systems
+	  collapsed:: true
 		- Road Authorities
 		- Road Construction Companies
 		- Road Networks
@@ -135,6 +149,7 @@
 		- Airports
 		- Postal Service Providers
 	- ICT Infrastructure Providers & Systems
+	  collapsed:: true
 		- Internet Service Providers
 		- Telecommunications Networks
 		- Network Operators
@@ -147,6 +162,7 @@
 		- Payment Service Providers
 		- E-Commerce Platforms
 - Academia
+  collapsed:: true
 	- Learners
 		- Students in Primary/Secondary Education
 		- Students in Tertiary Education
@@ -159,11 +175,11 @@
 		- Public Policy Institutes
 		- Learned Societies
 - Vocations
+  collapsed:: true
 	- Entrepreneurs
 	- Farmers
 - Environmental Entities
   collapsed:: true
 	- Ecosystems
-	  collapsed:: true
 		- Local Fauna
 		- Local Flora

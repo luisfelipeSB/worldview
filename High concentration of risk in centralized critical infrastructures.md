@@ -1,4 +1,2 @@
-- Contexts:
-	- Nations with legacy critical infrastructures
 - Affected entities:
-	- Infrastructural Entities (centralized)
+	- Infrastructural Entities

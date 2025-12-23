@@ -1,4 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[Low accessibility to digital financial technology in remote communities]]

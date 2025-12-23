@@ -1,1 +1,2 @@
+- [[High concentration of risk in centralized financial institutions]]
 - [[High degree of economic insecurity in households]]

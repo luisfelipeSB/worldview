@@ -1,8 +1,0 @@
-- [[High barriers to entry for usage of decentralized finance platforms]]
-- [[Low efficacy of validation controls for smart contract correctness]]
-- [[High cost of crypto transaction fees]]
-- [[High volatility of value of crypto assets]]
-- [[High rate of illicit financial transactions in privacy-preserving decentralized finance platforms]]
-- [[Low degree of user privacy in transparent decentralized finance platforms]]
-- [[High degree of legal ambiguity of activities in decentralized markets]]
-- [[Low degree of consumer protection in decentralized markets]]

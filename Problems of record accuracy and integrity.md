@@ -1,0 +1,4 @@
+- [[High concentration of risk of centralized registries]]
+- [[Low efficacy of registry systems]]
+- [[Low durability of record storage media against decay]]
+- [[Low efficacy of access management and data protection controls for governmental records]]

@@ -1,4 +1,4 @@
-- ## Problems & Solutions
+- ## Problems
 	- [[Low efficacy of early warning systems]]
 	- .
 		- Bad dispatch time

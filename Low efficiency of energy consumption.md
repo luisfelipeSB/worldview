@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+	- Private Enterprises
+	- Electrical Utility Companies

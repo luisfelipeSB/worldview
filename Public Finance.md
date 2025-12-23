@@ -1,4 +1,5 @@
-- ## Problems & Solutions
+- ## Problems
+	- [[High concentration of risk in central banks]]
 	- .
 		- Corruptibility (Bribery)
 	- .

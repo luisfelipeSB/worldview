@@ -1,0 +1,3 @@
+- Affected entities:
+	- Urban Populations
+	- Environmental Entities

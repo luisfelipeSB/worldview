@@ -1,2 +1,0 @@
-- ## Problems & Solutions
-	- [[Low efficacy of civil registration systems]]

@@ -2,5 +2,5 @@
 	- Governance Entities
 - Influences:
 	- [[Low integration of command and control structures with early warning systems]]
-	- [[Low degree of implementation and efficacy of standard national security protocols across the government and civil society]]
+	- [[Low degree efficacy of standard national security protocols across the government and civil society]]
 	- [[Low efficacy of interagency coordination protocols during national security crises]]

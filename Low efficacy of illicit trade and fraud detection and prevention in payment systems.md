@@ -1,8 +1,0 @@
-- Contexts:
-	- Nations with high transaction volumes
-	- Nations experiencing rapid digitalization
-- Affected entities:
-	- Consumers
-	- Producers
-- Influences:
-	- [[High rate of illicit financial transactions in privacy-preserving decentralized finance platforms]]

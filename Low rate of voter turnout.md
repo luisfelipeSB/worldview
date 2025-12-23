@@ -1,0 +1,4 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low degree of demographic or ideological representativeness in legislatures]]

@@ -3,4 +3,4 @@
 - Affected entities:
 	- Financial Institutions (banks, financial decentralized autonomous organizations)
 - Influences:
-	- [[Low efficacy of illicit trade and fraud detection and prevention in payment systems]]
+	- [[Low efficacy of illicit and fraudulent trade detection and prevention mechanisms in payment systems]]

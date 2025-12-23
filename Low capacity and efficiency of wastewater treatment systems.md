@@ -1,0 +1,4 @@
+- Affected entities:
+	- Water Utility Companies
+- Influences:
+	- [[High rate of untreated wastewater discharge]]

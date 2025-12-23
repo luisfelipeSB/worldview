@@ -1,2 +1,0 @@
-- Affected entities:
-	- Citizens (account owners)

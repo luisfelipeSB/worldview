@@ -1,0 +1,5 @@
+- Affected Entities:
+	- Executive Agencies
+- Influences:
+	- [[Low capacity of executive bodies to meet policy goals]]
+	- [[Low efficacy of regulatory oversight and enforcement mechanisms]]

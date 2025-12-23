@@ -1,0 +1,5 @@
+- Affected entities:
+	- Ecosystems
+	- Urban Populations
+- Incluences:
+	- [[High degree of environmental pollution]]

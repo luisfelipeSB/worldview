@@ -1,1 +1,1 @@
-- [[High concentration of risk in centralized financial institutions]]
+-

@@ -1,0 +1,6 @@
+- Affected entities:
+	- Governance Entities
+	- Civil Society Entities
+	- Environmental Entities
+- Influences:
+	- [[High degree of educational inequality]]

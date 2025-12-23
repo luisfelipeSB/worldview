@@ -1,0 +1,7 @@
+- [[Low efficacy of the electoral system in selecting qualified government leadership]]
+- [[Low degree of clarity or High degree of interpretative subjectivity of legislation]]
+- [[Low quality of structural organization of law codes]]
+- [[Low efficacy of policy analysis techniques]]
+- [[Low efficacy of consensus mechanisms in legislative processes]]
+- [[Low efficacy of communication of policy changes to affected entities]]
+- [[Low efficacy of anticipatory legislation and long-term policy planning]]

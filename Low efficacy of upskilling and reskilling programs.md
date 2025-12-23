@@ -1,6 +1,6 @@
 - Affected entities:
 	- Adult Learners
 - Influences:
-	- [[Low degree of alignment between workforce skills and labor market demands]]
+	- [[Low degree of alignment between workforce skills and labor market demands (skills gap)]]
 	- [[Low degree of labor mobility across sectors]]
 	- [[Low efficacy of leadership development]]

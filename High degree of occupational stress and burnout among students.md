@@ -1,5 +1,3 @@
-- Contexts:
-	- Nations with a culture of competitive academic achievement
 - Affected entities:
 	- Learners
 - Influences:

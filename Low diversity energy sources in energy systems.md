@@ -1,0 +1,2 @@
+- Affected entities:
+	- Electrical Utility Companies

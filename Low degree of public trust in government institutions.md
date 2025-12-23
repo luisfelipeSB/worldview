@@ -1,0 +1,6 @@
+- Affected entities:
+	- Governance Bodies
+	- Security Agencies
+- Influences:
+	- [[Low rate of voter turnout]]
+	- [[Low degree of civic engagement]]

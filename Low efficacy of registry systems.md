@@ -1,0 +1,10 @@
+- Affected entities:
+	- Citizens
+	- Administrative Agencies
+	- Regulatory Agencies
+- Influences:
+	- [[Low accuracy of governmental records]]
+	- [[Low completeness of governmental records]]
+	- [[Low applicability of governmental records]]
+	- [[Low consistency of governmental records over time]]
+	- [[Low efficiency of data modelling for governmental records]]

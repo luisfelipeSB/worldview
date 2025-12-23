@@ -1,4 +1,0 @@
-- [[Low accessibility to digital financial technology in remote communities]]
-- [[Low efficacy of illicit trade and fraud detection and prevention in payment systems]]
-- [[High barriers to entry for usage of financial instruments]]
-- [[Low interoperability between centralized and decentralized finance platforms]]

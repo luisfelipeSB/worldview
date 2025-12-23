@@ -1,0 +1,3 @@
+- Affected entities:
+	- Urban Populations
+	- Community Organizations

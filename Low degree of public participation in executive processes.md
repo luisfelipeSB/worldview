@@ -1,0 +1,7 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low degree of alignment between executive officials' and the public's interest]]
+	- [[Low degree of transparency in executive processes]]
+	- [[Low degree of public trust in government institutions]]
+	- [[Low degree of civic engagement]]

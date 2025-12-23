@@ -1,0 +1,5 @@
+- Affected entities:
+	- The Executive
+- Influences:
+	- [[Low scalability of capacity of executive agencies]]
+	- [[High degree of imbalance of power distribution between central and regional administrations]]

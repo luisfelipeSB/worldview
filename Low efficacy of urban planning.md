@@ -1,0 +1,8 @@
+- Affected entities:
+	- Urban Populations
+	- Environmental Entities
+- Influences:
+	- [[Low efficacy of zoning strategies]]
+	- [[High rate of uncontrolled urban expansion (urban sprawl)]]
+	- [[Low integration of natural ecosystems within urban structures]]
+	- [[Low resilience of urban areas to environmental stressors]]

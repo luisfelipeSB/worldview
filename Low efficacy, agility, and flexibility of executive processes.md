@@ -1,0 +1,6 @@
+- Affected entities:
+	- The Executive
+- Influences:
+	- [[Low capacity of executive bodies to meet policy goals]]
+	- [[Low adoption of feedback mechanisms in executive action monitoring]]
+	- [[Low agility of executive response to emerging crises and societal needs]]

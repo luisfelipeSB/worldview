@@ -1,10 +1,10 @@
-- ## Problems & Solutions
+- ## Problems
 	- [[General problems of economics]]
-	- [[Problems of governance in economics]]
 - ## Structure
-	- [[Financial Technology]]
+	- [[Financial Systems]]
 	- [[Public Finance]]
 	- [[Businesses & Labor]]
+	- [[Industries]]
 	- [[Commerce & Competition]]
 	- [[Financial Markets & Services]]
 - ## Ideas

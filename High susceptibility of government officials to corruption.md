@@ -1,0 +1,5 @@
+- Affected entities:
+	- Governance Bodies
+- Influences:
+	- [[The occurrence of regulatory capture]]
+	- [[Low degree of impartiality in government action]]

@@ -1,5 +1,3 @@
-- Contexts:
-	- Authoritarian nations
 - Affected entities:
-	- Citizens
-	- Civil Society Entities
+	- Citizens (bank account owners)
+	- Civil Society Entities (bank account owners)

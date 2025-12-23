@@ -1,4 +1,0 @@
-- [[High instability of fractional reserve banking]]
-- [[High cost of bank fees]]
-- [[High degree of financial surveillance by banks]]
-- [[Low degree of transparency in credit scoring by banks]]

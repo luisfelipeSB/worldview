@@ -1,0 +1,5 @@
+- Affected entities:
+	- The Legislative
+- Influences:
+	- [[Low adoption of feedback mechanisms in policy monitoring]]
+	- [[Low quality of justification of legislative output]]

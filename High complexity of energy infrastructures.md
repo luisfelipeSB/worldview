@@ -1,0 +1,5 @@
+- Affected entities:
+	- Electrical Utility Companies
+- Influences:
+	- [[High operational cost of electrical grids]]
+	- [[Low reliability of electrical grids]]

@@ -1,0 +1,5 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low degree of alignment between the legislature's and the public's interest]]
+	- [[Low degree of public trust in government institutions]]

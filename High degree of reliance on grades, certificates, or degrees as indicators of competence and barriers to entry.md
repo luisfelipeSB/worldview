@@ -1,5 +1,3 @@
-- Contexts:
-	- Nations with high-stakes standardized tests
 - Affected entities:
   collapsed:: true
 	- Students in Primary/Secondary Education (who are preparing for tertiary education entrance exams)

@@ -1,7 +1,5 @@
-- ## Problems, Solutions, and Implementations
-	- Define the system first
-- ## Structure
-	- The
+- ## Problems
+	- [[High concentration of risk in centralized stock exchanges]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

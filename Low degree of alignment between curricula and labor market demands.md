@@ -1,0 +1,8 @@
+- Affected entities:
+	- Young Adults
+	- Students in Tertiary Education
+	- Vocational Trainees
+	- Entry-Level Workers
+	- Employers
+- Influences:
+	- [[Low degree of alignment between workforce skills and labor market demands (skills gap)]]

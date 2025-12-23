@@ -1,0 +1,5 @@
+- [[High susceptibility of government officials to corruption]]
+- [[The occurrence of executive overreach into legislative or judicial functions]]
+- [[Low degree of transparency in executive processes]]
+- [[Low degree of accountability over executive failures]]
+- [[High occurrence of conflicts of interest in executive decision-making]]

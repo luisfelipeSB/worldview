@@ -1,0 +1,5 @@
+- Affected entities:
+	- Administrative Agencies
+	- Regulatory Agencies
+- Influences:
+	- [[Low usage and efficacy of usage of governmental records for public administration]]
