@@ -1,4 +1,4 @@
 - Affected entities:
-	- J
+	- Urban Populations
 - Influences:
 	- [[Low efficiency of public transport systems]]

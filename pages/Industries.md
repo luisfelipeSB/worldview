@@ -3,4 +3,4 @@
 - [[Problems of resource extraction industries]]
 - [[Problems of manufacturing industries]]
 - [[Problems of enterprise services industries]]
--
+- [[Problems of consumer services industries]]
