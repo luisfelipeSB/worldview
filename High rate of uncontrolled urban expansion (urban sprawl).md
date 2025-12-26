@@ -4,3 +4,4 @@
 - Influences:
 	- [[Low efficiency of land utilization]]
 	- [[High rate of urban decay]]
+	- [[High degree of spatial inequality]]

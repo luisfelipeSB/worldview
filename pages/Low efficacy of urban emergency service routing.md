@@ -1,0 +1,2 @@
+- Affected Entities:
+	- First Responders

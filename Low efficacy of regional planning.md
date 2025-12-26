@@ -4,4 +4,4 @@
 	- Environmental Entities
 - Influences:
 	- [[Low efficiency of land utilization]]
-	- [[High degree of regional inequality]]
+	- [[High degree of spatial inequality]]

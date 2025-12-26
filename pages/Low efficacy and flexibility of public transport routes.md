@@ -1,0 +1,4 @@
+- Affected entities:
+	- J
+- Influences:
+	- [[Low efficiency of public transport systems]]

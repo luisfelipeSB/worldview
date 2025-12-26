@@ -1,11 +1,12 @@
-- ## Problems
+## Problems
 	- [[General problems of infrastructures]]
 - ## Structure
 	- [[Utilities Infrastructures]]
 	- [[Transport Infrastructures]]
 	- [[Urban Infrastructures]]
-	- [[ICT Infrastructures]]
+	- [[Information Systems]]
 - ## Ideas
+  collapsed:: true
 	- Loose
 		- This section defines infrastructures in Technoland as the foundational facilities and systems that support all human activities. They are the basis for the civilization, enabling a highly automated and comfortable lifestyle in smart homes and cities. These systems facilitate shelter, transport, food and water supply, communication, energy, waste management, and commerce.
 		- Major Features:

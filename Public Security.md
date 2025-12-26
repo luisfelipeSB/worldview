@@ -1,4 +1,4 @@
-- ## Problems, Solutions, and Implementations
+## Problems, Solutions, and Implementations
 	- Corruptibility (Bribery)
 	- Inefficiency
 		- Definition: In this context, we measure efficiency along the following dimensions...
@@ -6,6 +6,7 @@
 	- Police violence
 	- High rate of cyberattacks against public digital services.
 	- critical infra, private digital services
+	- [[High rate of street crime]]
 - ## Structure
 	- The
 - ## Ideas

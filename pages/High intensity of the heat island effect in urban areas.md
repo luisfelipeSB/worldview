@@ -1,0 +1,7 @@
+- Affected entities:
+	- Public Spaces
+	- Urban Populations
+	- Local Fauna
+	- Local Flora
+- Influences:
+	- [[High rate of heat strokes]]

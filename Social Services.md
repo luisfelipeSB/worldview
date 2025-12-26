@@ -1,4 +1,4 @@
-- ## Structure
+## Structure
 	- [[Education]]
 	- [[Healthcare]]
 	- [[Emergency Services]]

@@ -1,4 +1,5 @@
 - Affected entities:
 	- Electrical Utility Companies
+	- Electrical Grids
 - Influences:
 	- [[High rate of electrical grid outages]]

@@ -1,0 +1,7 @@
+- Affected entities:
+	- Public Spaces
+	- Urban Populations
+	- Local Fauna
+	- Local Flora
+- Influences:
+	- [[High intensity of the heat island effect in urban areas]]

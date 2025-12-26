@@ -1,0 +1,4 @@
+- Affected entities:
+	- Water Utility Companies
+- Influences:
+	- [[Low accessibility to potable water and sanitation in marginalized communities]]

@@ -1,13 +1,7 @@
 ## Problems
-	- Problems of intra-city transport
-	- Problems of inter-city transport
-	-
-	- .
-		- Inefficient urban traffic coordination for emergency service vehicles.
-		- Solution: Some system that ensures efficient urban traffic coordination for emergency service vehicles.
-	- .
-		- Inefficiency (so many forms!)
-		- Definition: In this context, we measure efficiency along the following dimensions...
+	- [[General problems of transport]]
+	- [[Problems of urban transport]]
+	- [[Problems of non-urban transport]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

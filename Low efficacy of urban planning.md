@@ -4,5 +4,10 @@
 - Influences:
 	- [[Low efficacy of zoning strategies]]
 	- [[High rate of uncontrolled urban expansion (urban sprawl)]]
-	- [[Low integration of natural ecosystems within urban structures]]
-	- [[Low resilience of urban areas to environmental stressors]]
+	- [[Low efficacy of integration of natural ecosystems within urban structures]]
+	- [[Low resilience of urban infrastructures to environmental stressors]]
+	- [[Low efficacy of urban infrastructure integrity monitoring]]
+	- [[Low efficacy of urban illumination strategies]]
+	- [[Low efficacy of urban ventilation strategies]]
+	- [[Low efficacy of urban noise control strategies]]
+	- [[Low degree of walkability in urban areas]]

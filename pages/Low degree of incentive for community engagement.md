@@ -1,0 +1,5 @@
+- Affected entities:
+	- Urban Populations
+	- Community Organizations
+- Influences:
+	- [[Low degree of community engagement or High degree of social isolation among urban populations]]

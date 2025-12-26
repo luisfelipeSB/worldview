@@ -1,7 +1,6 @@
-- Problems of research and development
-- Problems of logistics
-- Problems of industrial capability ?
-- IT Industry ?
-	- Problems of digital platforms
-	- Problems of artificial intelligence
-- Incapacity to deal with people's demands
+- [[Problems of research and development]]
+- [[Problems of logistics]]
+- [[Problems of resource extraction industries]]
+- [[Problems of manufacturing industries]]
+- [[Problems of enterprise services industries]]
+-

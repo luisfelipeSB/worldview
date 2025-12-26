@@ -1,0 +1,14 @@
+-
+-
+- Low efficacy of technology transfer from academia to industry
+- High cost of research and development for small and medium-sized enterprises
+- Low alignment between research funding and long-term societal needs
+- The occurrence of the reproducibility crisis in scientific research
+- High degree of intellectual property hoarding
+-
+- Low rate of translation of research outputs into commercially viable products
+- High cost and long timelines of research and development activities
+- Low degree of collaboration between academia and industry
+- Low reproducibility and validation of research results
+- High concentration of research funding in narrow domains or incumbents
+- Low availability of skilled research and engineering talent

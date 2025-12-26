@@ -1,0 +1,6 @@
+- Affected entities
+	- Urban Populations
+- Influences:
+	- [[High degree of interference between transport modalities in urban areas]]
+	- [[Low degree of safety for vulnerable road users in urban transport networks]]
+	- [[High degree of reliance on cars for everyday life]]

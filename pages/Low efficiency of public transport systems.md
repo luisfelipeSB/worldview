@@ -1,0 +1,4 @@
+- Affected entities:
+	- J
+- Influences:
+	- [[High trip times for public transport users]]

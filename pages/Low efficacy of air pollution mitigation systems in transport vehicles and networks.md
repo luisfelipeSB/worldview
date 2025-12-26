@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[Low efficacy of mitigation systems for negative externalities of cars]]

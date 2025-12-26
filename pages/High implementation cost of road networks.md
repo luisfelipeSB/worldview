@@ -1,0 +1,4 @@
+- Affected entities:
+	- Development Agencies
+- Influences:
+	- [[High cost of taxes]]

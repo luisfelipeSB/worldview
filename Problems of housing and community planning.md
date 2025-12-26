@@ -1,19 +1,6 @@
-- Low availability of adequate housing
-	- High cost of adequate housing relative to household income
-		- High rate of informal settlements
-		- High rate of homelessness
-	- High rate of residential overcrowding
-- Low availability of temporary shelters
-	- High rate of informal settlements
-	- High rate of homelessness
-- Low quality and diversity of housing
-- Low availability of adequate public spaces ?
-- Low quality and diversity of public spaces
-- Low degree of incentive for community engagement
-	- Low degree of community engagement
-		- Low degree of social cohesion or High degree of social fragmentation
--
--
-- Low degree of social interaction within residential areas
-- High degree of social isolation among urban residents
-- Low quality of shared residential and neighborhood spaces
+- [[Low availability of adequate housing]]
+- [[Low availability of temporary shelters]]
+- [[Low quality and diversity of housing]]
+- [[Low availability of adequate public and community spaces]]
+- [[Low quality and diversity of public and community spaces]]
+- [[Low degree of incentive for community engagement]]

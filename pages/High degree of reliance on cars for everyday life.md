@@ -1,0 +1,5 @@
+- Affected entities:
+	- Urban Populations
+- Influences:
+	- [[Low efficacy of mitigation systems for negative externalities of cars]]
+	- [[High rate of "overweightness" and obesity]]

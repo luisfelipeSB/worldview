@@ -1,0 +1,5 @@
+- Affected entities:
+	- Electrical Utility Companies
+- Influences:
+	- [[Low accessibility to reliable electricity in remote communities]]
+	- [[High cost of electricity for end consumers]]

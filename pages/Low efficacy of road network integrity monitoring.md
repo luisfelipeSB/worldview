@@ -1,0 +1,4 @@
+- Affected entities:
+	- Road Authorities
+- Influences:
+	- [[High cost of taxes]]

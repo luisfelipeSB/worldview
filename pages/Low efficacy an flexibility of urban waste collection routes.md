@@ -1,0 +1,4 @@
+- Affected entities:
+	- Waste Management Companies
+- Influences:
+	- [[Low efficacy of waste collection systems]]

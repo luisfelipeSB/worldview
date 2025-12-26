@@ -1,0 +1,12 @@
+- Affected entities:
+	- Urban Populations
+	- The Lower Class
+	- The Lower-Middle Class
+	- The Middle Class
+	- The Homeless
+	- Refugees
+	- Marginalized Communities
+- Influences:
+	- [[High rate of informal settlements]]
+	- [[High rate of homelessness]]
+	- [[High rate of residential overcrowding]]

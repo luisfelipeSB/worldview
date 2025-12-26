@@ -2,6 +2,7 @@
 - Most Entities
 - Any Entity
 - Demographic Entities
+  collapsed:: true
 	- General Population Segments
 		- General Public
 		- Citizens
@@ -39,6 +40,7 @@
 		- Marginalized Communities
 		  collapsed:: true
 - Governance Entities
+  collapsed:: true
 	- Governance Bodies
 		- The Legislative
 		- The Executive
@@ -57,12 +59,12 @@
 		- Intelligence Agencies
 		- Border Control Agencies
 	- Social Service Institutions
-	  collapsed:: true
 		- Schools
 		- Universities
 		- Hospitals/Clinics
 		- First Responders
 - Civil Society Entities
+  collapsed:: true
 	- Community Organizations
 		- Local Communities
 		- Community Associations
@@ -80,6 +82,7 @@
 		- Advocacy Groups
 		- Labor Unions
 - Economic Entities
+  collapsed:: true
 	- The Unemployed
 	- Workers
 		- Informal Workers
@@ -125,6 +128,7 @@
 		- Waste Management Companies
 		- Waste Management Systems
 	- Urban Infrastructure Providers & Buildings
+	  collapsed:: true
 		- Construction Companies
 		- Residential Buildings
 		- Commercial Buildings
@@ -133,7 +137,6 @@
 		- Public Buildings
 		- Public Spaces
 	- Transport Infrastructure Providers & Systems
-	  collapsed:: true
 		- Road Authorities
 		- Road Construction Companies
 		- Road Networks
@@ -148,8 +151,8 @@
 		- Airport Authorities
 		- Airports
 		- Postal Service Providers
+		- Public Transport Companies
 	- ICT Infrastructure Providers & Systems
-	  collapsed:: true
 		- Internet Service Providers
 		- Telecommunications Networks
 		- Network Operators
@@ -175,11 +178,10 @@
 		- Public Policy Institutes
 		- Learned Societies
 - Vocations
-  collapsed:: true
 	- Entrepreneurs
 	- Farmers
+	- Couriers
 - Environmental Entities
-  collapsed:: true
 	- Ecosystems
 		- Local Fauna
 		- Local Flora

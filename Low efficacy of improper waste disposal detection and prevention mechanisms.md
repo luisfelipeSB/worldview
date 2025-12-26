@@ -1,2 +1,4 @@
 - Affected entities:
 	- Waste Management Companies
+- Influences:
+	-

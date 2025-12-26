@@ -1,0 +1,14 @@
+- Affected entities:
+	- Electrical Grids
+	- Water Supply Networks
+	- Sewage Networks
+	- Residential Buildings
+	- Commercial Buildings
+	- Office Buildings
+	- Public Buildings
+	- Public Spaces
+	- Road Networks
+	- Ports
+	- Airports
+	- Telecommunications Networks
+	- Data Centers
