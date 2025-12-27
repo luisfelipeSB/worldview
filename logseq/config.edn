@@ -299,7 +299,7 @@
  ;;  :charge-range    600}   ; Default value: 600
 
  ;; Favorites to list on the left sidebar
- :favorites []
+ :favorites ["High degree of imbalance between available staff and staff requirements (understaffing and overstaffing)" "Entities"]
 
  ;; Set flashcards interval.
  ;; Expected value:
@@ -422,4 +422,6 @@
  :feature/enable-journals? false
  :feature/enable-whiteboards? false
  :feature/enable-flashcards? false
- :default-home {:page "Contents"}}
+ :default-home {:page "Contents"}
+ :graph/forcesettings {:link-dist 180
+ :charge-strength -900}}

@@ -1,4 +1,5 @@
 - Affected entities:
-	- Private Enterprises
+	- Employers
 - Influences:
 	- [[Low amount of education professionals in the labor market]]
+	- [[Low amount of first responders]]

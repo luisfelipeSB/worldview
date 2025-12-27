@@ -1,0 +1,5 @@
+- Affected entities:
+	- Administrative Agencies
+	- First Responders
+- Influences:
+	- [[Low efficacy of early warning systems]]

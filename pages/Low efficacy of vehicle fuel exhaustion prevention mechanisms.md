@@ -1,0 +1,4 @@
+- Affected entities:
+	- Most Entities
+- Influences:
+	- [[High rate of vehicle fuel exhaustion in long-distance transport networks]]

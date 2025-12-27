@@ -1,2 +1,2 @@
 - Affected entities:
-	- J
+	- Citizens

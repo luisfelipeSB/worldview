@@ -1,0 +1,4 @@
+- Affected entities:
+	- Any Entity
+- Influences:
+	- [[Low emergency service success rate]]

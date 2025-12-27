@@ -1,4 +1,4 @@
 - Affected entities:
-	- J
+	- General Public
 - Influences:
-	- [[High trip times for public transport users]]
+	- [[High trip times for public transport passengers]]

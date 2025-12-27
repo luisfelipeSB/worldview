@@ -1,5 +1,4 @@
 - Affected entities:
 	- Urban Populations
 - Influences:
-	- [[High trip times for public transport users]]
 	- [[Low efficiency of public transport systems]]

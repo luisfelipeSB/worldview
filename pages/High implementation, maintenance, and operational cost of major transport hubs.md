@@ -1,0 +1,14 @@
+- Affected entities:
+	- Road Authorities
+	- Bus Stations
+	- Rail Authorities
+	- Train Stations
+	- Metro Stations
+	- Tram Stations
+	- Port Authorities
+	- Ports
+	- Airport Authorities
+	- Airports
+- Influences:
+	- [[High ticket cost of long-distance transport for passengers]]
+	- [[High cost of taxes]]

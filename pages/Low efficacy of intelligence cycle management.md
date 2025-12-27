@@ -4,5 +4,5 @@
 	- [[Low efficacy of intelligence gathering]]
 	- [[Low degree of intelligence sharing between public and private, national and international intelligence agencies]]
 	- [[Low efficacy of intelligence analysis and assessment]]
-	- [[Low degree of implementation and efficacy of monitoring mechanisms for adversary activity]]
+	- [[Low efficacy of monitoring mechanisms for adversary activity]]
 	- [[Low capability of attribution of adversary activity]]

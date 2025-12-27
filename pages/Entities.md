@@ -40,7 +40,6 @@
 		- Marginalized Communities
 		  collapsed:: true
 - Governance Entities
-  collapsed:: true
 	- Governance Bodies
 		- The Legislative
 		- The Executive
@@ -64,7 +63,6 @@
 		- Hospitals/Clinics
 		- First Responders
 - Civil Society Entities
-  collapsed:: true
 	- Community Organizations
 		- Local Communities
 		- Community Associations
@@ -82,7 +80,6 @@
 		- Advocacy Groups
 		- Labor Unions
 - Economic Entities
-  collapsed:: true
 	- The Unemployed
 	- Workers
 		- Informal Workers
@@ -118,6 +115,7 @@
 		- Institutional Investors
 		- Creditors/Lenders
 - Infrastructural Entities
+  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies
@@ -137,14 +135,19 @@
 		- Public Buildings
 		- Public Spaces
 	- Transport Infrastructure Providers & Systems
+	  collapsed:: true
 		- Road Authorities
 		- Road Construction Companies
 		- Road Networks
 		- Road Network Operators
+		- Bus Stations
 		- Rail Authorities
 		- Rail Construction Companies
 		- Rail Networks
 		- Rail Network Operators
+		- Train Stations
+		- Metro Stations
+		- Tram Stations
 		- Automotive Manufacturers
 		- Port Authorities
 		- Ports
@@ -153,6 +156,7 @@
 		- Postal Service Providers
 		- Public Transport Companies
 	- ICT Infrastructure Providers & Systems
+	  collapsed:: true
 		- Internet Service Providers
 		- Telecommunications Networks
 		- Network Operators
@@ -178,10 +182,12 @@
 		- Public Policy Institutes
 		- Learned Societies
 - Vocations
+  collapsed:: true
 	- Entrepreneurs
 	- Farmers
 	- Couriers
 - Environmental Entities
+  collapsed:: true
 	- Ecosystems
 		- Local Fauna
 		- Local Flora

@@ -5,4 +5,4 @@
 	- [[Low quality of physical learning environments]]
 	- [[Low accessibility to school counseling services]]
 	- [[High degree of occupational stress, burnout, and turnover among educators]]
-	- [[Low degree of implementation of school safety regulations]]
+	- [[Low degree of adherence to school safety regulations]]

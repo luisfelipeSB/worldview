@@ -1,0 +1,4 @@
+- Affected entities:
+	- Administrative Agencies
+- Influences:
+	- [[High cost of taxes]]

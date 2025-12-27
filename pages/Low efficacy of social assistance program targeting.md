@@ -1,0 +1,5 @@
+- Affected entities:
+	- Socially Vulnerable Groups
+	- Administrative Agencies
+- Influences:
+	- [[High rate of non-take-up among eligible social assistance beneficiaries]]

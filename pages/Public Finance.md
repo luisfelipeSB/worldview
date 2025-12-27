@@ -1,6 +1,7 @@
 ## Problems
 	- [[High concentration of risk in central banks]]
 	- [[High cost of taxes]]
+	- [[Low efficiency of government spending]]
 	- .
 		- Corruptibility (Bribery)
 	- .

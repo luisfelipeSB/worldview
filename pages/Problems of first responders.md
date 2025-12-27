@@ -1,0 +1,6 @@
+- [[Low amount of first responders]]
+- [[High response time of first responders]]
+- [[Low efficacy of first responder training and education]]
+- [[Low efficacy of coordination protocols among first responders]]
+- [[Low quality of first responder gear]]
+- [[High degree of inequality of emergency services across regions]]

@@ -1,14 +1,11 @@
-- ## Problems, Solutions, and Implementations
-	- .
-		- Governments just steal from people, basically
-	- .
-		- Lack of individual control
-	-
-- ## Structure
-	- The
+## Problems
+	- [[Problems of social security]]
+	- [[Problems of social assistance]]
 - ## Ideas
 	- Loose
 	  collapsed:: true
+		- Governments just steal from people, basically
+		- Lack of individual control
 		- Social security & assistance
 		  Início - seg-social.pt
 		- Social Security

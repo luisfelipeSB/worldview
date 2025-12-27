@@ -1,0 +1,13 @@
+- Affected entities:
+	- Road Authorities
+	- Bus Stations
+	- Rail Authorities
+	- Train Stations
+	- Metro Stations
+	- Tram Stations
+	- Port Authorities
+	- Ports
+	- Airport Authorities
+	- Airports
+- Influences:
+	- [[Low efficiency of government spending]]

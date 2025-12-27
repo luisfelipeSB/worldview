@@ -1,0 +1,5 @@
+- Affected entities:
+	- Public Transport Companies
+- Influences:
+	- [[High ticket cost of public transport for passengers]]
+	- [[High cost of taxes]]

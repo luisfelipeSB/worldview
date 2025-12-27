@@ -1,8 +1,8 @@
 ## Structure
 	- [[Education]]
 	- [[Healthcare]]
+	- [[Welfare Services]]
 	- [[Emergency Services]]
-	- [[Social Security]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

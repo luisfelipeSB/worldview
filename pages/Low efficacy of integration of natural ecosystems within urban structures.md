@@ -2,4 +2,4 @@
 	- Urban Populations
 	- Environmental Entities
 - Influences:
-	- [[Low accessibility to urban parks]]
+	- [[Low accessibility to parks in urban areas]]

@@ -1,2 +1,2 @@
 - Affected entities:
-	- Private Enterprises
+	- Employers

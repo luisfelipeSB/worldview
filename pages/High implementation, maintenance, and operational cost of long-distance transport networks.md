@@ -1,0 +1,21 @@
+- Affected entities:
+	- Road Authorities
+	- Road Construction Companies
+	- Road Networks
+	- Road Network Operators
+	- Bus Stations
+	- Rail Authorities
+	- Rail Construction Companies
+	- Rail Networks
+	- Rail Network Operators
+	- Train Stations
+	- Metro Stations
+	- Tram Stations
+	- Automotive Manufacturers
+	- Port Authorities
+	- Ports
+	- Airport Authorities
+	- Airports
+- Influences:
+	- [[High ticket cost of long-distance transport for passengers]]
+	- [[High cost of taxes]]

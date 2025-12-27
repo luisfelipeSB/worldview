@@ -1,11 +1,6 @@
 ## Problems
-	- [[Low efficacy of early warning systems]]
-	- .
-		- Bad dispatch time
-	- .
-		- Insufficient resources (we're never ready -- or are we?)
-- ## Structure
-	- The
+	- [[Problems of disaster management]]
+	- [[Problems of first responders]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

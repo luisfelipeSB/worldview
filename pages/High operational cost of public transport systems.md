@@ -1,4 +1,0 @@
-- Affected entities:
-	- Public Transport Companies
-- Influences:
-	- [[High ticket cost for public transport users]]

@@ -1,7 +1,0 @@
-- Affected entities:
-	- Urban Populations
-- Influences:
-	- [[Low efficacy an flexibility of urban waste collection routes]]
-	- [[Low efficacy of urban emergency service routing]]
-	- [[Low efficacy of urban logistic transport routing]]
-	- [[Low efficacy of urban courier service routing]]

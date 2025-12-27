@@ -1,4 +1,5 @@
 - Affected entities:
 	- Workers
 - Influences:
-	- High rate of occupational hazards in certain sectors
+	- [[High rate of occupational injury among first responders]]
+	- [[High rate of occupational injury among construction workers]]

@@ -1,22 +1,8 @@
-- High ticket cost for inter-city public transport ...
--
-- High cost of passenger transport between cities
-- Low frequency of transport connections between secondary urban centers
-- High rate of logistical bottlenecks at major transport hubs
-- Low reliability of long-haul rail infrastructure
-- High rate of empty-running in road freight transport
-- Low accessibility to public transport in rural communities
-- The occurrence of cascading delays in air transport networks
-- Low degree of interoperability between national and regional transport control systems
-- High vulnerability of critical transport infrastructure to extreme weather events
-- High complexity of customs and border control processes for freight
--
-- High rate of accidents in inter-city transport systems
-- Low reliability of inter-city passenger transport schedules
-- Low reliability of inter-city freight and mail delivery
-- High transit time variability in inter-city transport corridors
-- Low efficiency of long-distance freight transport
-- High rate of bottlenecks at inter-city transport hubs
-- Low resilience of inter-city transport networks to environmental disruptions
--
-- Wildlife crossings
+- [[Low efficacy and flexibility of long-distance transport routes]]
+- [[Low reliability of long-distance transport schedules]]
+- [[High implementation, maintenance, and operational cost of long-distance transport networks]]
+- [[High implementation, maintenance, and operational cost of major transport hubs]]
+- [[High rate of logistical bottlenecks at major transport hubs]]
+- [[Low efficacy of vehicle fuel exhaustion prevention mechanisms]]
+- [[Low accessibility to public transport in remote communities]]
+- [[Low efficacy of wildlife crossings in long-distance transport networks]]

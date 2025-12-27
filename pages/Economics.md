@@ -3,8 +3,8 @@
 - ## Structure
 	- [[Financial Systems]]
 	- [[Public Finance]]
-	- [[Businesses & Labor]]
 	- [[Industries]]
+	- [[Businesses & Labor]]
 	- [[Commerce & Competition]]
 	- [[Financial Markets & Services]]
 - ## Ideas

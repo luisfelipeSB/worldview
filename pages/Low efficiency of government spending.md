@@ -1,0 +1,4 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- ui

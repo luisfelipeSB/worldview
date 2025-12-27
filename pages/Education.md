@@ -1,4 +1,4 @@
-- ## Problems
+## Problems
 	- [[Problems of education access and equity]]
 	- [[Problems of education infrastructures]]
 	- [[Problems of curricular relevance and adaptability]]
@@ -6,9 +6,6 @@
 	- [[Problems of academic progression and credentialing systems]]
 	- [[Problems of learner and educator well-being]]
 	- [[Problems of governance in education]]
-	-
-- ## Structure
-	- The
 - ## Ideas
 	- Loose
 		- Developing interest isn't worked on enough

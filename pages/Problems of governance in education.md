@@ -1,4 +1,4 @@
 - [[High degree of mismanagement in education institutions]]
 - [[Low amount of investment in education institutions]]
-- [[High degree of educational inequality]]
+- [[High degree of inequality of education across regions]]
 - [[Low degree of incentive for education in alignment with labor market demand]]
