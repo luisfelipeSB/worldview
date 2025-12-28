@@ -4,3 +4,6 @@
 - [[High degree of political polarization]]
 - [[The occurrence of systemic discrimination]]
 - Institutional resilience, continuity of government!
+- Legitimacy! Unify these
+	- [[Problems of legislative legitimacy]]
+	- [[Problems of executive legitimacy]]

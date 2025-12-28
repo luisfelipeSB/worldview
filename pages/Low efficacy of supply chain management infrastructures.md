@@ -1,0 +1,9 @@
+- Affected entities:
+	- Producers
+	- Supply Chains
+- Influences:
+	- [[Low efficacy of supply chain monitoring mechanisms]]
+	- [[Low discoverability of suppliers]]
+	- [[Low efficacy of cost estimation mechanisms]]
+	- [[Low efficacy of inventory control mechanisms]]
+	- [[Low efficacy of sales operations mechanisms]]

@@ -40,6 +40,7 @@
 		- Marginalized Communities
 		  collapsed:: true
 - Governance Entities
+  collapsed:: true
 	- Governance Bodies
 		- The Legislative
 		- The Executive
@@ -100,10 +101,11 @@
 			- Large Enterprises
 			- Multinational Enterprises
 			- Monopolies/Oligopolies
-	- Economic Agents
+	- Industrial Actors
 		- Consumers
 		- Producers
-		- Borrowers
+		- Suppliers
+		- Supply Chains
 	- Financial Institutions
 		- Banks
 		- Central Banks
@@ -114,8 +116,8 @@
 		- Stockbrokers
 		- Institutional Investors
 		- Creditors/Lenders
+		- Borrowers
 - Infrastructural Entities
-  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies

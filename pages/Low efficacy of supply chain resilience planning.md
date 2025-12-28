@@ -1,0 +1,6 @@
+- Affected entities:
+	- Producers
+	- Supply Chains
+- Influences:
+	- [[Low resilience of supply chains to crises and disasters]]
+	- [[The occurrence of single points of failure in supply chains]]

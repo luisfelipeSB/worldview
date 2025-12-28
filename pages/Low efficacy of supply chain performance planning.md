@@ -1,0 +1,7 @@
+- Affected entities:
+	- Producers
+	- Supply Chains
+- Influences:
+	- [[High cost of freight transport]]
+	- [[Low efficiency of freight transport routing]]
+	- [[Low average load factor in freight transport]]

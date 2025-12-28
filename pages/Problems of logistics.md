@@ -1,14 +1,4 @@
--
--
-- High vulnerability of supply chains to geopolitical and environmental shocks
-- Low visibility and transparency across multi-tier supply chains
-- High cost and inefficiency of last-mile delivery
-- Low utilization rates of freight transport capacity (empty running)
-- High rate of spoilage and waste in cold chain logistics
--
-- High cost of goods transportation and distribution
-- Low reliability and predictability of supply chains
-- High rate of logistics disruptions due to single points of failure
-- Low degree of interoperability between logistics information systems
-- Low efficiency of last-mile delivery
-- High rate of inventory loss, spoilage, or damage in transit
+- [[Low diversity of suppliers]]
+- [[Low efficacy of supply chain management]]
+- [[Low efficacy of supply chain management infrastructures]]
+- [[Low interoperability between supply chain management systems]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Urban Populations
+- Influences:
+	- [[Low efficiency of public transport systems]]

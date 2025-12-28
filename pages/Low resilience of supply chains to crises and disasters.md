@@ -1,0 +1,5 @@
+- Affected entities:
+	- Producers
+	- Supply Chains
+- Influences:
+	- [[Low reliability of supply chains]]

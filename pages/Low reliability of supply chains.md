@@ -1,0 +1,6 @@
+- Affected entities:
+	- Producers
+	- Supply Chains
+	- Consumers
+- Influences:
+	- [[High rate of supply chain disruptions]]

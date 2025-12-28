@@ -57,7 +57,6 @@
 			  collapsed:: true
 				- All entities (to varying degrees)
 	- Problems of information security
-	  collapsed:: true
 		- [[Low degree of cyber resilience]]
 		- Low adoption of defense in depth and zero trust principles in information technology architectures
 		  collapsed:: true
@@ -132,36 +131,32 @@
 			  collapsed:: true
 				- [[Low degree of cyber resilience]]
 	- Problems of cloud computing
-	  collapsed:: true
 		- High rate of cloud service outages
 		  id:: 69261429-6cfd-48a2-b0ee-e8400836cbeb
-		  collapsed:: true
 			- Affected entities:
-			  collapsed:: true
 				- Private Enterprises (who rely on cloud infrastructures)
 				- Governance Entities (who rely on cloud infrastructures)
 		- High degree of market concentration in cloud providers
 		  id:: 69259019-15a6-42b5-9e2b-3dd928a366c3
-		  collapsed:: true
 			- Affected entities:
-			  collapsed:: true
 				- Large Enterprises
 				- Governance Entities
 			- Influences:
-			  collapsed:: true
 				- High rate of Internet service outages
 		- High degree of reliance on foreign cloud providers
-		  collapsed:: true
 			- Affected entities:
-			  collapsed:: true
 				- Private Enterprises
 				- Governance Entities
-		- Low redundancy of customer deployments and data in cloud infrastructures
-		  collapsed:: true
+		- Low redundancy of data and systems in cloud infrastructures
 			- Affected entities:
-			  collapsed:: true
-				- Private Enterprises (who rely on cloud infrastructures)
-				- Governance Entities (who rely on cloud infrastructures)
+				- Cloud Service Providers
+			- Influences:
+				- The occurrence of single points of failure in cloud infrastructures
+		- The occurrence of single points of failure in cloud infrastructures
+			- Affected entities:
+				- Cloud Service Providers
+			- Influences:
+				- High rate of cloud service outages
 	- Problems of fog and edge computing
 	  collapsed:: true
 		- Low efficacy of physical security controls for fog and edge nodes

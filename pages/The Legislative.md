@@ -1,5 +1,4 @@
-- ## Problems
-	- [[Problems of legislative legitimacy]]
+## Problems
 	- [[Problems of legislative integrity]]
 	- [[Problems of legislative capability]]
 - ## Ideas

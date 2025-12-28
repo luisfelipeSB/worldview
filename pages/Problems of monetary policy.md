@@ -1,0 +1,21 @@
+-
+-
+- High volatility of inflation rates
+- Persistent deviation of inflation from stated targets
+- Low efficacy of monetary policy transmission mechanisms
+- High degree of information asymmetry between monetary authorities and the public
+- Low credibility of monetary policy commitments
+- High degree of political interference in monetary policy decisions
+- High volatility of exchange rates
+- Low stability of the domestic currency
+- High rate of asset price inflation disconnected from real economic output
+- Low accessibility to credit for productive economic actors
+- High concentration of credit allocation in non-productive or speculative activities
+- Low transparency of central bank balance sheets and interventions
+-
+- High volatility of the domestic currency's purchasing power
+- Low degree of independence of the central monetary authority
+- Low transparency of monetary policy decision-making
+- Low efficacy of monetary transmission mechanisms
+- High susceptibility of the financial system to systemic shocks
+- The occurrence of competitive currency devaluations

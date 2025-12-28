@@ -1,4 +1,4 @@
 - [[High degree of mismanagement in disaster management agencies]]
 - [[Low amount of investment in disaster management systems]]
-- [[Low resilience of supply chains to disasters]]
-- [[Low resilience of critical infrastructures to disasters]]
+- [[Low resilience of supply chains to crises and disasters]]
+- [[Low resilience of critical infrastructures to crises and disasters]]

@@ -1,5 +1,6 @@
 - Affected entities:
 	- Employers
 - Influences:
-	- [[Low amount of education professionals in the labor market]]
+	- [[Low amount of educators]]
 	- [[Low amount of first responders]]
+	- [[Low amount of researchers and engineers]]

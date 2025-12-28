@@ -1,0 +1,4 @@
+- Affected entities:
+	- Citizens
+- Influences:
+	- [[Low diversity of research and development investment across knowledge domains]]

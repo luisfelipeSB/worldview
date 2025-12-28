@@ -1,4 +1,8 @@
 ## Problems, Solutions, and Implementations
+	- Problems of public threat intelligence and detection
+	- Problems of public threat response
+	- Problems of governance in national security
+	-
 	- Corruptibility (Bribery)
 	- Inefficiency
 		- Definition: In this context, we measure efficiency along the following dimensions...

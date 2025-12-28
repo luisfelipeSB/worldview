@@ -4,5 +4,5 @@
 	- Citizens
 - Influences:
 	- [[Low degree of public participation in executive processes]]
-- [[Low degree of adherence to campaign promises by executive officials]]
-- [[Low efficacy of public opinion measurement mechanisms]]
+	- [[Low degree of adherence to campaign promises by executive officials]]
+	- [[Low efficacy of public opinion measurement mechanisms]]

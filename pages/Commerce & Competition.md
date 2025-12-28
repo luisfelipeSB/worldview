@@ -1,13 +1,8 @@
-- ## Problems
+## Problems
 	- High concentration of risk in monopolies or oligopolies ?
-	- .
-		- Anti-competitive practices
-	- .
-		- Illicit commerce
-	- .
-		- Waste
-- ## Structure
-	- The
+	- Anti-competitive practices
+	- Illicit commerce
+	- Waste
 - ## Ideas
   collapsed:: true
 	- Loose

@@ -1,11 +1,6 @@
-- ## Problems, Solutions, and Implementations
-	- .
-		- Corruptibility (Bribery)
-	- .
-		- Inefficiency
-		- Definition: In this context, we measure efficiency along the following dimensions...
-- ## Structure
-	- The
+## Problems
+	- Problems of judiciary integrity
+	- Problems of judiciary legitimacy
 - ## Ideas
 	- Loose
 	  collapsed:: true

@@ -1,5 +1,6 @@
 - [[Low efficacy and flexibility of public transport routes]]
 - [[Low reliability of public transport schedules]]
+- [[Low average occupancy rate of public transport vehicles]]
 - [[High implementation, maintenance, and operational cost of public transport systems]]
 - [[Low integration of transport modalities in public transport systems]]
 - [[Low availability of micromobility transport options in urban areas]]

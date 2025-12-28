@@ -1,0 +1,4 @@
+- Affected entities:
+	- Private Enterprises
+- Influences:
+	- [[Low logistic efficiency]]

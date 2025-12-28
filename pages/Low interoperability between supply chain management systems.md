@@ -1,0 +1,4 @@
+- Affected entities:
+	- Producers
+- Influences:
+	- [[Low degree of end-to-end transparency of supply chains]]
