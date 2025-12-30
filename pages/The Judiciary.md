@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of judiciary capability]]
 - ## Ideas
 	- Loose

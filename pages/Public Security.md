@@ -1,4 +1,4 @@
-## Problems, Solutions, and Implementations
+- ## Problems, Solutions, and Implementations
 	- Problems of public threat intelligence and detection
 	- Problems of public threat response
 	- Problems of governance in national security

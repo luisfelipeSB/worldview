@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of legislative capability]]
 - ## Ideas
 	- Loose

@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of fiscal policy]]
 	- [[Problems of monetary policy]]
 	-

@@ -1,4 +1,3 @@
-- [[Vision]]
 - [[Governance]]
 - [[Economics]]
 - [[Infrastructures]]

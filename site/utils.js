@@ -55,7 +55,7 @@ function renderMarkdown(md) {
   }
 }
 
-function linkifyWikilinks(containerEl) {
+function linkifyReferences(containerEl) {
   if (!containerEl) return;
   
   const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT);

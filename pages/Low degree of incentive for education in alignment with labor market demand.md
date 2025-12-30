@@ -1,6 +1,6 @@
 - Affected entities:
 	- Learners
-	- Entry-Level Employees
+	- Entry-Level Workers
 	- Private Enterprises
 - Influences:
 	- [[Low degree of alignment between workforce skills and labor market demands (skills gap)]]

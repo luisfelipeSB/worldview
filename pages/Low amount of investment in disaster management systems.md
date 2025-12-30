@@ -2,5 +2,4 @@
 	- Administrative Agencies
 - Influences:
 	- [[Low availability of disaster management infrastructures]]
-	- [[Low efficacy of first responder training and education]]
 	-

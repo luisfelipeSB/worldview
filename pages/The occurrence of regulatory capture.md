@@ -3,5 +3,4 @@
 	- The Legislative
 	- Executive Agencies
 - Influences:
-	- [[Low degree of alignment between the legislature's and the public's interest]]
 	- (executive counterpart)

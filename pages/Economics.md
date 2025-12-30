@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[General problems of economics]]
 - ## Structure
 	- [[Financial Systems]]

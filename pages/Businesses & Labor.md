@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of business formation and growth]]
 	- [[Problems of governance in businesses]]
 	- [[Problems of corporate accounting and finance]]

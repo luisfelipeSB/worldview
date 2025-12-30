@@ -34,5 +34,4 @@
 -
 - The occurrence of pro-cyclical fiscal policies
 -
-- [[High cost of taxes]]
 -

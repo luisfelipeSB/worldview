@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- High concentration of risk in monopolies or oligopolies ?
 	- Anti-competitive practices
 	- Illicit commerce

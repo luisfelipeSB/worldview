@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- Problems of Internet infrastructures
 	  collapsed:: true
 		- Low accessibility to broadband Internet in remote communities (the digital divide)

@@ -1,5 +1,4 @@
 - Affected entities:
 	- Citizens
 - Influences:
-	- [[Low degree of alignment between the legislature's and the public's interest]]
 	- [[Low efficacy of problem identification mechanisms]]

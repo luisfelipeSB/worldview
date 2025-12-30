@@ -47,6 +47,11 @@ async function main() {
   for (const n of nodes) {
     n.x = n.tx;
     n.y = n.ty;
+    // Pin README node to the center
+    if (n.id === "README") {
+      n.fx = n.tx;
+      n.fy = n.ty;
+    }
   }
 
   const g = svg.append("g");
@@ -439,7 +444,7 @@ async function main() {
         .filter(Boolean)
         .join("");
       parentReferencesEl.innerHTML = `<ul><li>Influenced by:<ul>${parentList}</ul></li></ul>`;
-      linkifyWikilinks(parentReferencesEl);
+      linkifyReferences(parentReferencesEl);
       parentReferencesEl.classList.add("visible");
     } else {
       parentReferencesEl.innerHTML = "";
@@ -447,7 +452,7 @@ async function main() {
     }
     
     noteContentEl.innerHTML = renderMarkdown(node.content);
-    linkifyWikilinks(noteContentEl);
+    linkifyReferences(noteContentEl);
     appEl.classList.add("pane-open");
 
     updateFilterEffects();

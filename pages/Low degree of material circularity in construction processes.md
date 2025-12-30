@@ -1,2 +1,2 @@
-- Influences:
-	- [[High environmental impact of construction]]
+- Affected entities:
+	- Construction Companies

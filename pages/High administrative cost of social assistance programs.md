@@ -1,4 +1,3 @@
 - Affected entities:
 	- Socially Vulnerable Groups
 - Influences:
-	- [[High cost of taxes]]
