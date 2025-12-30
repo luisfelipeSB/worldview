@@ -1,26 +1,38 @@
 -
 -
+- High complexity of tax codes
+- High complexity of the tax regulatory framework
+-
+- High rate of tax avoidance and evasion
+-
 - Low predictability of government revenue streams
 - High volatility of tax revenues relative to economic cycles
-- Low progressivity or misalignment of the tax burden across income and wealth brackets
-- High rate of tax avoidance and evasion
-- High complexity of the tax code
+-
 - Low transparency of public revenue sources
-- High rigidity of public expenditure structures
-- Low efficacy of public spending in achieving stated policy objectives
-- High degree of misallocation of public funds
-- High rate of budget overruns in public projects
 - Low transparency and timeliness of public expenditure reporting
 - High degree of off-budget or opaque fiscal activities
+- Low transparency in public financial management
+-
+- High rigidity of public expenditure structures
+-
+- [[Low efficiency of government spending]]
+- Low efficiency of public expenditure
+- Low efficacy of public spending in achieving stated policy objectives
+- High degree of misallocation of public funds
+-
+- High rate of budget overruns in public projects
+-
 - High public debt growth relative to fiscal capacity
+- High burden of sovereign debt servicing
 - Low sustainability of long-term fiscal commitments (pensions, healthcare, social security)
 -
-- High complexity of the tax regulatory framework
-- High rate of tax evasion and avoidance
+- Low progressivity or misalignment of the tax burden across income and wealth brackets
 - Low degree of progressivity in the tax system
-- Low efficiency of public expenditure
+-
 - Low alignment of public expenditure with societal needs
 - High rate of malpractice in public procurement processes
-- Low transparency in public financial management
-- High burden of sovereign debt servicing
+-
 - The occurrence of pro-cyclical fiscal policies
+-
+- [[High cost of taxes]]
+-

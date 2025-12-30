@@ -1,0 +1,6 @@
+- [[Low amount of construction workers]]
+- [[High cost of construction materials and equipment]]
+- [[Low degree of automation and process optimization in construction processes]]
+- [[Low efficacy of construction planning]]
+- [[High cost of maintenance and retrofitting for legacy construction projects]]
+- [[High rate of legal disputes between construction project stakeholders]]

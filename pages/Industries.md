@@ -2,5 +2,9 @@
 - [[Problems of logistics]]
 - [[Problems of resource extraction industries]]
 - [[Problems of manufacturing industries]]
+- [[Problems of construction industries]]
+- Problems of agricultural industries
+- Problems of pharmaceutical industries
 - [[Problems of enterprise services industries]]
 - [[Problems of consumer services industries]]
+- Problems of media and entertainment industries

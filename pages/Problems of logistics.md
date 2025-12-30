@@ -1,4 +1,5 @@
+- [[Low amount of logisticians]]
 - [[Low diversity of suppliers]]
 - [[Low efficacy of supply chain management]]
-- [[Low efficacy of supply chain management infrastructures]]
+- [[Low quality of supply chain infrastructures]]
 - [[Low interoperability between supply chain management systems]]

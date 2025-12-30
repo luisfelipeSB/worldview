@@ -1,0 +1,3 @@
+- Affected entities:
+	- Construction Companies
+	- Construction Workers

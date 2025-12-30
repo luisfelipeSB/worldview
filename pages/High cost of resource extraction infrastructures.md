@@ -1,0 +1,4 @@
+- Affected entities:
+	- Resource Extraction Companies
+- Influences:
+	- [[Low quality of resource extraction infrastrucures]]

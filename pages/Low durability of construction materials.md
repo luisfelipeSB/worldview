@@ -1,0 +1,4 @@
+- Affected entities:
+	- Construction Projects
+- Influences:
+	- [[The occurrence of structural failures in construction projects]]

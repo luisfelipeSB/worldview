@@ -4,3 +4,7 @@
 	- [[Low amount of educators]]
 	- [[Low amount of first responders]]
 	- [[Low amount of researchers and engineers]]
+	- [[Low amount of logisticians]]
+	- [[Low amount of extraction industry workers]]
+	- [[Low amount of factory workers]]
+	- [[Low amount of construction workers]]

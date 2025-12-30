@@ -1,0 +1,4 @@
+- Affected entities:
+	- Construction Companies
+- Influences:
+	- [[Low degree of adherence to building codes]]

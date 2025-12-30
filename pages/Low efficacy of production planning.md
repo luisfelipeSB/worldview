@@ -1,0 +1,6 @@
+- Affected entities:
+	- Construction Companies
+- Influences:
+	- [[Low efficiency of manufacturing processes]]
+	- [[Low efficacy of mitigation systems for negative externalities of manufacturing processes]]
+	- [[Low scalability and adaptability of manufacturing processes to changing demands]]

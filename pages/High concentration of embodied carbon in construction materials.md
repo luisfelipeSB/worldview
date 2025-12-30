@@ -1,0 +1,4 @@
+- Affected entities:
+	- Urban Populations
+	- Rural Populations
+	- Ecosystems

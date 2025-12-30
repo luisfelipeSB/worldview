@@ -3,6 +3,6 @@
 - [[Low degree of alignment between research and development investment and societal needs]]
 - [[High cost and low speed of research and development activities]]
 - Low efficacy of research validation mechanisms
-- High degree of media bias in coverage of research
 - High degree of patent hoarding
 - High degree of patent evergreening
+- High degree of media bias in coverage of research

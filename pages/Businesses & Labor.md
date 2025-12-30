@@ -9,6 +9,7 @@
 	- The
 - ## Ideas
 	- Loose
+	  collapsed:: true
 		- Shady business practices
 		- Occupational safety
 		- Inconsistent tooling

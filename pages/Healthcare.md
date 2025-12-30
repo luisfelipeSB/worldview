@@ -3,6 +3,7 @@
 	- [[High rate of "overweightness" and obesity]]
 	- [[Low degree and efficacy of mental health awareness and education]]
 	- Get inspired by medical futurist
+	- [[Problems of governance in healthcare]]
 - ## Structure
 	- The
 - ## Ideas

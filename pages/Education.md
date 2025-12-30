@@ -8,6 +8,7 @@
 	- [[Problems of governance in education]]
 - ## Ideas
 	- Loose
+	  collapsed:: true
 		- Developing interest isn't worked on enough
 		- Lack of student interest (no system to address this)
 		- Inconsistency in teaching quality

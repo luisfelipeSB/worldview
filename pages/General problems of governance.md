@@ -1,9 +1,9 @@
+- [[Problems of government legitimacy]]
+- [[Problems of government integrity]]
 - [[High concentration of risk in centralized governance institutions]]
 - [[Low degree of incentive for civic engagement]]
-- [[Low degree of public trust in government institutions]]
+- [[Low public trust in government institutions]]
 - [[High degree of political polarization]]
 - [[The occurrence of systemic discrimination]]
 - Institutional resilience, continuity of government!
-- Legitimacy! Unify these
-	- [[Problems of legislative legitimacy]]
-	- [[Problems of executive legitimacy]]
+- Also, low transparency in government contracting

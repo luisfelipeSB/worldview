@@ -57,6 +57,7 @@
 			  collapsed:: true
 				- All entities (to varying degrees)
 	- Problems of information security
+	  collapsed:: true
 		- [[Low degree of cyber resilience]]
 		- Low adoption of defense in depth and zero trust principles in information technology architectures
 		  collapsed:: true
@@ -131,6 +132,7 @@
 			  collapsed:: true
 				- [[Low degree of cyber resilience]]
 	- Problems of cloud computing
+	  collapsed:: true
 		- High rate of cloud service outages
 		  id:: 69261429-6cfd-48a2-b0ee-e8400836cbeb
 			- Affected entities:
@@ -219,7 +221,6 @@
 			  collapsed:: true
 				- Online Communities (who use this technology)
 	- Problems of the environmental impact of ICT infrastructures
-	  collapsed:: true
 		- High rate of energy consumption by data centers
 		  collapsed:: true
 			- Affected entities:

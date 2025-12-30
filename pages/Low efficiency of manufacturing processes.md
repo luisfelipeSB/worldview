@@ -1,0 +1,6 @@
+- Affected entities:
+	- Manufacturing Companies
+- Influences:
+	- [[High consumption of time and resources in manufacturing processes]]
+	- [[High rate of product defects in manufacturing processes]]
+	- [[Low degree of material circularity in manufacturing processes]]

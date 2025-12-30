@@ -1,5 +1,4 @@
 ## Problems
-	- [[Problems of executive integrity]]
 	- [[Problems of executive capability]]
 - ## Ideas
   collapsed:: true

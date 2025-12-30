@@ -3,3 +3,4 @@
 - [[Low efficacy of internal business communication mechanisms]]
 - [[Low degree of alignment between individual and organizational values]]
 - [[Low degree of worker autonomy]]
+- [[High degree of resistance to change in organizations]]

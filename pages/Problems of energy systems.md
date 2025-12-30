@@ -10,3 +10,5 @@
 - [[High vulnerability of energy infrastructures to extreme weather events]]
 - [[High vulnerability of energy infrastructures to extreme load variability]]
 - [[High vulnerability of energy infrastructures to kinetic and cyber attacks]]
+-
+- ENERGY MARKET

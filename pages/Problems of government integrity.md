@@ -1,0 +1,5 @@
+- [[High susceptibility of government officials to corruption]]
+- [[The occurrence of encroachment between branches of government]]
+- [[Low degree of transparency in public governance processes]]
+- [[Low degree of accountability over public governance failures]]
+- [[High occurrence of conflicts of interest in government decision-making]]

@@ -1,3 +1,2 @@
 - Affected entities:
-	- Private Enterprises
-	- Development Agencies
+	- R&D Labs

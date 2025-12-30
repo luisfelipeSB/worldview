@@ -1,0 +1,4 @@
+- Affected entities:
+	- Ecosystems
+- Influences:
+	- [[High environmental impact of construction]]

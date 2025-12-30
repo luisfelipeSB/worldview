@@ -1,6 +1,5 @@
 ## Problems
-	- Problems of judiciary integrity
-	- Problems of judiciary legitimacy
+	- [[Problems of judiciary capability]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

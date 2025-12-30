@@ -1,0 +1,8 @@
+- Affected entities:
+	- Construction Companies
+- Influences:
+	- [[Low efficiency of construction processes]]
+	- [[Low efficacy of mitigation systems for negative externalities of construction processes]]
+	- [[Low scalability and adaptability of construction processes to changing demands]]
+	- [[Low efficacy of construction project outcome estimation mechanisms]]
+	- [[Low efficacy of building information modeling]]

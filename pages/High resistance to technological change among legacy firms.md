@@ -1,0 +1,3 @@
+- Influences:
+	- Low adoption of modern methods of construction (e.g., modular, off-site prefabrication, BIM) and architecture design patterns
+		- Low energy efficiency of newly constructed buildings relative to optimal standards - low quality of new buildings

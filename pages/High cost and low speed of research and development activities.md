@@ -1,6 +1,4 @@
 - Affected entities:
-	- Private Enterprises
-	- Development Agencies
+	- R&D Labs
 - Influences:
-	- [[Low diversity of research and development investment across knowledge domains]]
-	- [[Low rate of conversion of research and development output into commercially viable products and services]]
+	- [[Low amount of research and development activities]]

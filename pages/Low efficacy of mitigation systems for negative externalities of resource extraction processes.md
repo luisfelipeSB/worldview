@@ -1,0 +1,6 @@
+- Affected entities:
+	- Resource Extraction Companies
+- Influences:
+	- [[High rate of environmental degradation of resource extraction processes]]
+	- [[High rate of occupational injury among miners]]
+	- [[High rate of occupational injury among loggers]]

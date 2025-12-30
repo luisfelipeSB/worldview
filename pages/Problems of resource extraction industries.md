@@ -1,14 +1,5 @@
--
--
-- High rate of environmental degradation in extraction zones
-- The occurrence of conflict over resource ownership and land rights
-- High rate of occupational health and safety hazards in mining operations
-- Low efficacy of land rehabilitation post-extraction
-- High reliance on finite non-renewable resources
--
-- High environmental impact of resource extraction activities
-- Low efficiency of resource extraction processes
-- High volatility of resource supply and pricing
-- Low degree of transparency in resource ownership and extraction practices
-- High rate of workplace accidents and occupational hazards
-- Low rate of resource recovery and reuse
+- [[Low amount of extraction industry workers]]
+- [[High cost of resource extraction infrastructures]]
+- [[Low efficacy of environmental remediation systems]]
+- [[High degree of legal ambiguity of resource ownership and usage rights]]
+- [[High degree of reliance on critically depleting natural resources]]

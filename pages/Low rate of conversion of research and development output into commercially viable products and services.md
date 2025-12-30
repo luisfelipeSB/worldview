@@ -1,3 +1,5 @@
 - Affected entities:
 	- Private Enterprises
 	- Development Agencies
+- Influences:
+	- [[High technological gap relative to advanced countries]]

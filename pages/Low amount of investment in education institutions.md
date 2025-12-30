@@ -2,7 +2,7 @@
 	- Education Institutions
 - Influences:
 	- [[Low efficacy of pedagogy education]]
-	- [[Low quality of physical learning environments]]
+	- [[Low quality of physical education infrastructures]]
 	- [[Low accessibility to school counseling services]]
 	- [[High degree of occupational stress, burnout, and turnover among educators]]
 	- [[Low degree of adherence to school safety regulations]]

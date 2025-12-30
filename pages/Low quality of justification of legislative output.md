@@ -1,6 +1,6 @@
 - Affected entities:
 	- Citizens
 - Influences:
-	- [[Low degree of public trust in government institutions]]
+	- [[Low public trust in government institutions]]
 	- [[Low efficacy of consensus mechanisms in legislative processes]]
 	- [[Low degree of clarity or High degree of interpretative subjectivity of legislation]]

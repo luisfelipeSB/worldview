@@ -1,0 +1,5 @@
+- Affected entities:
+	- Construction Companies
+- Influences:
+	- [[High consumption of time and resources in construction processes]]
+	- [[Low degree of material circularity in construction processes]]

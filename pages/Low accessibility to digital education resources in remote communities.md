@@ -1,6 +1,3 @@
-- Contexts:
-	- Nations with legacy education infrastructures
-	- Nations experiencing rapid digitalization
 - Affected entities:
 	- Rural Populations
 	- Isolated Communities

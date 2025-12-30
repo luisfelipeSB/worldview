@@ -1,0 +1,3 @@
+- Affected entities:
+	- Learners
+	- Educators

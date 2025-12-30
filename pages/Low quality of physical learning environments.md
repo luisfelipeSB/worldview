@@ -1,4 +1,0 @@
-- Affected entities:
-	- Students in Primary/Secondary Education
-	- Students in Tertiary Education
-	- Educators

@@ -2,9 +2,7 @@
 	- [[Problems of fiscal policy]]
 	- [[Problems of monetary policy]]
 	-
-	- [[High concentration of risk in central banks]]
-	- [[High cost of taxes]]
-	- [[Low efficiency of government spending]]
+	-
 	- Corruptibility (Bribery)
 	- Inefficiency
 		- Definition: In this context, we measure efficiency along the following dimensions...

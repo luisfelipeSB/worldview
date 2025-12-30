@@ -2,4 +2,4 @@
 	- Governance Entities
 	- Civil Society Entities
 - Influences:
-	- [[Low degree of public trust in government institutions]]
+	- [[Low public trust in government institutions]]

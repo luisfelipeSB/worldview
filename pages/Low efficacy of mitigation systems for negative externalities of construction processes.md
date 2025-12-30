@@ -1,0 +1,8 @@
+- Influences:
+	- [[High rate of waste and pollutant generation in construction materials manufacturing processes]]
+	- [[High rate of waste and pollutant generation in construction processes]]
+	- [[High degree of noise pollution of construction processes]]
+	- [[High exposure of construction workers to harsh working conditions]]
+	- [[Low degree of material circularity in construction processes]]
+	- [[High concentration of embodied carbon in construction materials]]
+	- [[Low efficacy of environmental protection around construction project sites]]

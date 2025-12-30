@@ -40,7 +40,6 @@
 		- Marginalized Communities
 		  collapsed:: true
 - Governance Entities
-  collapsed:: true
 	- Governance Bodies
 		- The Legislative
 		- The Executive
@@ -64,6 +63,7 @@
 		- Hospitals/Clinics
 		- First Responders
 - Civil Society Entities
+  collapsed:: true
 	- Community Organizations
 		- Local Communities
 		- Community Associations
@@ -81,8 +81,10 @@
 		- Advocacy Groups
 		- Labor Unions
 - Economic Entities
+  collapsed:: true
 	- The Unemployed
 	- Workers
+	  collapsed:: true
 		- Informal Workers
 		- Freelancers
 		- Outsourced Workers
@@ -93,6 +95,7 @@
 	- Trade Unions
 	- Employers
 	- Private Enterprises
+	  collapsed:: true
 		- Small-Medium Scale Private Enterprises
 			- Startups
 			- Micro Enterprises
@@ -102,10 +105,13 @@
 			- Multinational Enterprises
 			- Monopolies/Oligopolies
 	- Industrial Actors
+		- R&D Labs
 		- Consumers
 		- Producers
 		- Suppliers
 		- Supply Chains
+		- Resource Extraction Companies
+		- Manufacturing Companies
 	- Financial Institutions
 		- Banks
 		- Central Banks
@@ -128,8 +134,8 @@
 		- Waste Management Companies
 		- Waste Management Systems
 	- Urban Infrastructure Providers & Buildings
-	  collapsed:: true
 		- Construction Companies
+		- Construction Projects
 		- Residential Buildings
 		- Commercial Buildings
 		- Office Buildings
@@ -183,13 +189,20 @@
 		- Research Institutes
 		- Public Policy Institutes
 		- Learned Societies
-- Vocations
+- Healthcare
   collapsed:: true
+	- Healthcare Institutions
+	- Healthcare Workers
+- Vocations
 	- Entrepreneurs
 	- Farmers
+	- Miners
+	- Loggers
+	- Extraction Industry Workers
+	- Factory Workers
+	- Construction Workers
 	- Couriers
 - Environmental Entities
-  collapsed:: true
 	- Ecosystems
 		- Local Fauna
 		- Local Flora

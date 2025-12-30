@@ -1,0 +1,4 @@
+- Affected entities:
+	- Producers
+	- Supply Chains
+	- Consumers

@@ -19,3 +19,5 @@
 - Low efficacy of monetary transmission mechanisms
 - High susceptibility of the financial system to systemic shocks
 - The occurrence of competitive currency devaluations
+-
+- [[High concentration of risk in central banks]]

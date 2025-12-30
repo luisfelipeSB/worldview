@@ -1,14 +1,5 @@
--
--
-- High rate of industrial waste generation and pollution
-- Low degree of material circularity in production processes
-- High energy intensity of industrial heating and processing
-- The occurrence of planned obsolescence in product design
-- Low adaptability of production lines to customized or fluctuating demand
--
-- High cost of capital-intensive manufacturing infrastructure
-- Low flexibility of manufacturing systems to adapt to demand changes
-- Low degree of automation and process optimization in legacy facilities
-- High rate of production defects and waste
-- Low resilience of manufacturing supply chains to disruptions
-- High energy and water consumption in manufacturing processes
+- [[Low amount of factory workers]]
+- [[High cost of manufacturing infrastructures]]
+- [[Low efficacy of production planning]]
+- [[The occurrence of planned obsolescence in product design]]
+- [[Low degree of automation and process optimization in legacy manufacturing facilities]]

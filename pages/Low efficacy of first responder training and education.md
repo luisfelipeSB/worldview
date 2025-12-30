@@ -1,6 +1,0 @@
-- Affected entities:
-	- First Responders
-- Influences:
-	- [[High degree of occupational stress, burnout, and turnover among first responders]]
-	- [[High rate of occupational injury among first responders]]
-	- [[Low emergency service success rate]]

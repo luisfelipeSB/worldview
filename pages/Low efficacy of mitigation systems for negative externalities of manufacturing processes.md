@@ -1,0 +1,7 @@
+- Affected entities:
+	- Manufacturing Companies
+- Influences:
+	- [[High rate of industrial waste and pollutant generation in manufacturing processes]]
+	- [[High degree of noise pollution in manufacturing processes]]
+	- [[High exposure of factory workers to harsh working conditions]]
+	- [[Low degree of material circularity in manufacturing processes]]

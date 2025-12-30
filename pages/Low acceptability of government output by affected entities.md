@@ -1,0 +1,4 @@
+- Affected entities:
+	- All Entities
+- Influences:
+	- [[Low public trust in government institutions]]

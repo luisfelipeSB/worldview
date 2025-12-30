@@ -1,0 +1,4 @@
+- Affected entities:
+	- Construction Companies
+- Influences:
+	- [[Low efficiency of construction processes]]

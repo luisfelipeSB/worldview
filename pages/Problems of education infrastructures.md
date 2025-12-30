@@ -1,3 +1,2 @@
-- [[Low quality of physical learning environments]]
+- [[Low quality of education infrastructures]]
 - [[High disparity in education infrastructure quality between regions]]
-- [[Low accessibility to digital education resources in remote communities]]

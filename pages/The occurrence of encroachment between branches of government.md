@@ -1,0 +1,4 @@
+- Affected entities:
+	- Governance Bodies
+- Influences:
+	- [[Low degree of separation of powers]]
