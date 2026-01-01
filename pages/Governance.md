@@ -1,12 +1,10 @@
-- ## Problems
-	- [[General problems of governance]]
-- ## Structure
-	- [[Records Management]]
-	- [[The Legislative]]
-	- [[The Executive]]
-	- [[The Judiciary]]
-	- [[Public Security]]
-	- [[National Security]]
+- [[General problems of governance]]
+- [[Records Management]]
+- [[The Legislative]]
+- [[The Executive]]
+- [[The Judiciary]]
+- [[Public Security]]
+- [[National Security]]
 - ## Ideas
   collapsed:: true
 	- Loose

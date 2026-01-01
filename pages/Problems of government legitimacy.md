@@ -1,2 +1,0 @@
-- [[Low rate of voter turnout]]
-- [[Low degree of alignment between government officials' and the public's interest]]

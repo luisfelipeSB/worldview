@@ -1,3 +1,4 @@
 - [[Low accessibility to digital financial technology in remote communities]]
 - [[Low interoperability between centralized and decentralized finance platforms]]
 - [[Low efficacy of illicit and fraudulent trade detection and prevention mechanisms in payment systems]]
+- High susceptibility of the financial system to systemic shocks

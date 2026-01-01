@@ -1,8 +1,8 @@
-- ## Problems
-	- High concentration of risk in monopolies or oligopolies ?
-	- Anti-competitive practices
-	- Illicit commerce
-	- Waste
+## Problems
+	- [[Problems of market structure and concentration]]
+	- [[Problems of anti-competitive practices]]
+	- [[Problems of consumer exploitation]]
+	- [[Problems of informal and ilicit commerce]]
 - ## Ideas
   collapsed:: true
 	- Loose

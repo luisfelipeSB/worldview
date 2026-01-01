@@ -1,4 +1,4 @@
-- ## Problems
+## Problems
 	- Low resilience of digital platforms to cyberattacks
 		- Contexts:
 			- Nations with low cybersecurity maturity
@@ -27,6 +27,7 @@
 			- Solution: Some system that gives users precise insight about the finality of the collection of their data.
 		- Lack of proof that digital services process user data in accordance with the communicated privacy policy.
 			- Solution: Some system that provides proof that digital services process user data in accordance with the communicated privacy policy.
+	- Truthiness
 - ## Structure
 	- The
 - ## Ideas

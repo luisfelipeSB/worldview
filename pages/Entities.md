@@ -4,6 +4,7 @@
 - Demographic Entities
   collapsed:: true
 	- General Population Segments
+	  collapsed:: true
 		- General Public
 		- Citizens
 		- Non-Citizens
@@ -20,6 +21,7 @@
 		- Adults
 		- Elders
 	- Households
+	  collapsed:: true
 		- Single-Parent Families
 		- Nuclear Families
 		- Extended Families
@@ -40,6 +42,7 @@
 		- Marginalized Communities
 		  collapsed:: true
 - Governance Entities
+  collapsed:: true
 	- Governance Bodies
 		- The Legislative
 		- The Executive
@@ -81,7 +84,6 @@
 		- Advocacy Groups
 		- Labor Unions
 - Economic Entities
-  collapsed:: true
 	- The Unemployed
 	- Workers
 	  collapsed:: true
@@ -105,6 +107,7 @@
 			- Multinational Enterprises
 			- Monopolies/Oligopolies
 	- Industrial Actors
+	  collapsed:: true
 		- R&D Labs
 		- Consumers
 		- Producers
@@ -124,6 +127,7 @@
 		- Creditors/Lenders
 		- Borrowers
 - Infrastructural Entities
+  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies
@@ -194,6 +198,7 @@
 	- Healthcare Institutions
 	- Healthcare Workers
 - Vocations
+  collapsed:: true
 	- Entrepreneurs
 	- Farmers
 	- Miners
@@ -203,6 +208,7 @@
 	- Construction Workers
 	- Couriers
 - Environmental Entities
+  collapsed:: true
 	- Ecosystems
 		- Local Fauna
 		- Local Flora

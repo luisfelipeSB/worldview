@@ -1,4 +1,3 @@
 - Affected entities:
 	- Citizens
-- Influences:
-	- ui
+	- Private Enterprises

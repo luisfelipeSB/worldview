@@ -1,0 +1,4 @@
+- Affected entities:
+	- Governance Entities
+	- Citizens
+	- Private Enterprises

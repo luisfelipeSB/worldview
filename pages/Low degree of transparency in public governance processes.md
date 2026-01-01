@@ -1,4 +1,5 @@
 - Affected entities:
 	- Citizens
 - Influences:
+	- [[High susceptibility of government officials to corruption]]
 	- [[Low public trust in government institutions]]

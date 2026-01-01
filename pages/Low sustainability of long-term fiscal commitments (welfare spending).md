@@ -1,0 +1,3 @@
+- Affected entities:
+	- Citizens
+	- Socially Vulnerable Groups

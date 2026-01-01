@@ -1,0 +1,36 @@
+-
+-
+- High cost of management fees relative to active fund performance
+- Low transparency of underlying asset allocation in complex investment vehicles
+- The occurrence of greenwashing in environmental, social, and governance (ESG) investment products
+- High degree of conflict of interest in order routing and trade execution (payment for order flow)
+- Low scalability of personalized portfolio management for low-net-worth investors
+- High reliance on short-term performance metrics over long-term value creation
+- High complexity and ambiguity of coverage exclusions in policy contracts
+- Low rate of timely claim settlement during large-scale catastrophic events
+- High cost of premiums for assets located in climate-vulnerable regions (insurance retreat)
+- The occurrence of adverse selection in voluntary insurance markets
+- Low degree of data privacy in usage-based insurance models (telematics)
+- High fragmentation of regulatory requirements across different jurisdictions
+- High degree of conflict of interest in the issuer-pays credit rating model
+- Low responsiveness of credit ratings to rapidly changing issuer financial health
+- High concentration of market power among major credit rating agencies
+- Low accuracy and transparency of alternative data scoring models
+- Low independence of external auditors from client management influence
+- High complexity of financial reporting standards for small and medium enterprises
+- The occurrence of creative accounting practices to obscure true financial health
+- Low efficacy of fraud detection during standard financial audits
+- Low degree of regulatory oversight regarding financial advice provided by social media influencers
+- High variability in the quality of advice due to fragmented certification standards
+- The occurrence of commission-driven product recommendations prioritizing advisor compensation
+-
+- Low transparency of pricing and risk in investment products (funds, derivatives, structured products)
+- High degree of incentive misalignment in asset management and advisory services
+- Low fiduciary accountability of financial advisors and intermediaries
+- High complexity of insurance and risk-transfer products relative to customer understanding
+- Low portability of financial products across service providers
+- High degree of lock-in to proprietary platforms and custodial services
+- Low interoperability between custody, clearing, and settlement service providers
+- High operational fragility of market infrastructure service providers (exchanges, clearinghouses, custodians)
+- Low accessibility of investment and risk-management services for small institutions and individuals
+- High exposure of non-bank financial services to cyber, operational, and technology risks

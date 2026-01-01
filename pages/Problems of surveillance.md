@@ -1,0 +1,15 @@
+-
+- High degree of indiscriminate mass surveillance
+- Low transparency of state intelligence gathering operations
+- High rate of unauthorized access to collected surveillance data
+- Low efficacy of oversight regarding surveillance warrants and authorizations
+- The occurrence of scope creep in surveillance technologies
+- Low efficacy of data protection standards for state-held biometric databases
+-
+- Low coverage of public spaces by surveillance systems
+- Low efficacy of surveillance systems in detecting criminal activity
+- Low integration of surveillance data across agencies
+- High risk of privacy violations from surveillance operations
+- Low transparency and oversight of surveillance programs
+- High reliance on private surveillance providers
+- Low adoption of data protection and encryption standards in surveillance systems

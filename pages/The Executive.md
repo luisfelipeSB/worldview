@@ -1,5 +1,4 @@
-- ## Problems
-	- [[Problems of executive capability]]
+- [[Problems of executive capability]]
 - ## Ideas
   collapsed:: true
 	- Loose

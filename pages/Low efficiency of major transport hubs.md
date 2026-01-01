@@ -10,4 +10,4 @@
 	- Airport Authorities
 	- Airports
 - Influences:
-	- [[Low efficiency of government spending]]
+	- [[Low efficiency of government expenditure]]

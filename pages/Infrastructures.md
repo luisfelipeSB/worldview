@@ -1,10 +1,8 @@
-- ## Problems
-	- [[General problems of infrastructures]]
-- ## Structure
-	- [[Utilities Infrastructures]]
-	- [[Transport Infrastructures]]
-	- [[Urban Infrastructures]]
-	- [[Information Systems]]
+- [[General problems of infrastructures]]
+- [[Utilities Infrastructures]]
+- [[Transport Infrastructures]]
+- [[Urban Infrastructures]]
+- [[Information Systems]]
 - ## Ideas
   collapsed:: true
 	- Loose

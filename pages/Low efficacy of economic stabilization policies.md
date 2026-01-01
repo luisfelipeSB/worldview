@@ -1,0 +1,5 @@
+- Affected entities:
+	- Citizens
+	- Private Enterprises
+	- Financial Institutions
+	- Financial Actors

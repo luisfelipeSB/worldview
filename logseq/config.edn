@@ -299,7 +299,7 @@
  ;;  :charge-range    600}   ; Default value: 600
 
  ;; Favorites to list on the left sidebar
- :favorites ["High degree of imbalance between available staff and staff requirements (understaffing and overstaffing)" "Entities"]
+ :favorites ["Low efficiency of government expenditure" "High degree of corruption in government" "README" "Problem-Solving" "High degree of imbalance between available staff and staff requirements (understaffing and overstaffing)" "Entities"]
 
  ;; Set flashcards interval.
  ;; Expected value:

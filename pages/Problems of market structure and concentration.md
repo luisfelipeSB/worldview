@@ -1,0 +1,14 @@
+-
+-
+- High degree of market concentration in essential economic sectors
+- High barriers to entry for new market entrants
+- The occurrence of natural monopolies in utility and infrastructure sectors
+- The occurrence of monopsony power in labor or supply markets
+- Low degree of interoperability between dominant market platforms
+-
+- High degree of market concentration in key consumer and industrial markets
+- The occurrence of monopolistic or oligopolistic market structures
+- High rate of mergers and acquisitions leading to market consolidation
+- Low rate of market entry by new competitors
+- High degree of vertical integration in critical value chains
+- High degree of dependence on single or dominant suppliers

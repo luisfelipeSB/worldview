@@ -1,0 +1,13 @@
+-
+-
+- High rate of fiscal non-compliance and tax evasion in commercial transactions
+- Low adherence to health, safety, and quality standards in informal markets
+- Low degree of labor rights protection in the informal economy
+- High prevalence of counterfeit and pirated goods
+- The occurrence of unfair competition against compliant regulated enterprises
+-
+- High prevalence of informal economic activity outside regulatory frameworks
+- Low degree of tax compliance in informal markets
+- High circulation of counterfeit or unlicensed goods
+- Low traceability of goods and services in informal supply chains
+- High degree of regulatory arbitrage between formal and informal markets

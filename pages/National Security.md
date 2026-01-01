@@ -1,7 +1,6 @@
-- ## Problems
-	- [[Problems of national threat intelligence and detection]]
-	- [[Problems of national threat response]]
-	- [[Problems of governance in national security]]
+- [[Problems of national threat intelligence and detection]]
+- [[Problems of national threat response]]
+- [[Problems of governance in national security]]
 - ## Ideas
   collapsed:: true
 	- Loose

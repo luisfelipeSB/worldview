@@ -1,5 +1,5 @@
+- [[High cost of social assistance benefits]]
 - [[Low accessibility to social assistance programs]]
-- [[Low quality and flexibility of social assistance benefits]]
 - [[High complexity of social assistance enrollment processes]]
 - [[Low portability of social assistance benefits across regions]]
 - [[High administrative complexity of social assistance programs]]

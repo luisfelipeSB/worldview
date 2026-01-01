@@ -1,12 +1,7 @@
-- ## Problems
+## Problems
+	- [[General problems of public finance]]
 	- [[Problems of fiscal policy]]
 	- [[Problems of monetary policy]]
-	-
-	-
-	- Corruptibility (Bribery)
-	- Inefficiency
-		- Definition: In this context, we measure efficiency along the following dimensions...
-	- Lack of transparency
 - ## Ideas
   collapsed:: true
 	- Loose

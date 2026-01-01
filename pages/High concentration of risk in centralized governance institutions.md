@@ -1,4 +1,4 @@
 - Affected entities:
 	- Governance Entities
 - Influences:
-	- [[High susceptibility of government officials to corruption]]
+	- [[Low degree of alignment between government officials' and the public's interest]]

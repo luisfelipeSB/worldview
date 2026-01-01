@@ -1,12 +1,10 @@
-- ## Problems
-	- [[General problems of economics]]
-- ## Structure
-	- [[Financial Systems]]
-	- [[Public Finance]]
-	- [[Industries]]
-	- [[Businesses & Labor]]
-	- [[Commerce & Competition]]
-	- [[Financial Markets & Services]]
+- [[General problems of economics]]
+- [[Financial Systems]]
+- [[Public Finance]]
+- [[Industries]]
+- [[Businesses & Labor]]
+- [[Commerce & Competition]]
+- [[Financial Markets & Services]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

@@ -1,0 +1,3 @@
+- Affected entities:
+	- All Entities
+- Influences:

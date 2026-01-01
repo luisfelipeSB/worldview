@@ -1,0 +1,17 @@
+-
+-
+- High rate of recidivism among former inmates
+- High degree of overcrowding in correctional facilities
+- Low efficacy of rehabilitation and reintegration programs
+- High rate of pre-trial detention
+- The occurrence of violence within correctional facilities
+- High disparity in sentencing for comparable offenses
+- Low efficacy of mental health support in correctional facilities
+-
+- Low efficacy of prosecution and conviction processes
+- High rate of pretrial detention
+- Low efficacy of rehabilitation programs in prisons
+- High rate of recidivism among released prisoners
+- Low quality of prison conditions and inmate safety
+- Low oversight and accountability of correctional facilities
+- High reliance on privatized correctional services

@@ -1,9 +1,7 @@
-- ## Problems
+## Problems
 	- [[General problems of financial systems]]
 	- [[Problems of centralized financial systems]]
 	- [[Problems of decentralized financial systems]]
-- ## Structure
-	- The
 - ## Ideas
 	- Loose
 	  collapsed:: true

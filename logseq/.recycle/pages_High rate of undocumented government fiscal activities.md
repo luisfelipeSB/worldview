@@ -1,0 +1,6 @@
+- Affected entities:
+	- Governance Entities
+	- Citizens
+	- Local Communities
+	- Financial Institutions
+	- Financial Actors

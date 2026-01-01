@@ -1,5 +1,4 @@
-- ## Problems
-	- [[Problems of judiciary capability]]
+- [[Problems of judiciary capability]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

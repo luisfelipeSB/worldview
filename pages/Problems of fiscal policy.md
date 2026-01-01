@@ -1,37 +1,17 @@
 -
--
-- High complexity of tax codes
-- High complexity of the tax regulatory framework
--
-- High rate of tax avoidance and evasion
--
-- Low predictability of government revenue streams
-- High volatility of tax revenues relative to economic cycles
--
-- Low transparency of public revenue sources
-- Low transparency and timeliness of public expenditure reporting
-- High degree of off-budget or opaque fiscal activities
-- Low transparency in public financial management
--
-- High rigidity of public expenditure structures
--
-- [[Low efficiency of government spending]]
-- Low efficiency of public expenditure
-- Low efficacy of public spending in achieving stated policy objectives
-- High degree of misallocation of public funds
--
-- High rate of budget overruns in public projects
--
-- High public debt growth relative to fiscal capacity
-- High burden of sovereign debt servicing
-- Low sustainability of long-term fiscal commitments (pensions, healthcare, social security)
--
-- Low progressivity or misalignment of the tax burden across income and wealth brackets
-- Low degree of progressivity in the tax system
--
-- Low alignment of public expenditure with societal needs
-- High rate of malpractice in public procurement processes
--
-- The occurrence of pro-cyclical fiscal policies
--
--
+- [[High complexity of tax codes]]
+- [[Low fairness of tax burden distribution across social classes]]
+- [[High rate of tax evasion]]
+- [[High volatility or Low predictability of government revenue]]
+- [[Low transparency in public financial management]]
+- [[Low flexibility in government revenue and expenditure mechanisms]]
+- [[Low efficiency of government revenue collection]]
+- [[Low efficiency of government expenditure]]
+- [[Low efficacy of government expenditure in alignment with policy goals and societal needs]]
+- [[High government sovereign and foreign debt]]
+- [[High public debt growth relative to fiscal capacity]]
+- [[Low sustainability of long-term fiscal commitments (welfare spending)]]
+- [[Low measurability and predictability of fiscal incidence]]
+- [[Low measurability and predictability of fiscal multipliers]]
+- [[Low measurability and predictability of tax incidence]]
+- Low efficacy of fiscal policies

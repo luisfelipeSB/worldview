@@ -1,0 +1,5 @@
+- Affected entities:
+	- Socially Vulnerable Groups
+- Influences:
+	- [[Low quality and flexibility of social assistance benefits]]
+	- [[Low sustainability of long-term fiscal commitments (welfare spending)]]
