@@ -1,10 +1,19 @@
 ## Problems
-	- categories
+	- [[Problems of preventive health and health monitoring]]
+	- [[Problems of healthcare access and equity]]
+	- [[Problems of healthcare infrastructures]]
+	- [[Problems of clinical efficacy]]
+	- [[Problems of infection prevention and control]]
+	- [[Problems of patient and medic well-being]]
+	- [[Problems of governance in healthcare]]
 	-
+	- Low quality of healthcare infrastructures
 	- [[High rate of heat strokes]]
 	- [[High rate of "overweightness" and obesity]]
 	- [[Low degree and efficacy of mental health awareness and education]]
 	- [[Problems of governance in healthcare]]
+	-
+	- Low efficacy of rehabilitation and reintegration programs
 - ## Ideas
 	- Loose
 	  collapsed:: true

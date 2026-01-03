@@ -1,0 +1,14 @@
+-
+-
+- Low interoperability of health information systems and electronic health records
+- Low resilience of medical supply chains to global disruptions
+- High rate of obsolescence in medical equipment and facilities
+- Low scalability of emergency response infrastructure during crises
+- Low geographic coverage of emergency medical transport services
+- High vulnerability of digital health infrastructures to cyber attacks
+-
+- Low capacity utilization efficiency of healthcare facilities
+- High rate of infrastructure degradation or obsolescence
+- Low resilience of healthcare infrastructures to shocks and surges
+- Low interoperability of healthcare information systems
+- High dependence on centralized healthcare facilities

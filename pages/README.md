@@ -1,8 +1,13 @@
 # Proxima
 - ## Overview
-- What this project is
-- What are this project's goals
-- Who this project is for
+- what is this
+	- objective explanation
+	- this is work in progress
+	- purpose
+	- problem-solving theory (w/ link)
+	- proxima
+- who is this for
+- how to contribute
 - ## Solution index
 - The
 - ## Contributing to Proxima

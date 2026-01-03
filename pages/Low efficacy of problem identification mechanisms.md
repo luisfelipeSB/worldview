@@ -1,4 +1,4 @@
 - Affected entities:
 	- Citizens
 - Influences:
-	- [[Low degree of alignment between research and development investment and societal needs]]
+	- [[Low degree of alignment between industry research and development investment and societal needs]]

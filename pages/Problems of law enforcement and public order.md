@@ -1,19 +1,21 @@
--
-- High rate of excessive use of force by law enforcement officers
-- Low efficacy of accountability mechanisms for officer misconduct
-- The occurrence of discriminatory profiling in law enforcement activities
-- High rate of corruption and bribery within law enforcement agencies
-- Low efficacy of law enforcement in dismantling organized crime groups
-- Low degree of public trust in law enforcement institutions
-- High variance in law enforcement response times
--
-- Low police presence in high-crime areas
-- High occurrence of police misconduct and abuse of authority
+- Low police presence in crime hotspots
+	- {a}
+	- Low responsiveness of police to crime reports
+- Low efficacy of mitigation mechanisms for police misconduct
+	- High rate of police misconduct
+		- High rate of police brutality
 - Low efficacy of crime prevention programs
-- Low responsiveness of law enforcement to public reports
-- Low degree of community engagement in public safety initiatives
-- High rate of violent encounters between law enforcement and civilians
-- Low inter-agency coordination in maintaining public order
-- High prevalence of bribery and corruption within law enforcement
+	- {a}
+- Low responsiveness of police to crime reports
+	- {a}
+- Low degree of community engagement in public security initiatives
+	- {a}
+- High susceptibility of police officers to corruption
+	- High degree of corruption in police forces
+- Low interagency cooperation in maintaining public order
 -
+- {a}
 - [[High rate of street crime]]
+- High rate of cyber crime
+- High rate of cyber harassment
+- -> Low public trust in law enforcement institutions

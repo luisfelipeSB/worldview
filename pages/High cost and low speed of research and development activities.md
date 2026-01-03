@@ -1,4 +1,0 @@
-- Affected entities:
-	- R&D Labs
-- Influences:
-	- [[Low amount of research and development activities]]

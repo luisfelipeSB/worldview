@@ -1,8 +1,0 @@
-- [[Low amount of researchers and engineers]]
-- [[Low degree of cooperation between industry and academia]]
-- [[Low degree of alignment between research and development investment and societal needs]]
-- [[High cost and low speed of research and development activities]]
-- Low efficacy of research validation mechanisms
-- High degree of patent hoarding
-- High degree of patent evergreening
-- High degree of media bias in coverage of research

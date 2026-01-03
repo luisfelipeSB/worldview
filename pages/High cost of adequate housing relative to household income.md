@@ -9,4 +9,4 @@
 - Influences:
 	- [[High rate of informal settlements]]
 	- [[High rate of homelessness]]
-	- [[High rate of residential overcrowding]]
+	- [[High degree of overcrowding in residences]]

@@ -1,4 +1,4 @@
-- ## Problems
+## Problems
 	- Problems of Internet infrastructures
 	  collapsed:: true
 		- Low accessibility to broadband Internet in remote communities (the digital divide)
@@ -57,7 +57,6 @@
 			  collapsed:: true
 				- All entities (to varying degrees)
 	- Problems of information security
-	  collapsed:: true
 		- [[Low degree of cyber resilience]]
 		- Low adoption of defense in depth and zero trust principles in information technology architectures
 		  collapsed:: true
@@ -112,16 +111,14 @@
 				- High rate of Internet service outages
 				- [[Low efficacy of mobilization protocols during national security crises]]
 		- Low efficacy and standardization of information governance systems and controls
-		  collapsed:: true
 			- Affected entities:
 			  collapsed:: true
 				- Private Enterprises
 				- Governance Entities
 				- Regulatory Agencies
 			- Influences:
-			  collapsed:: true
 				- [[Low degree of cyber resilience]]
-		- Low degree and efficacy of information security training and education among the workforce
+		- Low efficacy of information security training and education among the workforce
 		  collapsed:: true
 			- Affected entities:
 			  collapsed:: true

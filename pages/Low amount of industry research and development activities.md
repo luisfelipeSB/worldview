@@ -1,0 +1,5 @@
+- Affected entities:
+	- R&D Labs
+- Influences:
+	- [[Low diversity of industry research and development investment across knowledge domains]]
+	- [[Low rate of conversion of industry research and development output into commercially viable products and services]]

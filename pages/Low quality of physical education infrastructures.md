@@ -1,3 +1,5 @@
 - Affected entities:
 	- Learners
 	- Educators
+- Influences:
+	- [[High degree of overcrowding in classrooms]]

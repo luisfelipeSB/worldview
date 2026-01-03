@@ -1,4 +1,4 @@
-- [[Problems of research and development]]
+- [[Problems of industrial research and development]]
 - [[Problems of logistics]]
 - [[Problems of resource extraction industries]]
 - [[Problems of manufacturing industries]]

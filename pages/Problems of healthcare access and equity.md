@@ -1,0 +1,12 @@
+- Low accessibility to quality healthcare institutions in remote communities
+- High cost of basic healthcare services
+- High cost of specialized healthcare services
+- High disparity in healthcare infrastructure quality between regions
+-
+- High degree of health outcome disparity across socioeconomic groups
+- Low availability of essential medicines and vaccines
+- High complexity of navigating healthcare insurance and payment systems
+- The occurrence of discrimination in healthcare delivery
+-
+- High variability of healthcare access across socioeconomic groups
+- Long waiting times for non-emergency healthcare services

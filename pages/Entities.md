@@ -2,9 +2,7 @@
 - Most Entities
 - Any Entity
 - Demographic Entities
-  collapsed:: true
 	- General Population Segments
-	  collapsed:: true
 		- General Public
 		- Citizens
 		- Non-Citizens

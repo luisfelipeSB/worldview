@@ -1,8 +1,6 @@
 ## Problems
 	- [[Problems of financial markets]]
 	- [[Problems of financial services]]
-	-
-	- [[High concentration of risk in centralized stock exchanges]]
 - ## Ideas
 	- Loose
 	  collapsed:: true

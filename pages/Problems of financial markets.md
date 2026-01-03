@@ -34,3 +34,5 @@
 - Low interoperability between trading venues and settlement systems
 -
 - High settlement latency and counterparty risk in securities transactions
+-
+- [[High concentration of risk in centralized stock exchanges]]
