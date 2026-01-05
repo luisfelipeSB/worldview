@@ -1,0 +1,19 @@
+- Description:
+	- Overview: A nationally recognized open semicentralized cryptocurrency system that leverages the benefits of centralized and decentralized financial systems while avoiding their drawbacks.
+	- Components:
+		- [[{an open semicentralized cryptocurrency system}]]
+- Addresses:
+	- [[High concentration of risk in banks]]
+	- [[Low transparency of credit scoring by banks]]
+	- [[Low degree of perceived legitimacy of decentralized financial systems]]
+	- [[High rate of illicit trade in privacy-preserving decentralized finance platforms]]
+	- [[Low degree of user privacy in transparent decentralized finance platforms]]
+	- [[Low transparency in public financial management]]
+- Fitness:
+	- Directness:
+	- Technological practicality:
+	- Economic practicality:
+	- Sociopolitical practicality: Low
+	- Scalability:
+	- Incorruptibility:
+	- Efficiency:

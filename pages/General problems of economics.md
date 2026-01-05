@@ -1,3 +1,3 @@
 - [[High concentration of risk in centralized financial institutions]]
 - [[High degree of economic insecurity in households]]
-- People focus on the wrong economic indicators, like gdp
+- [[The occurrence of use of low-information or misleading aggregate economic indicators in economic public discourse and policy-making]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Market Participants
+- Influences:
+	- [[The occurrence of market manipulation]]

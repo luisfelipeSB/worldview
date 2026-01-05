@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[High risk of scope creep by surveillance programs]]

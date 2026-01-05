@@ -1,0 +1,11 @@
+- Details:
+	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Verified Educators contribute interactive educational content and assessments of any level, grouped into modules.
+	- Educational modules are tagged based on several of aspects, including knowledge domains, difficulty level, and methodologies. Modules are easily searchable.
+	- Educational modules are grouped into courses and may award educational credits, which may be mapped to any credentialing system.
+	- Integrates with [[{an open decentralized digital platform for public legislation}]] to enable Education Institutions and Learned Societies to set standard credit requirements for fundamental education, as well as specialization education for each knowledge domain.
+	- Some assessments may be taken remotely, while others must be taken at Education Institutions, to prevent cheating.
+	- Any entity in society may set credit and grade requirements for candidacy or admission into that entity. This may include, but is not limited to, Learned Societies, Governance Bodies, Industry Associations, and individual Private Enterprises.
+	- Integrates with [[{an open decentralized digital platform for records management}]] to enable citizens to record their academic achievements.

@@ -1,0 +1,13 @@
+- Description:
+	- Overview:
+	- Components:
+		- [[{an open decentralized social media platform}]]
+- Addresses:
+	-
+- Fitness:
+	- Directness:
+	- Technological practicality:
+	- Economic practicality:
+	- Scalability:
+	- Incorruptibility:
+	- Efficiency:

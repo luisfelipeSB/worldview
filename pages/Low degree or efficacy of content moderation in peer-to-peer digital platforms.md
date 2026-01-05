@@ -1,0 +1,3 @@
+- Affected entities:
+	- Online Communities (who use this technology)
+	- Socially Vulnerable Groups

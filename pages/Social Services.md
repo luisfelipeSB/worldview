@@ -1,5 +1,5 @@
-- [[Education]]
-- [[Healthcare]]
+- [[Education]] *
+- [[Healthcare]] *
 - [[Welfare Services]]
 - [[Emergency Services]]
 - ## Ideas

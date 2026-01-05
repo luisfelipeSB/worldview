@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[Low responsiveness of police to crime reports and alerts]]

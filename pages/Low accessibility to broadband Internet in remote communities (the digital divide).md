@@ -1,0 +1,8 @@
+- Affected entities:
+	- Rural Populations
+	- Indigenous Peoples
+	- Isolated Communities
+	- Farmers
+- Influences:
+	- [[Low accessibility to digital education resources in remote communities]]
+	- [[Low accessibility to digital financial technology in remote communities]]

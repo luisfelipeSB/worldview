@@ -1,0 +1,4 @@
+- Affected entities:
+	- Cloud Service Providers
+- Influences:
+	- [[The occurrence of single points of failure in cloud infrastructures]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Cloud Service Providers
+- Influences:
+	- [[High rate of cloud service outages]]

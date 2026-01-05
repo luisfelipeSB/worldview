@@ -1,0 +1,4 @@
+- Affected entities:
+	- Police
+	- Intelligence Agencies
+	- General Public

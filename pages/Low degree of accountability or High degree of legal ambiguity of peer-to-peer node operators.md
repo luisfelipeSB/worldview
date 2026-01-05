@@ -1,0 +1,3 @@
+- Affected entities:
+	- Peer-to-Peer Node Operators
+	- The Judiciary

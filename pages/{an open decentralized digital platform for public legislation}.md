@@ -1,0 +1,12 @@
+- Details:
+	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Citizens propose and vote on popular initiatives.
+	- Integrates with [[{an open decentralized digital platform for education}]] and [[{an open decentralized digital platform for records management}]] to enforce life experience requirements for citizens to be able to engage with popular initiatives in different aspects of societies.
+	- Integrates with [[{an open decentralized public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
+	- Mechanisms of this platform enforce writing standards and prevent contradictions in proposals.
+	- Mechanisms of this platform enforce public budgeting legislation conforms to established rules.
+	- Integrates with [[{an open decentralized social media platform}]] to communicate policy changes to affected entities.
+	- Mechanisms of this platform allow affected entities to communicate feedback on the effects of passed popular initiatives.
+	- The legislative process is itself modifiable via this platform.

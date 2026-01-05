@@ -1,0 +1,3 @@
+- Affected entities:
+	- Executive Agencies (who use this type of system)
+	- Private Enterprises (who use this type of system)

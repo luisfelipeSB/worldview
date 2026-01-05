@@ -1,0 +1,7 @@
+- Details:
+	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
+	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
+	- Integrates with [[{an open decentralized digital platform for education}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.

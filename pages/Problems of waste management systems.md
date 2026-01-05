@@ -6,3 +6,4 @@
 - [[Low efficacy of waste collection systems]]
 - [[Low efficacy of waste sorting systems]]
 - [[Low efficacy of waste recycling systems]]
+- Urban cleanliness

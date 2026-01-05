@@ -1,0 +1,6 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[High rate of street crime]]
+	- [[High rate of cyber crime]]
+	- [[High rate of online harassment]]

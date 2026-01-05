@@ -1,38 +1,8 @@
--
--
-- High complexity of financial instruments relative to investor understanding
--
-- High volatility of asset prices disconnected from underlying fundamentals
-- High volatility of asset prices in uncertain economic environments
--
-- High asymmetry of information between institutional and retail investors
-- High degree of information asymmetry between market participants
--
-- Low transparency of trade execution and pricing in over-the-counter markets
--
-- The occurrence of market manipulation practices (spoofing, wash trading, front-running)
-- High rate of market manipulation (insider trading, spoofing, wash trading)
--
-- Low liquidity in emerging market securities and niche asset classes
--
-- High degree of market concentration among central clearing counterparties and exchanges
-- High degree of market concentration in trading venues or liquidity providers
-- [[High concentration of risk in centralized stock exchanges]]
--
-- High risk of systemic contagion across interconnected financial institutions
-- High susceptibility of markets to flash crashes driven by high-frequency trading algorithms
-- Low resilience of markets to systemic shocks and cascading failures
-- High speed advantage of automated and high-frequency trading over human participants
--
-- Low efficacy of price discovery mechanisms in illiquid or fragmented markets
-- Low transparency of price formation mechanisms
--
-- The occurrence of regulatory arbitrage across conflicting jurisdictional frameworks
--
-- High degree of legal and regulatory ambiguity surrounding decentralized asset markets
--
-- Low interoperability between trading venues and settlement systems
--
-- High settlement latency and counterparty risk in securities transactions
--
-- [[High concentration of risk in centralized stock exchanges]]
+- [[Low degree of market transparency]]
+- [[Low transparency and oversight of over-the-counter trading]]
+- [[Low accuracy of market participant understanding of financial instruments]]
+- [[Low accuracy of market participant understanding of market dynamics]]
+- [[The occurrence of information asymmetry between market participants]]
+- [[Low liquidity of niche financial assets]]
+- [[High concentration of risk in centralized financial market exchanges]]
+- [[High systemic risk and susceptibility to financial contagion in financial markets]]

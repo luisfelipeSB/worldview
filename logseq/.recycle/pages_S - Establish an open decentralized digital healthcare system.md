@@ -1,0 +1,11 @@
+- Addresses:
+	-
+- Description:
+	- The
+- Fitness:
+	- Directness:
+	- Technological practicality:
+	- Economic practicality:
+	- Scalability:
+	- Incorruptibility:
+	- Efficiency:

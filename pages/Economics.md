@@ -1,9 +1,9 @@
 - [[General problems of economics]]
 - [[Financial Systems]]
-- [[Public Finance]]
-- [[Industries]]
+- [[Public Finance]] *
+- [[Industries]] *
 - [[Businesses & Labor]]
-- [[Commerce & Competition]]
+- [[Commerce & Competition]] *
 - [[Financial Markets & Services]]
 - ## Ideas
 	- Loose

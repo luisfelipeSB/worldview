@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[High degree of violation of privacy by surveillance programs]]

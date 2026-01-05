@@ -1,0 +1,7 @@
+- Affected entities:
+	- Police
+	- Intelligence Agencies
+- Influences:
+	- [[High rate of street crime]]
+	- [[High rate of cyber crime]]
+	- [[High rate of online harassment]]

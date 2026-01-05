@@ -1,0 +1,5 @@
+- Affected entities:
+	- Incarcerated Populations
+- Influences:
+	- [[High degree of overcrowding in correctional facilities]]
+	- [[Low efficacy of correctional facility monitoring mechanisms]]

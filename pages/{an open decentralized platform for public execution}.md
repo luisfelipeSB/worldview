@@ -1,0 +1,10 @@
+- Details:
+	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Executive officials create regulations and public projects as a function of passed popular initiatives.
+	- Integrates with [[{an open decentralized social media platform}]] to communicate regulatory changes to affected entities.
+	- Executive Agencies and Private Enterprises attest to compliance with regulations.
+	- Executive Agencies record progress on the implementation of public projects.
+	- Integrates with [[{an open decentralized digital platform for education}]] and [[{an open decentralized digital platform for records management}]] to enforce life experience requirements for citizens to be able to engage with public projects in different aspects of societies.
+	- Mechanisms of this platform allow affected entities to communicate feedback on the effects of implemented regulations and public projects.

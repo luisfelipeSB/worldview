@@ -1,0 +1,14 @@
+- Description:
+	- Overview:
+	- Components:
+		- [[{an open decentralized digital identity system}]]
+		- [[{an open digital authorization system}]]
+- Addresses:
+	- ... digital platforms
+- Fitness:
+	- Directness:
+	- Technological practicality:
+	- Economic practicality:
+	- Scalability:
+	- Incorruptibility:
+	- Efficiency:

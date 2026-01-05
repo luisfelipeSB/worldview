@@ -1,0 +1,4 @@
+- Affected entities:
+	- Any Entity
+- Influences:
+	- [[Low public trust in law enforcement institutions]]

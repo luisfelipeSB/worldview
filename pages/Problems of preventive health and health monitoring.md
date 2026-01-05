@@ -1,16 +1,4 @@
 - [[Low degree of health literacy among the general public]]
-	- Low adherence to preventive health guidelines
-		- High degree of substance misuse
-		- High degree of antibiotic misuse
-			- High degree of antimicrobial resistance
-		- Low adherence to routine medical check-ups
-			- Low rate of early disease detection
-		- Low adherence to routine psychological check-ups
-		- High adherence to sedentary lifestyle habits
-		- High adherence to unhealthy dietary habits
-	- Low adherence to vaccination and immunization programs
-- -> High prevalence of preventable diseases and conditions
-- Low efficacy of medical screening technologies and practices
-- Low adoption of personal health monitoring technologies
-	- Low continuity and granularity of personal health monitoring
-- Low interoperability of personal health record data across health monitoring systems
+- [[Low efficacy of medical screening technologies and practices]]
+- [[Low adoption of personal health monitoring technologies]]
+- [[Low interoperability of personal health record data across health monitoring systems]]

@@ -1,0 +1,20 @@
+- Não se esqueça de remover os ideas text
+- Governance:
+	- [[S - Establish an open decentralized digital public governance system]]
+	- [[S - Establish an open decentralized digital public records management system]]
+	- [[S - Establish an open decentralized digital incentives program]]
+- Economics:
+	- [[S - Establish an open semicentralized digital financial system]]
+- Infrastructures:
+	- *
+	- [[S - Establish distributed energy production and storage infrastructures]]
+	- [[S - Establish distributed water collection, purification, and treatment infrastructures]]
+	- [[S - Establish distributed waste collection, sorting, and recycling infrastructures]]
+	- [[S - Establish an open decentralized dynamic ride-sharing public transport system]]
+	- [[S - Establish mixed-use urban development standards that prioritize equity, sustainability, quality of life, and community engagement]]
+	- ---
+	- [[S - Establish an open decentralized public computing system]]
+	- [[S - Establish an open decentralized digital identity and access management system]]
+	- *
+	- [[S - Establish an open decentralized information security and privacy compliance attestation system for enterprises]]
+	- [[S - Establish an open decentralized social media platform]]

@@ -1,1 +1,2 @@
 - [[High degree of mismanagement in healthcare institutions]]
+- [[High disparity in healthcare infrastructure quality between regions]]

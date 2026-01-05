@@ -2,6 +2,7 @@
 - Most Entities
 - Any Entity
 - Demographic Entities
+  collapsed:: true
 	- General Population Segments
 		- General Public
 		- Citizens
@@ -24,12 +25,14 @@
 		- Nuclear Families
 		- Extended Families
 	- Social Classes
+	  collapsed:: true
 		- The Lower Class
 		- The Lower-Middle Class
 		- The Middle Class
 		- The Middle-Upper Class
 		- The Upper Class
 	- Socially Vulnerable Groups
+	  collapsed:: true
 		- Minorities
 		  id:: 6920bd5f-235d-4ebd-974e-723a710a2985
 		- People with Disabilities
@@ -39,9 +42,11 @@
 		- Isolated Communities
 		- Marginalized Communities
 		  collapsed:: true
+	- Incarcerated Populations
 - Governance Entities
   collapsed:: true
 	- Governance Bodies
+	  collapsed:: true
 		- The Legislative
 		- The Executive
 			- Executive Ministries
@@ -53,7 +58,6 @@
 		- The Judiciary
 		- Civil Servants
 	- Security Agencies
-	  collapsed:: true
 		- Police
 		- Armed Forces
 		- Intelligence Agencies
@@ -113,19 +117,22 @@
 		- Supply Chains
 		- Resource Extraction Companies
 		- Manufacturing Companies
+		- Industry Associations
 	- Financial Institutions
 		- Banks
 		- Central Banks
 		- Stock Exchanges
-	- Financial Actors
+		- Economic Authorities
+	- Market Participants
+		- Buyers
+		- Sellers
+		- Stockbrokers
 		- Shareholders
 		- Retail Investors
-		- Stockbrokers
 		- Institutional Investors
 		- Creditors/Lenders
 		- Borrowers
 - Infrastructural Entities
-  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies
@@ -136,6 +143,7 @@
 		- Waste Management Companies
 		- Waste Management Systems
 	- Urban Infrastructure Providers & Buildings
+	  collapsed:: true
 		- Construction Companies
 		- Construction Projects
 		- Residential Buildings
@@ -166,7 +174,6 @@
 		- Postal Service Providers
 		- Public Transport Companies
 	- ICT Infrastructure Providers & Systems
-	  collapsed:: true
 		- Internet Service Providers
 		- Telecommunications Networks
 		- Network Operators

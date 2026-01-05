@@ -1,0 +1,4 @@
+- Details:
+	- Uses [[{an open decentralized public computing platform}]] for Internet hosting.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- A self-sovereign identity system based on an open standard available to use by any digital platform.

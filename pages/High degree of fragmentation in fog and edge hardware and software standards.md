@@ -1,0 +1,4 @@
+- Affected entities:
+	- Executive Agencies (who manage this type of system)
+	- Private Enterprises (who manage this type of system)
+	- Private Enterprises (who develop components of this type of system)

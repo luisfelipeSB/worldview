@@ -1,0 +1,6 @@
+- Details:
+	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Any entity in society may offer compute, network, or storage nodes to participate in this distributed system. Nodes in any computing paradigm (cloud, fog, peer-to-peer) are eligible to participate.
+	- Mechanisms of this system continuously monitor the security and performance characteristics of nodes. Noncompliant nodes are not allowed to participate.
+	- Mechanisms of this system determine the optimal arrangement of computing resources to host a set of e-governance and critical infrastructure information systems.

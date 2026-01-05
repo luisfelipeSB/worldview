@@ -1,0 +1,8 @@
+- Details:
+	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Citizens discuss public issues in a structured manner.
+	- Mechanisms of this platform help citizens identify problems and solutions in society.
+	- Mechanisms of this platform help citizens prioritize issues.
+	- Mechanisms of this platform help citizens arrive at consensus.

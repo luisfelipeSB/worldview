@@ -1,0 +1,5 @@
+- Affected entities:
+	- Internet Service Providers
+- Influences:
+	- [[High cost of Internet infrastructure maintenance and operation]]
+	- [[High rate of Internet service outages]]

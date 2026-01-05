@@ -1,0 +1,6 @@
+- Affected entities:
+	- Private Enterprises
+	- Governance Entities
+	- Regulatory Agencies
+- Influences:
+	- [[Low degree of cyber resilience]]

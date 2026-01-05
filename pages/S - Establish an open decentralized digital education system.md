@@ -1,0 +1,18 @@
+- Description:
+	- Overview: An education system based on an open decentralized digital platform.
+	- Components:
+		- [[{an open decentralized digital platform for education}]]
+- Addresses:
+	- [[Low flexibility of curricula and Low agility of curricula development cycles]]
+	- [[Low flexibility of the educational grade-level system]]
+	  collapsed:: true
+	- [[Low availability of continuing education infrastructures]]
+	- [[Low degree of mutual recognition of educational credentials between different credentialing systems]]
+- Fitness:
+	- Directness: High
+	- Technological practicality: High
+	- Economic practicality: High
+	- Sociopolitical practicality: Low
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: High

@@ -1,0 +1,5 @@
+- Affected entities:
+	- Large Enterprises
+	- Governance Entities
+- Influences:
+	- [[High rate of Internet service outages]]
