@@ -2,4 +2,4 @@
 	- Citizens
 	- Private Enterprises
 	- Financial Institutions
-	- Financial Actors
+	- Market Participants

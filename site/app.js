@@ -42,7 +42,6 @@ async function main() {
   let { width, height } = setSvgSize();
 
   computeLayout(nodes, links, roots, width, height, outbound);
-  computeColors(nodes, roots, inbound);
 
   for (const n of nodes) {
     n.x = n.tx;

@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of preventive health and health monitoring]]
 	- [[Problems of healthcare access and equity]]
 	- [[Problems of healthcare infrastructures]]

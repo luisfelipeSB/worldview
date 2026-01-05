@@ -37,81 +37,68 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
     best.set(n.id, { root: bestRoot, dist: bestRoot ? bestDist : Infinity });
   }
 
-  // Build subtree structure: for each root, identify its direct children (subtree roots)
-  const subtreesByRoot = new Map(); // root -> [subtree root ids]
-  const parentSubtreeRoot = new Map(); // node id -> subtree root id (for hierarchical positioning)
-
-  for (const root of roots) {
-    const directChildren = outbound[root] || [];
-    subtreesByRoot.set(root, directChildren);
-    
-    // Mark direct children as subtree roots
-    for (const child of directChildren) {
-      parentSubtreeRoot.set(child, child);
-    }
-  }
-
-  // For non-root, non-direct-child nodes, find their subtree root by traversing up the hierarchy
+  // Build hierarchical ancestor paths: use precomputed paths from graph data
+  const ancestorPathByNode = new Map();
   for (const n of nodes) {
-    if (parentSubtreeRoot.has(n.id)) continue; // Already a subtree root
-    
-    const nodeRoot = best.get(n.id)?.root;
-    if (!nodeRoot) continue; // Orphan node
-    
-    // BFS backwards to find which direct child of the root this node belongs to
-    const visited = new Set([n.id]);
-    const queue = [n.id];
-    let subtreeRoot = null;
-
-    while (queue.length > 0) {
-      const current = queue.shift();
-      
-      // Check if this node is a direct child of the main root
-      if ((outbound[nodeRoot] || []).includes(current)) {
-        subtreeRoot = current;
-        break;
-      }
-      
-      // Add parent nodes to queue (follow inbound links)
-      const inbound_links = links.filter(l => l.target === current).map(l => l.source);
-      for (const parent of inbound_links) {
-        if (!visited.has(parent) && best.get(parent)?.root === nodeRoot) {
-          visited.add(parent);
-          queue.push(parent);
-        }
-      }
-    }
-
-    if (subtreeRoot) {
-      parentSubtreeRoot.set(n.id, subtreeRoot);
-    }
+    const path = n.ancestorPath || [n.id];
+    ancestorPathByNode.set(n.id, path);
   }
 
-  const rootAngleById = new Map(roots.map((r, i) => [r, (2 * Math.PI * i) / nRoots]));
-  
-  // Create subsector assignments for each root's subtrees
-  const subtreeAnglesByRoot = new Map(); // root -> Map(subtreeRoot -> angle)
-  for (const root of roots) {
-    const subtrees = subtreesByRoot.get(root) || [];
-    const nSubtrees = Math.max(1, subtrees.length);
-    const rootAngle = rootAngleById.get(root) ?? 0;
-    const subsectorWidth = sectorWidth / nSubtrees;
+  // Group nodes by their ancestor path (for sectorization at all levels)
+  const groupsByPath = new Map();
+  for (const n of nodes) {
+    const path = ancestorPathByNode.get(n.id);
+    if (!path) continue;
     
-    const angleMap = new Map();
-    subtrees.forEach((subtree, idx) => {
-      const angle = rootAngle - sectorWidth / 2 + (idx + 0.5) * subsectorWidth;
-      angleMap.set(subtree, angle);
+    const pathKey = path.join("::");
+    if (!groupsByPath.has(pathKey)) {
+      groupsByPath.set(pathKey, { path, nodes: [] });
+    }
+    groupsByPath.get(pathKey).nodes.push(n);
+  }
+
+  // Compute hierarchical sector assignments based on ancestor paths
+  const sectorByPath = new Map();
+
+  function assignSectors(parentPathStr, parentDepth, parentSector, parentWidth) {
+    const childPaths = Array.from(groupsByPath.keys()).filter(pathKey => {
+      const pathParts = pathKey.split("::");
+      return pathParts.length === parentDepth + 2 &&
+             pathParts.slice(0, parentDepth + 1).join("::") === parentPathStr;
     });
-    
-    // Root itself gets centered in its sector
-    angleMap.set(root, rootAngle);
-    subtreeAnglesByRoot.set(root, angleMap);
+
+    if (childPaths.length === 0) return;
+
+    const nChildren = childPaths.length;
+    const childWidth = parentWidth / nChildren;
+    const startAngle = parentSector - parentWidth / 2;
+
+    childPaths.sort().forEach((pathKey, idx) => {
+      const childStart = startAngle + (idx * childWidth);
+      const childCenter = childStart + childWidth / 2;
+      sectorByPath.set(pathKey, { start: childStart, center: childCenter, width: childWidth });
+
+      // Recursively assign sectors to children
+      assignSectors(pathKey, parentDepth + 1, childCenter, childWidth);
+    });
   }
+
+  // Start with root sectors
+  roots.forEach((root, idx) => {
+    const rootStart = (2 * Math.PI * idx) / nRoots;
+    const rootCenter = rootStart + sectorWidth / 2;
+    sectorByPath.set(root, { start: rootStart, center: rootCenter, width: sectorWidth });
+  });
+
+  // Assign sectors recursively for all hierarchy levels
+  roots.forEach(root => {
+    assignSectors(root, 0, sectorByPath.get(root).center, sectorWidth);
+  });
 
   const groups = new Map(), orphans = [], centerNodes = [];
 
   for (const n of nodes) {
-    // Special handling for README node - place it at the center
+    // Special handling for README node
     if (n.id === "README") {
       centerNodes.push(n);
       continue;
@@ -121,8 +108,8 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
     if (!b?.root || !Number.isFinite(b.dist)) {
       orphans.push(n);
     } else {
-      const subtreeRoot = parentSubtreeRoot.get(n.id) || b.root;
-      const key = `${b.root}::${subtreeRoot}::${b.dist}`;
+      const pathKey = ancestorPathByNode.get(n.id)?.join("::") || b.root;
+      const key = `${pathKey}::${b.dist}`;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(n);
     }
@@ -138,31 +125,36 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
 
   for (const [key, list] of groups.entries()) {
     list.sort((a, b) => a.id.localeCompare(b.id));
-    const [rootId, subtreeRootId, distStr] = key.split("::");
-    const dist = Number(distStr);
-    const subtreeAngles = subtreeAnglesByRoot.get(rootId) || new Map();
-    const subtreeAngle = subtreeAngles.get(subtreeRootId) ?? rootAngleById.get(rootId) ?? 0;
+    const parts = key.split("::");
+    const dist = Number(parts[parts.length - 1]);
+    const pathKey = parts.slice(0, -1).join("::");
     
-    // Get the subsector width for this subtree
-    const subtrees = subtreesByRoot.get(rootId) || [];
-    const nSubtrees = Math.max(1, subtrees.length);
-    const subsectorWidth = sectorWidth / nSubtrees;
-    const span = subsectorWidth * 0.9;
-    const start = subtreeAngle - span / 2;
-    
+    const sector = sectorByPath.get(pathKey);
+    if (!sector) continue;
+
+    const sectorAngle = sector.center;
+    const sectorSpan = sector.width * 0.9;
+    const sectorStart = sectorAngle - sectorSpan / 2;
+
     list.forEach((n, idx) => {
-      const angle = start + (span * (idx + 0.5)) / list.length;
+      const angle = sectorStart + (sectorSpan * (idx + 0.5)) / list.length;
       const radius = innerRadius + dist * layerSpacing;
-      positionNode(n, angle, radius, rootId, subtreeRootId, dist);
+      const root = best.get(n.id).root;
+      const subtreeRoot = ancestorPathByNode.get(n.id)?.[1] || root;
+      positionNode(n, angle, radius, root, subtreeRoot, dist);
     });
   }
 
+  // Position roots
   roots.forEach((r) => {
     const n = nodeById.get(r);
-    if (n) positionNode(n, rootAngleById.get(r) ?? 0, innerRadius, r, r, 0);
+    if (n) {
+      const sector = sectorByPath.get(r);
+      positionNode(n, sector.center, innerRadius, r, r, 0);
+    }
   });
 
-  // Position README at the center
+  // Position README at center
   centerNodes.forEach((n) => {
     n.tx = centerX;
     n.ty = centerY;
@@ -171,6 +163,7 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
     n.dist = 0;
   });
 
+  // Position orphans
   orphans.sort((a, b) => a.id.localeCompare(b.id));
   const orphanRadius = innerRadius + layerSpacing * 3;
   orphans.forEach((n, idx) => {

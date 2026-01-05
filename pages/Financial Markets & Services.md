@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of financial markets]]
 	- [[Problems of financial services]]
 - ## Ideas

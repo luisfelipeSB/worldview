@@ -190,8 +190,64 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
                 msgs.append(f"- {src} -> [[{t}]]")
         raise ValueError("\n".join(msgs))
 
+    # Compute assigned root for each node (closest root via BFS)
+    def bfs_distances(start_id: str) -> dict[str, int]:
+        """BFS to find distance from start_id to all reachable nodes."""
+        dist = {start_id: 0}
+        queue = [start_id]
+        for current in queue:
+            for neighbor in outbound.get(current, []):
+                if neighbor not in dist:
+                    dist[neighbor] = dist[current] + 1
+                    queue.append(neighbor)
+        return dist
+    
+    root_distances = {root_id: bfs_distances(root_id) for root_id in root_ids}
+    
+    assigned_root_by_node = {}
+    for node_id in all_ids:
+        best_root = None
+        best_dist = float('inf')
+        for root_id in root_ids:
+            dist = root_distances[root_id].get(node_id, float('inf'))
+            if dist < best_dist:
+                best_dist = dist
+                best_root = root_id
+        assigned_root_by_node[node_id] = best_root
+    
+    # Compute hierarchical ancestor paths based on outbound hierarchy from roots
+    # For each node, trace the primary path from its assigned root downward
+    ancestor_path_by_node = {}
+    for node_id in all_ids:
+        root_id = assigned_root_by_node[node_id]
+        if not root_id:
+            ancestor_path_by_node[node_id] = [node_id]
+            continue
+        
+        # BFS forward from root to find the shortest path to this node
+        parent_map = {root_id: None}
+        queue = [root_id]
+        for current in queue:
+            if current == node_id:
+                break
+            for child in outbound.get(current, []):
+                if child not in parent_map:
+                    parent_map[child] = current
+                    queue.append(child)
+        
+        # Reconstruct path from root to node using parent_map
+        path = []
+        current = node_id
+        while current is not None:
+            path.insert(0, current)
+            current = parent_map.get(current)
+        ancestor_path_by_node[node_id] = path
+    
     nodes = [{"id": n["id"], "title": n["title"], "content": n["content"], 
-              "affectedEntities": n["affectedEntities"]}
+              "affectedEntities": n["affectedEntities"],
+              "assignedRoot": assigned_root_by_node.get(n["id"]),
+              "subtreeRoot": ancestor_path_by_node.get(n["id"], [n["id"]])[1] if len(ancestor_path_by_node.get(n["id"], [])) > 1 else n["id"],
+              "ancestorPath": ancestor_path_by_node.get(n["id"], [n["id"]])}
              for n in sorted(nodes_by_id.values(), key=lambda x: x["id"].lower())]
 
     for k in inbound:

@@ -2,7 +2,7 @@
 	- Citizens
 	- Local Communities
 	- Financial Institutions
-	- Financial Actors
+	- Market Participants
 - Influences:
 	- [[Low transparency of government revenue collection]]
 	- [[Low transparency of government expenditure]]

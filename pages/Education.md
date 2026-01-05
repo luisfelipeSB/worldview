@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of education access and equity]]
 	- [[Problems of education infrastructures]]
 	- [[Problems of curricular relevance and adaptability]]

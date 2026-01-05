@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[Problems of market structure and concentration]]
 	- [[Problems of anti-competitive practices]]
 	- [[Problems of consumer exploitation]]
