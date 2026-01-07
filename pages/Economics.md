@@ -1,7 +1,7 @@
 - [[General problems of economics]]
 - [[Financial Systems]]
 - [[Public Finance]]
-- [[Industries]] *
+- [[Industries]]
 - [[Businesses & Labor]]
 - [[Commerce & Competition]]
 - [[Financial Markets & Services]]

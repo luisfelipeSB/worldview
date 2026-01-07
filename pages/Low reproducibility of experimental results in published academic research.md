@@ -1,0 +1,4 @@
+- Affected entities:
+	- Research Institutes
+- Influences:
+	- [[Low quality of published academic research]]

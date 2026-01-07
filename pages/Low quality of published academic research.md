@@ -1,0 +1,4 @@
+- Affected entities:
+	- Knowledge Institutions
+- Influences:
+	- [[Low rate of technological development]]

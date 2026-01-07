@@ -1,0 +1,13 @@
+- Affected entities:
+	- General Public
+	- Regulatory Agencies
+- Influences:
+	- [[Low algorithmic transparency in artificial intelligence systems]]
+	- [[Low reproducibility of artificial intelligence system outputs]]
+	- [[High degree of algorithmic bias in artificial intelligence systems]]
+	- [[High rate of hallucination in artificial intelligence system outputs]]
+	- [[Low human oversight and accountability over artificial intelligence systems]]
+	- [[Low efficacy of copyright enforcement mechanisms in artificial intelligence system training]]
+	- [[Low efficacy of detection mechanisms for artificial intelligence system outputs]]
+	- [[The occurrence of non-consensual image generation by artificial intelligence systems (deepfakes)]]
+	- [[Low degree of alignment between artificial intelligence systems' and humans' values]]

@@ -1,2 +1,1 @@
 - [[Low efficacy of economic data collection infrastructures]]
-- [[High concentration of risk in central economic authorities]]

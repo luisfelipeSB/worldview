@@ -1,28 +1,6 @@
--
--
-- High cost of pharmaceutical products relative to production costs
-- High cost of essential therapeutic treatments
--
-- [[Low availability of essential medicines and vaccines]]
-- Low accessibility of advanced medicines in low-income regions
-- Low accessibility and affordability of essential medicines
--
-- Low financial incentive for developing treatments for rare or tropical diseases
--
-- The occurrence of patent evergreening strategies
--
-- Low transparency of clinical trial data and negative results
-- Low transparency of clinical trial data and research outcomes
--
-- High degree of supply chain concentration for active pharmaceutical ingredients
-- High dependency on limited manufacturing sites or suppliers for critical drugs
-- Low manufacturing resilience and scalability for essential medicines
-- High rate of supply disruptions of critical pharmaceuticals
--
-- High risk of patient dependency on pain management medications
--
-- High cost and long timelines of drug research and development
--
-- Low rate of successful translation of biomedical research into approved therapies
--
-- High misalignment between public health needs and pharmaceutical research incentives
+- [[Low transparency and traceability across pharmaceutical supply chains]]
+- [[High rate of pharmaceutical supply chain disruptions]]
+- [[Low degree of incentive for drug development in alignment for societal needs]]
+- [[Low transparency of clinical trial data and research outcomes]]
+- [[High cost and long timelines of drug research and development]]
+- [[High risk of patient dependency on pain management medications]]

@@ -1,0 +1,7 @@
+- Affected entities:
+	- Research Institutes
+- Influences:
+	- [[Low reproducibility of experimental results in published academic research]]
+	- [[High prevalence of errors in published academic research]]
+	- [[High prevalence of fraud in published academic research]]
+	- [[High rate of duplicate publication and redundant academic research]]

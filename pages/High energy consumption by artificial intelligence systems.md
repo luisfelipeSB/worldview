@@ -1,0 +1,4 @@
+- Affected entities:
+	- Artificial Intelligence Companies
+- Influences:
+	- [[High cost of electricity for end consumers]]

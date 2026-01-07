@@ -1,0 +1,5 @@
+- Affected entities:
+	- Cloud Service Providers
+- Influences:
+	- [[High cost of electricity for end consumers]]
+	- [[High energy consumption by artificial intelligence systems]]

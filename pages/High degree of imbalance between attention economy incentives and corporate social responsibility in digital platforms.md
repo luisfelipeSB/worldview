@@ -1,0 +1,7 @@
+- Affected entities:
+	- Online Communities
+- Influences:
+	- [[High degree of imbalance between attention economy incentives and social responsibility in content creation]]
+	- [[Low transparency of recommender systems in digital platforms]]
+	- [[Low efficacy of content moderation systems in digital platforms]]
+	- [[The occurrence of deceptive design patterns in digital platform user interfaces]]

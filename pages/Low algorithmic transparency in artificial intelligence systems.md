@@ -1,0 +1,4 @@
+- Affected entities:
+	- Artificial Intelligence Companies
+- Influences:
+	- [[Low reliability of artificial intelligence systems]]

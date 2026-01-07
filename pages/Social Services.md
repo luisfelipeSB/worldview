@@ -1,4 +1,4 @@
-- [[Education]] *
+- [[Education]]
 - [[Healthcare]]
 - [[Welfare Services]]
 - [[Emergency Services]]

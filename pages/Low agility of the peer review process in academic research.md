@@ -1,0 +1,5 @@
+- Affected entities:
+	- Research Institutes
+	- Researchers & Academics
+- Influences:
+	- [[High latency between submission and publication of academic research]]

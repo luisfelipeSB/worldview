@@ -1,2 +1,4 @@
 - Affected entities:
 	- The Legislative
+- Influences:
+	- [[Low efficacy of passed legislation in addressing targeted problems]]

@@ -1,2 +1,4 @@
 - Affected entities:
 	- Governance Entities
+- Influences:
+	- [[Low efficacy of continuity of government protocols]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Content Creators
+- Influences:
+	- [[Low efficacy of copyright attribution mechanisms for artificial intelligence system outputs]]

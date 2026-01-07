@@ -1,0 +1,6 @@
+- Affected entities:
+	- Consumers
+- Influences:
+	- [[Low transparency of pricing in consumer markets]]
+	- [[Low transparency and traceability across food supply chains]]
+	- [[Low transparency and traceability across pharmaceutical supply chains]]

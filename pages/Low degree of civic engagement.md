@@ -1,2 +1,4 @@
 - Affected entities:
 	- Citizens
+- Influences:
+	- [[Low rate of voter turnout]]

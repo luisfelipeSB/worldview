@@ -1,0 +1,4 @@
+- Affected entities:
+	- The Legislative
+- Influences:
+	- [[Low adoption of feedback mechanisms in policy monitoring]]

@@ -4,3 +4,4 @@
 	- [[The occurrence of regulatory capture]]
 	- [[Low degree of impartiality in government action]]
 	- [[High degree of corruption in government]]
+	- [[The occurrence of collusion in the procurement of public projects]]

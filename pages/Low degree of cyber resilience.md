@@ -5,3 +5,4 @@
 	- [[High concentration of risk in centralized governance institutions]]
 	- [[High concentration of risk in centralized financial institutions]]
 	- [[High concentration of risk in centralized critical infrastructures]]
+	- [[High concentration of risk in centralized digital platform ecosystems]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Research Institutes
+- Influences:
+	- [[Low amount of academic researchers]]

@@ -1,4 +1,3 @@
-- This section is kind of a mess
 - [[Low rate of voter turnout]]
 - [[High concentration of risk in centralized governance institutions]]
 - [[Low degree of incentive for civic engagement]]
@@ -9,5 +8,4 @@
 - [[Low public trust in government institutions]]
 - [[High degree of political polarization]]
 - [[The occurrence of systemic discrimination]]
-- Institutional resilience, continuity of government!
-- Also, low transparency in government contracting
+- [[Low resilience of government]]

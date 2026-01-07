@@ -1,2 +1,3 @@
 - [[Low degree of food security]]
 - [[High degree of malnutrition]]
+- [[Low degree of access to medicines]]

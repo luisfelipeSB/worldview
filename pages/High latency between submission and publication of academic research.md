@@ -1,0 +1,5 @@
+- Affected entities:
+	- Research Institutes
+	- Researchers & Academics
+- Influences:
+	- [[Low rate of technological development]]

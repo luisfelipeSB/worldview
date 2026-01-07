@@ -5,3 +5,4 @@
 - Influences:
 	- [[High energy consumption by manufacturing processes]]
 	- [[High energy consumption by communities]]
+	- [[High energy consumption by data centers]]

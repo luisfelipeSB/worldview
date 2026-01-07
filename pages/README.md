@@ -1,5 +1,6 @@
 ## What is this?
 - objective explanation
+	- As evidenced by the project's title, this is an open [worldview](https://en.wikipedia.org/wiki/Worldview)
 	- an open worldview
 	- a consolidated understanding of the complexity of modern societies, as well as its challenges and opportunities.
 	- this is work in progress

@@ -1,4 +1,6 @@
 - Affected entities:
 	- Citizens
 - Influences:
+	- [[Low degree of alignment between academic research investment and societal needs]]
 	- [[Low degree of alignment between industry research and development investment and societal needs]]
+	- [[Low efficacy of government expenditure in alignment with policy goals and societal needs]]

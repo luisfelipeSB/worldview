@@ -2,3 +2,5 @@
 	- Executive Agencies
 - Influences:
 	- [[Low capacity of executive bodies to meet policy goals]]
+	- [[Low interagency cooperation in maintaining public order]]
+	- [[Low efficacy of interagency coordination protocols during disasters]]

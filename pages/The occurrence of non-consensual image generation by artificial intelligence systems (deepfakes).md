@@ -1,0 +1,4 @@
+- Affected entity:
+	- Any Entity
+- Influences:
+	- [[High degree of spread of misinformation and disinformation in digital platforms]]

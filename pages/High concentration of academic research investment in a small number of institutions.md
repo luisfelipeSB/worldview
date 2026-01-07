@@ -1,0 +1,4 @@
+- Affected entities:
+	- Research Institutes
+- Influences:
+	- [[Low degree of alignment between academic research investment and societal needs]]

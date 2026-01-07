@@ -1,0 +1,5 @@
+- Affected entities:
+	- Researchers & Academics
+- Influences:
+	- [[Low efficacy of the peer review process in ensuring academic research quality]]
+	- [[High degree of publication bias favoring positive or novel findings]]

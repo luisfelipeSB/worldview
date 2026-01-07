@@ -1,0 +1,2 @@
+- Affected entities:
+	- Online Communities

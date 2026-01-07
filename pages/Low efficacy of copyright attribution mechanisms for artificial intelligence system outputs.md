@@ -1,0 +1,4 @@
+- Affected entities:
+	- Content Creators
+- Influences:
+	- [[The occurrence of conflicts surrounding aritificial intelligence and copyright]]

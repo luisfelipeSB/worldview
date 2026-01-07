@@ -1,4 +1,4 @@
-- [[High concentration of risk in banks]]
+- [[High concentration of risk in centralized financial institutions]]
 - [[High cost of bank fees]]
 - [[High degree of financial surveillance by banks]]
 - [[Low transparency of credit scoring by banks]]

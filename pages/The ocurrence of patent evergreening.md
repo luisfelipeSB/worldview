@@ -1,0 +1,3 @@
+- Affectet entities:
+	- Producers
+	- Consumers

@@ -2,6 +2,7 @@
 - Most Entities
 - Any Entity
 - Demographic Entities
+  collapsed:: true
 	- General Population Segments
 	  collapsed:: true
 		- General Public
@@ -85,9 +86,9 @@
 		- Advocacy Groups
 		- Labor Unions
 - Economic Entities
+  collapsed:: true
 	- The Unemployed
 	- Workers
-	  collapsed:: true
 		- Informal Workers
 		- Freelancers
 		- Outsourced Workers
@@ -108,6 +109,7 @@
 			- Multinational Enterprises
 			- Monopolies/Oligopolies
 	- Industrial Actors
+	  collapsed:: true
 		- R&D Labs
 		- Consumers
 		- Producers
@@ -117,14 +119,17 @@
 		- Manufacturing Companies
 		- Agribusiness
 		- Food Companies
+		- Pharmaceutical Companies
 		- Industry Associations
 	- Financial Institutions
+	  collapsed:: true
 		- Banks
 		- Central Banks
 		- Stock Exchanges
 		- Economic Authorities
 		- Fiscal Authorities
 	- Financial Market Participants
+	  collapsed:: true
 		- Buyers
 		- Sellers
 		- Stockbrokers
@@ -181,11 +186,12 @@
 		- Telecommunications Networks
 		- Network Operators
 		- Cloud Service Providers
+		- Artificial Intelligence Companies
 		- Data Centers
 		- Cloud Operators
 		- Peer-to-Peer Networks
 		- Peer-to-Peer Node Operators
-		- Digital Service Platforms
+		- Digital Platforms
 		- Payment Service Providers
 		- E-Commerce Platforms
 - Healthcare Entities
@@ -194,8 +200,8 @@
 	- Healthcare Facilities
 	- Healthcare Workers
 - Academia
-  collapsed:: true
 	- Learners
+	  collapsed:: true
 		- Students in Primary/Secondary Education
 		- Students in Tertiary Education
 		- Vocational Trainees
@@ -203,6 +209,7 @@
 	- Educators
 	- Education Institutions
 	- Knowledge Institutions
+		- Researchers & Academics
 		- Research Institutes
 		- Public Policy Institutes
 		- Learned Societies

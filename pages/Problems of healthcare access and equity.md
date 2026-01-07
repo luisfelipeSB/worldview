@@ -1,4 +1,4 @@
-- [[Low availability of essential medicines and vaccines]]
+- [[High cost of essential medicines and vaccines]]
 - [[High cost of basic healthcare services]]
 - [[High cost of specialized healthcare services]]
 - [[High disparity in healthcare infrastructure quality between regions]]

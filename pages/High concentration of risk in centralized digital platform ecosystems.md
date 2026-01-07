@@ -1,0 +1,5 @@
+- Affected entities:
+	- Online Communities
+- Influences:
+	- [[High rate and impact of data breaches in digital platforms]]
+	- [[Low degree of accountability in platform governance and decision-making processes]]

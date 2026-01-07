@@ -2,5 +2,4 @@
 	- Food Companies
 	- Consumers
 - Influences:
-	- [[Low degree of food security]]
-	- [[High degree of malnutrition]]
+	- [[High cost of staple foods]]

@@ -1,0 +1,4 @@
+- Affected entities:
+	- Governance Entities
+- Influences:
+	- [[Low resilience of government]]

@@ -1,4 +1,4 @@
-- [[General problems of governance]] *
+- [[General problems of governance]]
 - [[Records Management]]
 - [[The Legislative]]
 - [[The Executive]]
