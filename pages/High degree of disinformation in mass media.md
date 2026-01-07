@@ -1,0 +1,5 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[High degree of political polarization]]
+	- [[Low public trust in government institutions]]

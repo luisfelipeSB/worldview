@@ -1,0 +1,7 @@
+- Affected entities:
+	- Citizens
+	- Local Communities
+	- Financial Institutions
+	- Financial Actors
+- Influences:
+	- [[The occurrence of collusion in the procurement of public projects]]

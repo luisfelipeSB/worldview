@@ -1,0 +1,2 @@
+- Affected entities:
+	- Informal Workers

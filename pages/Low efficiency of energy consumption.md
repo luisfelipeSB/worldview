@@ -2,3 +2,6 @@
 	- General Public
 	- Private Enterprises
 	- Electrical Utility Companies
+- Influences:
+	- [[High energy consumption by manufacturing processes]]
+	- [[High energy consumption by communities]]

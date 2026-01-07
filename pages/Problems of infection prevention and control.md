@@ -1,17 +1,4 @@
--
--
-- Low compliance with hand hygiene protocols in healthcare facilities
-- High rate of cross-contamination between patients and staff
-- Low efficacy of sterilization processes for reusable medical instruments
-- The occurrence of breaches in isolation protocols for contagious diseases
-- Low adequacy of ventilation systems for airborne pathogen control
-- Low efficacy of antimicrobial stewardship programs in clinical settings
-- High rate of improper disposal of hazardous biomedical waste
--
-- Low adherence to infection prevention and control protocols in healthcare facilities
-- High rate of healthcare-associated infections
-- Low efficacy of surveillance and early detection of infectious outbreaks
-- Low availability or improper use of personal protective equipment
-- High rate of antimicrobial resistance
-- Low standardization of infection control practices across healthcare facilities
-- Low efficacy of environmental cleaning and sterilization procedures
+- [[Low adherence to infection prevention and control standards and regulations in healthcare facilities]]
+  id:: 695c4e38-7227-496d-b01c-def10b035033
+- [[Low efficacy of disease surveillance systems]]
+- [[Low efficacy of outbreak response plans]]

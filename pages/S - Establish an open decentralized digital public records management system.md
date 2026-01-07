@@ -3,8 +3,8 @@
 	- Components:
 		- [[{an open decentralized digital platform for records management}]]
 - Addresses:
-	- [[High concentration of risk of centralized registries]]
-	- [[Low efficacy of registry systems]]
+	- [[High concentration of risk of centralized government registries]]
+	- [[Low efficacy of government  registry systems]]
 	- [[Low consistency of information across governmental registries]]
 	- [[High degree of information duplication across governmental registries]]
 	- [[Low degree and efficacy of record linkage across governmental registries]]

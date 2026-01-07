@@ -1,0 +1,4 @@
+- Affected entities:
+	- Agribusiness
+- Influences:
+	- [[High rate of soil erosion and degradation in arable lands]]

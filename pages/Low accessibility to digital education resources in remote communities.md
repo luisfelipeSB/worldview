@@ -4,4 +4,3 @@
 	- Indigenous Peoples
 	- Students in Primary/Secondary Education
 	- Students in Tertiary Education
-	- Education Institutions (in remote communities)

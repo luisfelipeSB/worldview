@@ -1,0 +1,2 @@
+- [[Low degree of food security]]
+- [[High degree of malnutrition]]

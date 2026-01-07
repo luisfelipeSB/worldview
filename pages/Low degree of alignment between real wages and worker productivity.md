@@ -1,3 +1,5 @@
 - Affected entities:
 	- The Working Class
 	- Private Enterprises
+- Influences:
+	- [[High rate of turnover of skilled workers]]

@@ -2,6 +2,6 @@
 	- Citizens
 - Influences:
 	- [[Low degree of alignment between government officials' and the public's interest]]
-	- [[Low degree of transparency in public governance processes]]
+	- [[Low transparency in public governance processes]]
 	- [[Low public trust in government institutions]]
 	- [[Low degree of civic engagement]]

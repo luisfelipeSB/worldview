@@ -1,0 +1,5 @@
+- Affected entities:
+	- Local Fauna
+	- Farmers
+- Influences:
+	- [[The occurrence of disease outbreaks]]

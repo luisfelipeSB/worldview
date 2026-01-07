@@ -1,2 +1,4 @@
+- [[Low amount of healthcare professionals]]
 - [[High degree of mismanagement in healthcare institutions]]
+- [[Low amount of investment in healthcare infrastructures]]
 - [[High disparity in healthcare infrastructure quality between regions]]

@@ -1,2 +1,2 @@
-- [[Low quality of education infrastructures]]
+- [[Low amount or efficiency of investment in education infrastructures]]
 - [[High disparity in education infrastructure quality between regions]]

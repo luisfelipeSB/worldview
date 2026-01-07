@@ -1,0 +1,6 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[High degree of misinformation and sensationalism in mass media]]
+	- [[High degree of disinformation in mass media]]
+	- [[Low diversity of perspectives and content in mass media]]

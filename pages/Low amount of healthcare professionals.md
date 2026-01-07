@@ -1,0 +1,3 @@
+- Affected entities:
+	- Healthcare Institutions
+	- Healthcare Workers

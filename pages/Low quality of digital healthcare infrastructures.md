@@ -1,0 +1,6 @@
+- Affected entities:
+	- Healthcare Institutions
+	- Healthcare Workers
+	- General Public
+- Influences:
+	- [[Low interoperability of healthcare information systems and data]]

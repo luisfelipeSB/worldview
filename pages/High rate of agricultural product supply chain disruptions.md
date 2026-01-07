@@ -1,4 +1,3 @@
 - Affected entities:
-	- Producers
-	- Supply Chains
+	- Agribusiness
 	- Consumers

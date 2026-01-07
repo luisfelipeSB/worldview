@@ -1,14 +1,1 @@
--
--
-- The occurrence of collusion and price-fixing among competitors
-- The occurrence of predatory pricing strategies
-- The occurrence of exclusionary vertical restraints (tying, bundling, or exclusive dealing)
-- The occurrence of abuse of intellectual property rights to stifle competition (e.g., patent thickets)
-- The occurrence of non-compete or no-poach agreements in labor markets
--
-- The occurrence of price-fixing agreements among competitors
-- The occurrence of collusion in procurement and bidding processes
-- The occurrence of predatory pricing in competitive markets
-- High degree of exclusionary contracting practices (exclusive dealing, tying)
-- High degree of abuse of dominant market position
-- Low efficacy of competition law enforcement
+- [[Low efficacy of competition law in preventing anti-competitive practices]]

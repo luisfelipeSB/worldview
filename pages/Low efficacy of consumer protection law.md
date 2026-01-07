@@ -1,0 +1,10 @@
+- Affected entities:
+	- Consumers
+- Influences:
+	- [[The occurrence of false advertising]]
+	- [[The occurrence of planned obsolescence]]
+	- [[The occurrence of information asymmetry between consumers and producers]]
+	- [[High degree of vendor lock-in and High switching barriers for consumers]]
+	- [[Low transparency of pricing in consumer markets]]
+	- [[Low efficacy of consumer dispute resolution mechanisms]]
+	- [[Low degree of consumer bargaining power relative to producers]]

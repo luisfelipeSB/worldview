@@ -1,0 +1,2 @@
+- [[High susceptibility of audiences to sensationalist content]]
+- [[The occurrence of conflicts surrounding aritificial intelligence and copyright]]

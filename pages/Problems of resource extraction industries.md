@@ -1,3 +1,4 @@
+- [[Low amount of some raw materials]]
 - [[Low amount of extraction industry workers]]
 - [[High cost of resource extraction infrastructures]]
 - [[Low efficacy of environmental remediation systems]]

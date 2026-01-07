@@ -1,0 +1,8 @@
+- Affected entities:
+	- Healthcare Workers
+	- General Public
+- Influences:
+	- [[Low efficacy and standardization of environmental sterilization and ventilation systems in healthcare facilities]]
+	- [[Low efficacy and standardization of isolation procedures in healthcare facilities]]
+	- [[Low efficacy of biomedical waste disposal procedures in healthcare facilities]]
+	- [[Low availability or efficacy of personal protective equipment in healthcare facilities]]

@@ -2,7 +2,7 @@
 - [[Low rate of voter turnout]]
 - [[High concentration of risk in centralized governance institutions]]
 - [[Low degree of incentive for civic engagement]]
-- [[Low degree of transparency in public governance processes]]
+- [[Low transparency in public governance processes]]
 - [[Low degree of accountability over public governance failures]]
 - [[The occurrence of encroachment between branches of government]]
 - [[The occurrence of conflicts of interest in government decision-making]]

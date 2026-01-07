@@ -1,0 +1,6 @@
+- [[Low efficacy of mitigation mechanisms for improper agricultural practices]]
+- [[High rate of food supply chain disruptions]]
+- [[High rate of agricultural product supply chain disruptions]]
+- [[High rate of food loss and waste across supply chains]]
+- [[Low transparency and traceability across food supply chains]]
+- [[High consumption of ultra-processed foods with low nutritional value]]

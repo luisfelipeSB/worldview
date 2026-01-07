@@ -1,0 +1,10 @@
+- Affectet entities:
+	- Consumers
+- Influences:
+	- [[The occurrence of price-fixing agreements]]
+	- [[The occurrence of predatory pricing strategies]]
+	- [[The occurrence of antipoaching agreements]]
+	- [[The occurrence of exclusionary contracting]]
+	- [[The occurrence of collusion in procurement processes]]
+	- [[The occurrence of abuse of intellectual property rights]]
+	- [[The occurrence of abuse of market dominance]]

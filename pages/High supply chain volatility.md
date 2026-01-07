@@ -2,3 +2,6 @@
 	- Producers
 	- Supply Chains
 	- Consumers
+- Influences:
+	- [[High rate of food supply chain disruptions]]
+	- [[High rate of agricultural product supply chain disruptions]]

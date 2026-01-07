@@ -1,0 +1,4 @@
+- Affected entities:
+	- All Entities
+- Influences:
+	- [[High cost of water for end consumers]]

@@ -1,5 +1,5 @@
 - [[High cost of social security benefits]]
-- [[Low degree of coverage of social security systems]]
+- [[Low coverage of social security systems]]
 - [[Low quality and flexibility of social security benefits]]
 - [[High complexity of social security enrollment processes]]
 - [[Low portability of social security benefits across regions]]

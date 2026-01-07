@@ -1,2 +1,6 @@
 - Affected entities:
 	- Manufacturing Companies
+- Influences:
+	- [[High energy consumption by manufacturing processes]]
+	- [[High water consumption by manufacturing processes]]
+	- [[High raw material consumption by manufacturing processes]]

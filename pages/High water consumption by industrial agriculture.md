@@ -1,0 +1,5 @@
+- Affected entities:
+	- All Entities
+- Influences:
+	- [[High cost of water for end consumers]]
+	- [[High environmental impact of industrial agriculture]]

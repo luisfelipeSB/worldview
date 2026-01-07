@@ -1,0 +1,6 @@
+- Affected entities:
+	- Rural Populations
+	- Isolated Communities
+	- Indigenous Peoples
+	- Students in Primary/Secondary Education
+	- Students in Tertiary Education

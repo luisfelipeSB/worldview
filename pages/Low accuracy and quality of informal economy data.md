@@ -1,0 +1,4 @@
+- Affected entities:
+	- Financial Institutions
+- Influences:
+	- [[Low accuracy and quality of economic data]]

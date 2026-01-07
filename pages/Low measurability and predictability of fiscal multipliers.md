@@ -2,3 +2,5 @@
 	- Governance Entities
 	- Citizens
 	- Private Enterprises
+- Influences:
+	- [[Low efficacy of fiscal policies]]

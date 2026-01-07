@@ -1,4 +1,3 @@
-- Não se esqueça de remover os ideas text
 - Governance:
 	- [[S - Establish an open decentralized digital public governance system]]
 	- [[S - Establish an open decentralized digital public records management system]]

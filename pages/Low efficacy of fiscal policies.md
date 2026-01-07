@@ -1,0 +1,4 @@
+- Affected entities:
+	- Most Entities
+- Influences:
+	- [[Low efficacy of government expenditure in alignment with policy goals and societal needs]]

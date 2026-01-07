@@ -1,7 +1,7 @@
 - Affected entities:
 	- Education Institutions
 - Influences:
-	- [[Low degree of personalization of teaching and assessment methods for individual student interests and characteristics]]
+	- [[Low personalization of teaching and assessment methods for individual student interests and characteristics]]
 	- [[Low degree of alignment between assessment methods and student competence]]
 	- [[High degree of occupational stress, burnout, and turnover among educators]]
 	- [[High rate of bullying in learning environments]]

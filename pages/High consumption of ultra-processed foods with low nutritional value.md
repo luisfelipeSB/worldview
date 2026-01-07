@@ -1,0 +1,4 @@
+- Affected entities:
+	- General Public
+- Influences:
+	- [[High adherence to unhealthy dietary habits]]

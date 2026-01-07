@@ -1,0 +1,4 @@
+- Affected entities:
+	- Healthcare Workers
+	- General Public
+	- Ecosystems

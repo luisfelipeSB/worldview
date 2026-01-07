@@ -2,4 +2,5 @@
 	- Learners
 	- Educators
 - Influences:
+	- [[High susceptibility of educational facilities and equipment to degradation and obsolescence]]
 	- [[High degree of overcrowding in classrooms]]

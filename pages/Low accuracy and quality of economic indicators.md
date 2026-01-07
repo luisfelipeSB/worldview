@@ -1,0 +1,5 @@
+- Affected entities:
+	- Financial Institutions
+	- Private Enterprises
+- Influences:
+	- [[Low quality of economic policy-making]]

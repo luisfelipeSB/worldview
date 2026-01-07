@@ -2,8 +2,8 @@
 - Most Entities
 - Any Entity
 - Demographic Entities
-  collapsed:: true
 	- General Population Segments
+	  collapsed:: true
 		- General Public
 		- Citizens
 		- Non-Citizens
@@ -32,7 +32,6 @@
 		- The Middle-Upper Class
 		- The Upper Class
 	- Socially Vulnerable Groups
-	  collapsed:: true
 		- Minorities
 		  id:: 6920bd5f-235d-4ebd-974e-723a710a2985
 		- People with Disabilities
@@ -109,7 +108,6 @@
 			- Multinational Enterprises
 			- Monopolies/Oligopolies
 	- Industrial Actors
-	  collapsed:: true
 		- R&D Labs
 		- Consumers
 		- Producers
@@ -117,13 +115,16 @@
 		- Supply Chains
 		- Resource Extraction Companies
 		- Manufacturing Companies
+		- Agribusiness
+		- Food Companies
 		- Industry Associations
 	- Financial Institutions
 		- Banks
 		- Central Banks
 		- Stock Exchanges
 		- Economic Authorities
-	- Market Participants
+		- Fiscal Authorities
+	- Financial Market Participants
 		- Buyers
 		- Sellers
 		- Stockbrokers
@@ -133,6 +134,7 @@
 		- Creditors/Lenders
 		- Borrowers
 - Infrastructural Entities
+  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies
@@ -174,6 +176,7 @@
 		- Postal Service Providers
 		- Public Transport Companies
 	- ICT Infrastructure Providers & Systems
+	  collapsed:: true
 		- Internet Service Providers
 		- Telecommunications Networks
 		- Network Operators
@@ -185,6 +188,11 @@
 		- Digital Service Platforms
 		- Payment Service Providers
 		- E-Commerce Platforms
+- Healthcare Entities
+  collapsed:: true
+	- Healthcare Institutions
+	- Healthcare Facilities
+	- Healthcare Workers
 - Academia
   collapsed:: true
 	- Learners
@@ -198,10 +206,6 @@
 		- Research Institutes
 		- Public Policy Institutes
 		- Learned Societies
-- Healthcare
-  collapsed:: true
-	- Healthcare Institutions
-	- Healthcare Workers
 - Vocations
   collapsed:: true
 	- Entrepreneurs

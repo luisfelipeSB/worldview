@@ -1,16 +1,6 @@
--
--
-- High rate of diagnostic and medication errors
-- Low adoption of evidence-based clinical guidelines in practice
-- High latency in the translation of medical research to clinical practice
-- Low efficacy of treatments for rare and orphan diseases
-- High rate of hospital-acquired infections
-- Low personalization of treatment plans for complex conditions
--
-- High variability in treatment outcomes for similar conditions
-- Low efficacy of diagnostic processes
-- Low degree of evidence-based practice adoption
-- High rate of medical errors or adverse events
-- Low personalization of treatments
--
-- Long waiting times for non-emergency healthcare services
+- [[Low personalization of medical treatments]]
+- [[Low efficacy of medical treatments for rare diseases]]
+- [[Low efficacy of medical diagnosis processes]]
+- [[High rate of medical errors]]
+- [[Low adoption of evidence-based practices in healthcare]]
+- [[High waiting times for non-emergency healthcare services]]

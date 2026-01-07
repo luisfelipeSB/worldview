@@ -1,4 +1,5 @@
 - Affected entities:
-	- Governance Entities
-	- Citizens
+	- Financial Institutions
 	- Private Enterprises
+- Influences:
+	- [[Low accuracy and quality of economic data]]

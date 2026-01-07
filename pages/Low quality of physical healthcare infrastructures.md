@@ -1,0 +1,8 @@
+- Affected entities:
+	- Healthcare Institutions
+	- Healthcare Facilities
+	- Healthcare Workers
+	- General Public
+- Influences:
+	- [[High susceptibility of healthcare facilities and equipment to degradation and obsolescence]]
+	- [[High degree of overcrowding in hospitals]]

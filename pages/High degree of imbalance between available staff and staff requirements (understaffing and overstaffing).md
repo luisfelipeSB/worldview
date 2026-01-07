@@ -2,6 +2,7 @@
 	- Employers
 - Influences:
 	- [[Low amount of educators]]
+	- [[Low amount of healthcare professionals]]
 	- [[Low amount of first responders]]
 	- [[Low amount of industry researchers and engineers]]
 	- [[Low amount of logisticians]]

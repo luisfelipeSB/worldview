@@ -2,3 +2,4 @@
 	- General Public
 - Influences:
 	- [[High prevalence of preventable diseases and conditions]]
+	- [[High degree of malnutrition]]

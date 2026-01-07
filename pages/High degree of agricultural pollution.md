@@ -1,0 +1,4 @@
+- Affected entities:
+	- Agribusiness
+- Influences:
+	- [[High environmental impact of industrial agriculture]]

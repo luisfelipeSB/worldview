@@ -1,0 +1,4 @@
+- Affected entities:
+	- Consumers
+- Influences:
+	- [[The occurrence of drip pricing and hidden fees]]

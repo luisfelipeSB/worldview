@@ -3,5 +3,4 @@
 	- Supply Chains
 	- Consumers
 - Influences:
-	- [[High rate of supply chain disruptions]]
 	- [[High supply chain volatility]]
