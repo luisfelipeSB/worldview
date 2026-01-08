@@ -1,4 +1,4 @@
-## What is this?
+- ## What is this?
 - This is a worldview open to anyone who would like to contribute to a collective understanding of the challenges and opportunities of modern complex societies.
 - Problems are undesirable situations that are inherently inexhaustible and deeply interrelated. We present here an approximation of them, each expressed as some kind of imbalance.
 - Solutions attempt to get us from these undesirable situations to desirable ones, either by correcting imbalances, or avoiding these situations altogether. We must reason about whether each one is worth pursuing.

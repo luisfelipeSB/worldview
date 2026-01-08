@@ -2,6 +2,6 @@
 	- Citizens
 	- Local Communities
 	- Financial Institutions
-	- Market Participants
+	- Financial Market Participants
 - Influences:
 	- [[The occurrence of collusion in the procurement of public projects]]

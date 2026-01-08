@@ -2,6 +2,6 @@
 	- Citizens
 	- Private Enterprises
 	- Financial Institutions
-	- Market Participants
+	- Financial Market Participants
 - Influences:
 	- [[Low economic power]]

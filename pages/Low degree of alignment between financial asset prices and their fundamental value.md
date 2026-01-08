@@ -1,5 +1,5 @@
 - Affected entities:
-	- Market Participants
+	- Financial Market Participants
 - Influences:
 	- [[High volatility of financial asset prices]]
 	- [[The occurrence of speculative bubbles]]

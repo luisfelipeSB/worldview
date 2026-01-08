@@ -1,2 +1,2 @@
 - Affected entities:
-	- Market Participants
+	- Financial Market Participants

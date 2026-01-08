@@ -1,4 +1,4 @@
 - Affected entities:
-	- Market Participants
+	- Financial Market Participants
 - Influences:
 	- [[High susceptibility of financial markets to manipulation]]

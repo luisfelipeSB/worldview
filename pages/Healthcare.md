@@ -1,4 +1,4 @@
-## Problems
+- ## Problems
 	- [[General problems of healthcare and public health]]
 	- [[Problems of preventive health and health monitoring]]
 	- [[Problems of healthcare access and equity]]

@@ -1,4 +1,4 @@
 - Affected entities:
-	- Market Participants
+	- Financial Market Participants
 - Influences:
 	- [[The occurrence of financial market crashes]]

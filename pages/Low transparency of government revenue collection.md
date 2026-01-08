@@ -2,4 +2,4 @@
 	- Citizens
 	- Local Communities
 	- Financial Institutions
-	- Market Participants
+	- Financial Market Participants

@@ -1,4 +1,3 @@
--
 - [[The occurrence of fiscal dominance over monetary policy]]
 - Low efficacy of monetary policy transmission mechanisms
 - Low accessibility to monetary authority economic data
