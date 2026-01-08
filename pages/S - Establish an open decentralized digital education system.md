@@ -1,5 +1,5 @@
 - Description:
-	- Overview: An education system based on an open decentralized digital platform.
+	- Overview: An education system based on an open decentralized digital platform that provides learners and educators with extensive flexibility without compromising education quality.
 	- Components:
 		- [[{an open decentralized digital platform for education}]]
 - Addresses:
@@ -11,7 +11,7 @@
 - Fitness:
 	- Directness: High
 	- Technological practicality: High
-	- Economic practicality: High
+	- Economic practicality: Medium
 	- Sociopolitical practicality: Low
 	- Scalability: High
 	- Incorruptibility: High

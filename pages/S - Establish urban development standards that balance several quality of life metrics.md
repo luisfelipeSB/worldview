@@ -1,0 +1,27 @@
+- Description:
+	- Overview: An urban development approach based on a spatial planning platform that seeks to balance several quality of life metrics.
+	- Components:
+		- [[{a spatial planning platform}]]
+		- [[{a community engagement platform}]]
+- Addresses:
+	- [[Low efficacy of urban planning]]
+	- [[Low efficacy of zoning strategies]]
+	- [[High rate of uncontrolled urban expansion (urban sprawl)]]
+	- [[Low efficacy of integration of natural ecosystems within urban structures]]
+	- [[Low resilience of urban infrastructures to environmental stressors]]
+	- [[Low efficacy of urban infrastructure integrity monitoring]]
+	- [[Low efficacy of urban illumination strategies]]
+	- [[Low efficacy of urban ventilation strategies]]
+	- [[Low efficacy of urban noise control strategies]]
+	- [[Low degree of walkability in urban areas]]
+	- [[Low quality and diversity of housing]]
+	- [[Low availability of community engagement infrastructures]]
+	- [[Low degree of incentive for community engagement]]
+- Fitness:
+	- Directness: High
+	- Technological practicality: Medium
+	- Economic practicality: Medium
+	- Sociopolitical practicality: Low
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: Medium

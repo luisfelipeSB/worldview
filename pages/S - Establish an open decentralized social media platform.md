@@ -1,9 +1,13 @@
 - Description:
-	- Overview:
+	- Overview: A social media platform that adopts an open governance model.
 	- Components:
 		- [[{an open decentralized social media platform}]]
 - Addresses:
-	-
+	- [[High concentration of risk in centralized digital platform ecosystems]]
+	- [[High degree of imbalance between attention economy incentives and corporate social responsibility in digital platforms]]
+	- [[Low degree of user control over personal data in digital platforms]]
+	- [[The occurrence of arbitrary deplatforming of users in digital platforms]]
+	- [[High rate of digital platform policy and API changes]]
 - Fitness:
 	- Directness:
 	- Technological practicality:

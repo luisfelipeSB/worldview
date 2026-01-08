@@ -1,11 +1,22 @@
-- Addresses:
-	-
 - Description:
-	- The
+	- Overview: A public transport system based on a dynamic ride-sharing platform, integrated with with a smart road network.
+	- Components:
+		- [[{a dynamic ride-sharing public transport platform}]]
+		- [[{a smart road network}]]
+- Addresses:
+	- [[Low efficacy and flexibility of public transport routes]]
+	- [[Low reliability of public transport schedules]]
+	- [[Low average occupancy rate of public transport vehicles]]
+	- [[Low integration of transport modalities in public transport systems]]
+	- [[Low efficacy of traffic signaling mechanisms in urban transport networks]]
+	- [[Low efficiency of emergency service routing]]
+	- [[Low efficiency of freight transport routing]]
+	- [[Low efficiency of courier service routing]]
 - Fitness:
-	- Directness:
-	- Technological practicality:
-	- Economic practicality:
-	- Scalability:
-	- Incorruptibility:
-	- Efficiency:
+	- Directness: High
+	- Technological practicality: Medium
+	- Economic practicality: Low
+	- Sociopolitical practicality: Low
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: Medium

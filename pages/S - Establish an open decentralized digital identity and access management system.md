@@ -1,14 +1,15 @@
 - Description:
-	- Overview:
+	- Overview: An authentication/authorization ecosystem based on open standards
 	- Components:
 		- [[{an open decentralized digital identity system}]]
 		- [[{an open digital authorization system}]]
 - Addresses:
-	- ... digital platforms
+	- [[Low degree of user control over personal data in digital platforms]]
 - Fitness:
-	- Directness:
-	- Technological practicality:
-	- Economic practicality:
-	- Scalability:
-	- Incorruptibility:
-	- Efficiency:
+	- Directness: High
+	- Technological practicality: Medium
+	- Economic practicality: High
+	- Sociopolitical practicality: Medium
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: High

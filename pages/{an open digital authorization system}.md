@@ -1,4 +1,5 @@
 - Details:
-	- Uses [[{an open decentralized public computing platform}]] for Internet hosting.
+	- Uses [[{an open grid computing platform}]] for Internet hosting.
 	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
-	- An authorization system based on an open standard available to use by any digital platform.
+	- An authorization system based on an open standard (like [AuthZEN](https://openid.net/wg/authzen/)), available to use by any digital platform.
+	- An access delegation system based on an open standard (like [OAuth](https://oauth.net/2/)), available to use by any digital platform.

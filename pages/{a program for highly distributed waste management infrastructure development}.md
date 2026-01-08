@@ -1,0 +1,3 @@
+- The government invests in the development of, and incentivizes citizens to install waste collection, sorting, and recycling equipment on a per-household or per-building basis.
+- The government invests in the development of, and installs waste management utility nodes in public spaces, to further weave waste collection, sorting, and recycling infrastructures into the fabric of cities. Integrates directly with public waste containers.
+- The government incentivizes companies to buy recycled materials for use in manufacturing processes.

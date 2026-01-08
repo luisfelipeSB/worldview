@@ -1,11 +1,19 @@
-- Addresses:
-	-
 - Description:
-	- The
+	- Overview: A model for electrical utility development focused on highly distributed infrastructures.
+	- Components:
+		- [[{a program for highly distributed waste management infrastructure development}]]
+- Addresses:
+	- [[High amount of waste generation relative to processing capacity]]
+	- [[High implementation cost of waste management infrastructures]]
+	- [[High operational cost of waste management infrastructures]]
+	- [[Low efficacy of waste collection systems]]
+	- [[Low efficacy of waste sorting systems]]
+	- [[Low efficacy of waste recycling systems]]
 - Fitness:
-	- Directness:
-	- Technological practicality:
-	- Economic practicality:
-	- Scalability:
-	- Incorruptibility:
-	- Efficiency:
+	- Directness: High
+	- Technological practicality: Medium
+	- Economic practicality: Medium
+	- Sociopolitical practicality: Medium
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: Medium

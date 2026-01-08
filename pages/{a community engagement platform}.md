@@ -1,0 +1,11 @@
+- Uses [[{an open grid computing platform}]] for Web hosting.
+- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+- Integrates with [[{an open decentralized social media platform}]] to enable several features that enhance community affinity and cohesion, and stimulate community development.
+- Mechanisms of this platform facilitate the formation of relationships between community members, whether by connecting like-minded citizens, or citizens that would ordinarily not come together. It may achieve this by, for example,
+	- Connecting community members that practice or are interested in similar activities.
+	- Connecting community members that are in need of, or may provide goods and services to each other.
+- Mechanisms of this platform streamline community development by mapping the declared needs and desires of the community with initiatives that can be undertaken to address these needs using the available resources and capabilities offered by its members. It may achieve this by, for example,
+	- Identifying issues of pressing concern through community issue boards or online forums, and periodic satisfaction questionnaires.
+	- Identifying capabilities and resources available through community member skill profiles, created with their consent.
+	- Identifying the initiatives that most effectively apply the available resources and capabilities to the most pressing issues through deliberative assemblies and artificial intelligence systems.

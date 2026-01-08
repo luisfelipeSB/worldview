@@ -1,11 +1,11 @@
 ## What is this?
-- objective explanation
-	- As evidenced by the project's title, this is an open [worldview](https://en.wikipedia.org/wiki/Worldview)
-	- an open worldview
-	- a consolidated understanding of the complexity of modern societies, as well as its challenges and opportunities.
-	- this is work in progress
-- problem-solving theory (w/ link)
-- ## Who is this for?
-- purpose, proxima
-- answering the question: what is the best use of our minds?
+- This is a worldview open to anyone who would like to contribute to a collective understanding of the challenges and opportunities of modern complex societies.
+- Problems are undesirable situations that are inherently inexhaustible and deeply interrelated. We present here an approximation of them, each expressed as some kind of imbalance.
+- Solutions attempt to get us from these undesirable situations to desirable ones, either by correcting imbalances, or avoiding these situations altogether. We must reason about whether each one is worth pursuing.
+- Not all problems and solutions presented here will be applicable to all contexts. The information presented here is interpretative.
+- For as long as societies keeps evolving, so too will the ways in which we perceive them. This project will forever be a work in progress.
+- ## What is the purpose of this?
+- The purpose of this project is to enhance our understanding of the most pressing issues in society, and the best things we can do to address them. Establishing this kind of consensus should be the first step in realizing a vision for a better world.
 - ## How to contribute
+- Disagree with the way in which a problem is expressed? Disagree with what our approach should be? Can think of feature for this site that would help us model our world more deeply? Open an issue or submit a pull request to help us get closer to the truth. Learn more about [collaboration with git](https://digital.gov/resources/an-introduction-github) if you're unfamiliar.
+- The problems and solutions were primarily written in markdown with [Logseq](https://logseq.com/), though any text editor will do.

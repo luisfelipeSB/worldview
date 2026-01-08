@@ -1,5 +1,5 @@
 - Details:
-	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
 	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
 	- Citizens record their vital, academic, professional, property, and any other kinds of records  that might be necessary or useful for public and private services.

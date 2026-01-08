@@ -139,7 +139,6 @@
 		- Creditors/Lenders
 		- Borrowers
 - Infrastructural Entities
-  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies
@@ -160,7 +159,6 @@
 		- Public Buildings
 		- Public Spaces
 	- Transport Infrastructure Providers & Systems
-	  collapsed:: true
 		- Road Authorities
 		- Road Construction Companies
 		- Road Networks
@@ -200,6 +198,7 @@
 	- Healthcare Facilities
 	- Healthcare Workers
 - Academia
+  collapsed:: true
 	- Learners
 	  collapsed:: true
 		- Students in Primary/Secondary Education

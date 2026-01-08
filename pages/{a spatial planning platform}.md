@@ -1,0 +1,13 @@
+- Uses [[{an open grid computing platform}]] for Web hosting.
+- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
+- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+- Integrates with [[{an open decentralized digital platform for public legislation}]]  and [[{a community engagement platform}]] to inform urban development strategies and building standards.
+- The government uses this platform for spatial planning, including the design of new settlements, and to expand or reorganize existing urban areas.
+- Integrates with artificial intelligence systems to obtain context and enable iterative development.
+- Mechanisms of this platform analyze an existing rural or urban area, and propose spatial planning arrangements to satisfy geography and habitation requirements while balancing several quality of life metrics, such as:
+	- Accessibility to basic services
+	- Economic growth
+	- Mobility and walkability
+	- Equity and sustainability
+	- Community engagement
+	- Public security

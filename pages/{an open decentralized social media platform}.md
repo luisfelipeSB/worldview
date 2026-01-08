@@ -1,4 +1,7 @@
 - Details:
-	- Uses [[{an open decentralized public computing platform}]] for Web hosting.
+	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
 	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
+	- Users of this platform may participate in collaborative decision-making thanks to its open governance model.
+	- Users of this platform determine the behavior of its recommender system, so that it balances socially responsible and attention-grabbing content to an acceptable degree.
+	- Mechanisms of this platform ensure algorithmic transparency.
