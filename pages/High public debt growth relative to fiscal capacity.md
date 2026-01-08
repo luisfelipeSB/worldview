@@ -1,2 +1,4 @@
 - Affected entities:
 	- Governance Entities
+- Influences:
+	- [[Low government debt servicing capacity]]

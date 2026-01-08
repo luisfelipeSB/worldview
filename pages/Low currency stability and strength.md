@@ -1,0 +1,5 @@
+- Affected entities:
+	- All Entities
+- Influences:
+	- [[High volatility of exchange rates]]
+	- [[High volatility of inflation rates]]

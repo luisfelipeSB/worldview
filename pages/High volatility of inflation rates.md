@@ -1,0 +1,4 @@
+- Affected entities:
+	- Most Entities
+- Influences:
+	- [[Low purchasing power]]

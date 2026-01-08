@@ -21,7 +21,6 @@
 		- Adults
 		- Elders
 	- Households
-	  collapsed:: true
 		- Single-Parent Families
 		- Nuclear Families
 		- Extended Families
@@ -33,6 +32,7 @@
 		- The Middle-Upper Class
 		- The Upper Class
 	- Socially Vulnerable Groups
+	  collapsed:: true
 		- Minorities
 		  id:: 6920bd5f-235d-4ebd-974e-723a710a2985
 		- People with Disabilities
@@ -86,9 +86,9 @@
 		- Advocacy Groups
 		- Labor Unions
 - Economic Entities
-  collapsed:: true
 	- The Unemployed
 	- Workers
+	  collapsed:: true
 		- Informal Workers
 		- Freelancers
 		- Outsourced Workers
@@ -122,23 +122,23 @@
 		- Pharmaceutical Companies
 		- Industry Associations
 	- Financial Institutions
-	  collapsed:: true
 		- Banks
 		- Central Banks
 		- Stock Exchanges
 		- Economic Authorities
 		- Fiscal Authorities
 	- Financial Market Participants
-	  collapsed:: true
 		- Buyers
 		- Sellers
 		- Stockbrokers
 		- Shareholders
 		- Retail Investors
 		- Institutional Investors
-		- Creditors/Lenders
+		- Creditors
+		- Lenders
 		- Borrowers
 - Infrastructural Entities
+  collapsed:: true
 	- Utility Infrastructure Providers & Systems
 	  collapsed:: true
 		- Electrical Utility Companies
