@@ -127,6 +127,45 @@ def _extract_links(markdown: str) -> list[str]:
     ]
 
 
+def _extract_section_links(markdown: str, section_name: str) -> list[str]:
+    """Extract links from a specific section (e.g., 'Addresses', 'Components')."""
+    lines = markdown.splitlines()
+    section_start = None
+    base_indent = None
+    
+    for i, line in enumerate(lines):
+        m = _BULLET_RE.match(line)
+        if not m or not m.group(2).strip().startswith(section_name):
+            continue
+        section_start = i
+        base_indent = len(m.group(1).expandtabs())
+        break
+    
+    if section_start is None:
+        return []
+    
+    links = []
+    for line in lines[section_start + 1:]:
+        if not line.strip():
+            continue
+        m = _BULLET_RE.match(line)
+        if not m:
+            indent = len(line[:len(line) - len(line.lstrip())].expandtabs())
+            if indent <= base_indent:
+                break
+            continue
+        
+        indent = len(m.group(1).expandtabs())
+        if indent <= base_indent:
+            break
+        
+        text = m.group(2).strip()
+        extracted = _extract_links(text)
+        links.extend(extracted)
+    
+    return links
+
+
 def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], entities_path: Path) -> dict:
     """Build knowledge graph from markdown files."""
     md_files = _iter_markdown_files(notes_dir)
@@ -139,49 +178,85 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
     )
     entity_names = set(entity_parent_by_name.keys())
 
-    # Parse all markdown files into nodes
+    # Parse all markdown files into nodes, solutions, and components
     nodes_by_id: dict[str, dict] = {}
+    solutions_by_id: dict[str, dict] = {}
+    components_by_id: dict[str, dict] = {}
+    
     for file_path in md_files:
         note_id = file_path.stem
         if note_id in exclude_ids or note_id in nodes_by_id:
             continue
 
         content = file_path.read_text(encoding="utf-8", errors="replace")
-        explicit_entities = _extract_affected_entities(content)
         
-        invalid = [e for e in explicit_entities if e not in entity_names]
-        if invalid:
-            raise ValueError(f"Invalid entities in {note_id}: {', '.join(invalid)}")
+        # Classify by naming convention
+        if note_id.startswith("S - "):
+            # This is a solution
+            solutions_by_id[note_id] = {
+                "id": note_id,
+                "title": note_id,
+                "content": _strip_logseq_directives(content),
+            }
+        elif note_id.startswith("{") and note_id.endswith("}"):
+            # This is a component
+            components_by_id[note_id] = {
+                "id": note_id,
+                "title": note_id,
+                "content": _strip_logseq_directives(content),
+            }
+        else:
+            # This is a regular problem node
+            explicit_entities = _extract_affected_entities(content)
+            
+            invalid = [e for e in explicit_entities if e not in entity_names]
+            if invalid:
+                raise ValueError(f"Invalid entities in {note_id}: {', '.join(invalid)}")
 
-        expanded = _expand_entities_with_ancestors(set(explicit_entities), entity_parent_by_name)
-        nodes_by_id[note_id] = {
-            "id": note_id,
-            "title": note_id,
-            "content": _strip_logseq_directives(content),
-            "affectedEntities": sorted(expanded, key=str.lower),
-        }
+            expanded = _expand_entities_with_ancestors(set(explicit_entities), entity_parent_by_name)
+            nodes_by_id[note_id] = {
+                "id": note_id,
+                "title": note_id,
+                "content": _strip_logseq_directives(content),
+                "affectedEntities": sorted(expanded, key=str.lower),
+            }
 
-    all_ids = set(nodes_by_id.keys())
+    all_ids = set(nodes_by_id.keys()) | set(solutions_by_id.keys()) | set(components_by_id.keys())
     missing_roots = [r for r in root_ids if r not in all_ids]
     if missing_roots:
         raise ValueError(f"Root ids not found: {', '.join(missing_roots)}")
 
-    # Build links
-    links, inbound, outbound = [], {id: [] for id in all_ids}, {id: [] for id in all_ids}
+    # Build links (for problems and solutions)
+    links, inbound, outbound = [], {id: [] for id in nodes_by_id.keys()}, {id: [] for id in nodes_by_id.keys()}
     missing_links: dict[str, set[str]] = {}
 
     def _encode_windows_chars(s: str) -> str:
         return "".join(f"%{ord(ch):02X}" if ch in _WIN_INVALID_CHARS else ch for ch in s)
 
+    # Extract links from problem nodes
     for note_id, node in nodes_by_id.items():
         for target in _extract_links(node["content"]):
             resolved = target if target in all_ids else _encode_windows_chars(target)
             if resolved not in all_ids:
                 missing_links.setdefault(note_id, set()).add(target)
                 continue
-            links.append({"source": note_id, "target": resolved})
-            outbound[note_id].append(resolved)
-            inbound[resolved].append(note_id)
+            if resolved in nodes_by_id:  # Only add edges between problems
+                links.append({"source": note_id, "target": resolved})
+                outbound[note_id].append(resolved)
+                inbound[resolved].append(note_id)
+
+    # Extract links from solutions and components (for reference tracking)
+    for sol_id, sol in solutions_by_id.items():
+        for target in _extract_links(sol["content"]):
+            resolved = target if target in all_ids else _encode_windows_chars(target)
+            if resolved not in all_ids:
+                missing_links.setdefault(sol_id, set()).add(target)
+    
+    for comp_id, comp in components_by_id.items():
+        for target in _extract_links(comp["content"]):
+            resolved = target if target in all_ids else _encode_windows_chars(target)
+            if resolved not in all_ids:
+                missing_links.setdefault(comp_id, set()).add(target)
 
     if missing_links:
         msgs = ["Missing linked notes:"]
@@ -190,7 +265,22 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
                 msgs.append(f"- {src} -> [[{t}]]")
         raise ValueError("\n".join(msgs))
 
-    # Compute assigned root for each node (closest root via BFS)
+    # Extract solution metadata
+    solution_metadata = {}
+    for sol_id, sol in solutions_by_id.items():
+        addresses = _extract_section_links(sol["content"], "Addresses")
+        components = _extract_section_links(sol["content"], "Components")
+        solution_metadata[sol_id] = {
+            "addresses": addresses,
+            "components": components,
+        }
+    
+    # Extract component references (which other components each links to)
+    component_links = {}
+    for comp_id, comp in components_by_id.items():
+        component_links[comp_id] = _extract_links(comp["content"])
+
+    # Compute hierarchical ancestor paths based on outbound hierarchy from roots
     def bfs_distances(start_id: str) -> dict[str, int]:
         """BFS to find distance from start_id to all reachable nodes."""
         dist = {start_id: 0}
@@ -204,8 +294,9 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
     
     root_distances = {root_id: bfs_distances(root_id) for root_id in root_ids}
     
-    assigned_root_by_node = {}
-    for node_id in all_ids:
+    ancestor_path_by_node = {}
+    for node_id in nodes_by_id.keys():
+        # Find closest root for this node
         best_root = None
         best_dist = float('inf')
         for root_id in root_ids:
@@ -213,20 +304,14 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
             if dist < best_dist:
                 best_dist = dist
                 best_root = root_id
-        assigned_root_by_node[node_id] = best_root
-    
-    # Compute hierarchical ancestor paths based on outbound hierarchy from roots
-    # For each node, trace the primary path from its assigned root downward
-    ancestor_path_by_node = {}
-    for node_id in all_ids:
-        root_id = assigned_root_by_node[node_id]
-        if not root_id:
+        
+        if not best_root:
             ancestor_path_by_node[node_id] = [node_id]
             continue
         
         # BFS forward from root to find the shortest path to this node
-        parent_map = {root_id: None}
-        queue = [root_id]
+        parent_map = {best_root: None}
+        queue = [best_root]
         for current in queue:
             if current == node_id:
                 break
@@ -243,12 +328,55 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
             current = parent_map.get(current)
         ancestor_path_by_node[node_id] = path
     
-    nodes = [{"id": n["id"], "title": n["title"], "content": n["content"], 
-              "affectedEntities": n["affectedEntities"],
-              "assignedRoot": assigned_root_by_node.get(n["id"]),
-              "subtreeRoot": ancestor_path_by_node.get(n["id"], [n["id"]])[1] if len(ancestor_path_by_node.get(n["id"], [])) > 1 else n["id"],
-              "ancestorPath": ancestor_path_by_node.get(n["id"], [n["id"]])}
-             for n in sorted(nodes_by_id.values(), key=lambda x: x["id"].lower())]
+    # Assign colors to solutions
+    solution_colors = {
+        "#FF6B6B": "Red",
+        "#4ECDC4": "Teal",
+        "#45B7D1": "Blue",
+        "#96CEB4": "Green",
+        "#FFEAA7": "Yellow",
+        "#DDA15E": "Brown",
+        "#BC6C25": "Dark Brown",
+        "#D4A5A5": "Mauve",
+        "#9B59B6": "Purple",
+        "#E74C3C": "Crimson",
+    }
+    solution_color_list = list(solution_colors.keys())
+    solution_id_to_color = {}
+    for i, sol_id in enumerate(sorted(solutions_by_id.keys())):
+        solution_id_to_color[sol_id] = solution_color_list[i % len(solution_color_list)]
+    
+    # Build nodes with precomputed parent and solution references HTML
+    nodes = []
+    for n in sorted(nodes_by_id.values(), key=lambda x: x["id"].lower()):
+        node = {
+            "id": n["id"],
+            "title": n["title"],
+            "content": n["content"],
+            "affectedEntities": n["affectedEntities"],
+            "ancestorPath": ancestor_path_by_node.get(n["id"], [n["id"]])
+        }
+        
+        # Find solutions that address this problem
+        addressing_solutions = [sol_id for sol_id, meta in solution_metadata.items() if n["id"] in meta["addresses"]]
+        node["addressingSolutionIds"] = addressing_solutions
+        
+        # Precompute addressed by HTML
+        if addressing_solutions:
+            solution_items = "".join(f"<li>[[{sol_id}]]</li>" for sol_id in addressing_solutions)
+            node["addressedByHtml"] = f"<ul><li>Addressed by:<ul>{solution_items}</ul></li></ul>"
+        else:
+            node["addressedByHtml"] = ""
+        
+        # Precompute parent references HTML
+        parent_ids = inbound.get(n["id"], [])
+        if parent_ids:
+            parent_items = "".join(f"<li>[[{parent_id}]]</li>" for parent_id in parent_ids)
+            node["parentReferencesHtml"] = f"<ul><li>Influenced by:<ul>{parent_items}</ul></li></ul>"
+        else:
+            node["parentReferencesHtml"] = ""
+        
+        nodes.append(node)
 
     for k in inbound:
         inbound[k] = sorted(set(inbound[k]), key=str.lower)
@@ -262,6 +390,26 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
         "inbound": inbound,
         "outbound": outbound,
         "entityTree": entity_tree,
+        "solutions": [
+            {
+                "id": sol_id,
+                "title": sol_id,
+                "content": solutions_by_id[sol_id]["content"],
+                "color": solution_id_to_color[sol_id],
+                "components": solution_metadata[sol_id]["components"],
+                "addresses": solution_metadata[sol_id]["addresses"],
+            }
+            for sol_id in sorted(solutions_by_id.keys())
+        ],
+        "components": [
+            {
+                "id": comp_id,
+                "title": comp_id,
+                "content": components_by_id[comp_id]["content"],
+                "links": component_links.get(comp_id, []),
+            }
+            for comp_id in sorted(components_by_id.keys())
+        ],
     }
 
 

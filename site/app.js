@@ -25,6 +25,8 @@ async function main() {
   const nodes = graph.nodes.map((n) => ({ ...n }));
   const links = graph.links.map((l) => ({ ...l }));
   const roots = graph.roots || [];
+  const solutions = graph.solutions || [];
+  const components = graph.components || [];
 
   const entityTree = graph.entityTree || [];
 
@@ -32,6 +34,11 @@ async function main() {
   const outbound = graph.outbound || {};
 
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const solutionById = new Map(solutions.map((s) => [s.id, s]));
+  const componentById = new Map(components.map((c) => [c.id, c]));
+  
+  // Map for looking up any node/solution/component by ID
+  const allById = new Map([...nodeById, ...solutionById, ...componentById]);
 
   function setSvgSize() {
     const rect = graphPane.getBoundingClientRect();
@@ -238,16 +245,69 @@ async function main() {
     });
   }
 
-  nodeSel
-    .append("circle")
-    .attr("r", (d) => (roots.includes(d.id) ? 14 : 9))
-    .attr("fill", (d) => d.color);
+  const getSizeMultiplier = (d) => {
+    if (d.id === "README") return 1.5;
+    const pathLen = d.ancestorPath?.length || 0;
+    if (pathLen === 1) return 1.125;
+    if (pathLen === 2) return 1.35;
+    if (pathLen === 3) return 1.125;
+    return 1;
+  };
+
+  const diamondPath = (size) => {
+    return `M 0 ${-size} L ${size} 0 L 0 ${size} L ${-size} 0 Z`;
+  };
+
+  nodeSel.each(function(d) {
+    const multiplier = getSizeMultiplier(d);
+    const baseSize = roots.includes(d.id) ? 14 : 9;
+    const size = baseSize * multiplier;
+
+    if (d.id === "README") {
+      // Diamond shape for README
+      d3.select(this)
+        .append("path")
+        .attr("d", diamondPath(size))
+        .attr("fill", (node) => node.color)
+        .attr("stroke", (node) => node.color)
+        .attr("stroke-width", 2);
+    } else {
+      // Circle for all other nodes
+      d3.select(this)
+        .append("circle")
+        .attr("r", size)
+        .attr("fill", (node) => node.color);
+    }
+    
+    // Add outer circles for each addressing solution
+    if (d.addressingSolutionIds && d.addressingSolutionIds.length > 0) {
+      const addressingRadius = size + 5;
+      d.addressingSolutionIds.forEach((solId, index) => {
+        const solution = solutionById.get(solId);
+        if (solution) {
+          d3.select(this)
+            .append("circle")
+            .attr("r", addressingRadius)
+            .attr("fill", "none")
+            .style("stroke", solution.color)
+            .attr("stroke-width", 1.5);
+        }
+      });
+    }
+  });
 
   const label = nodeSel
     .append("text")
     .attr("text-anchor", "middle")
     .attr("x", 0)
-    .attr("y", (d) => (roots.includes(d.id) ? 20 : 18))
+    .attr("y", (d) => {
+      const multiplier = getSizeMultiplier(d);
+      return (roots.includes(d.id) ? 20 : 18) * multiplier;
+    })
+    .attr("font-weight", (d) => {
+      const pathLen = d.ancestorPath?.length || 0;
+      return (pathLen >= 1 && pathLen <= 3) || d.id === "README" ? "bold" : "normal";
+    })
     .text((d) => d.title);
 
   wrapText(label, 105);
@@ -295,7 +355,11 @@ async function main() {
       "collide",
       d3
         .forceCollide()
-        .radius((d) => (rootSet.has(d.id) ? 44 : 34))
+        .radius((d) => {
+          const multiplier = getSizeMultiplier(d);
+          const baseRadius = roots.includes(d.id) ? 44 : 34;
+          return baseRadius * multiplier;
+        })
         .iterations(3)
     )
     .force("x", d3.forceX((d) => d.tx).strength(0.18))
@@ -310,7 +374,9 @@ async function main() {
       const t = nodeById.get(d.target.id || d.target);
       const dx = t.x - s.x, dy = t.y - s.y;
       const dist = Math.hypot(dx, dy) || 1;
-      const rad = rootSet.has(isStart ? s.id : t.id) ? 14 : 9;
+      const startNode = isStart ? s : t;
+      const baseRad = rootSet.has(startNode.id) ? 14 : 9;
+      const rad = baseRad * getSizeMultiplier(startNode);
       const offset = isStart ? rad : rad + 7;
       const mult = (dx / dist) * offset;
       return [isStart ? s.x + mult : t.x - mult, isStart ? s.y + (dy / dist) * offset : t.y - (dy / dist) * offset];
@@ -401,48 +467,66 @@ async function main() {
   }
 
   function selectNode(id, { zoomTo = true } = {}) {
-    const node = nodeById.get(id);
-    if (!node) return;
+    const item = allById.get(id);
+    if (!item) return;
 
     selectedId = id;
 
-    const inboundSet = new Set(inbound[id] || []);
-    const outboundSet = new Set(outbound[id] || []);
-
-    const neighborSet = new Set([id, ...inboundSet, ...outboundSet]);
-    selectedNeighborhoodIds = neighborSet;
-
-    nodeSel
-      .classed("selected", (d) => d.id === id)
-      .classed("neighbor", (d) => d.id !== id && neighborSet.has(d.id))
-      .classed("dim", (d) => !neighborSet.has(d.id));
-
-    linkSel
-      .classed("active", (l) => {
-        const s = l.source.id || l.source;
-        const t = l.target.id || l.target;
-        return (s === id && outboundSet.has(t)) || (t === id && inboundSet.has(s));
-      })
-      .classed("dim", (l) => {
-        const s = l.source.id || l.source;
-        const t = l.target.id || l.target;
-        return !(
-          (s === id && outboundSet.has(t)) ||
-          (t === id && inboundSet.has(s))
-        );
-      });
-
-    noteTitleEl.textContent = node.title;
+    // Check if this is a problem node (on the graph)
+    const isGraphNode = nodeById.has(id);
     
-    if (inboundSet.size > 0) {
-      const parentList = Array.from(inboundSet)
-        .map((parentId) => {
-          const parentNode = nodeById.get(parentId);
-          return parentNode ? `<li>[[${parentNode.id}]]</li>` : null;
+    if (isGraphNode) {
+      const node = nodeById.get(id);
+      const inboundSet = new Set(inbound[id] || []);
+      const outboundSet = new Set(outbound[id] || []);
+
+      const neighborSet = new Set([id, ...inboundSet, ...outboundSet]);
+      selectedNeighborhoodIds = neighborSet;
+
+      nodeSel
+        .classed("selected", (d) => d.id === id)
+        .classed("neighbor", (d) => d.id !== id && neighborSet.has(d.id))
+        .classed("dim", (d) => !neighborSet.has(d.id));
+
+      linkSel
+        .classed("active", (l) => {
+          const s = l.source.id || l.source;
+          const t = l.target.id || l.target;
+          return (s === id && outboundSet.has(t)) || (t === id && inboundSet.has(s));
         })
-        .filter(Boolean)
-        .join("");
-      parentReferencesEl.innerHTML = `<ul><li>Influenced by:<ul>${parentList}</ul></li></ul>`;
+        .classed("dim", (l) => {
+          const s = l.source.id || l.source;
+          const t = l.target.id || l.target;
+          return !(
+            (s === id && outboundSet.has(t)) ||
+            (t === id && inboundSet.has(s))
+          );
+        });
+    } else {
+      // Solution or component - clear graph selection
+      selectedNeighborhoodIds = null;
+      nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
+      linkSel.classed("active", false).classed("dim", false);
+      zoomTo = false; // Don't zoom for non-graph nodes
+    }
+
+    noteTitleEl.textContent = item.title;
+    
+    // Build all reference sections for problem nodes
+    let referencesHtml = "";
+    if (isGraphNode) {
+      // Show addressed by section first
+      if (item.addressedByHtml) {
+        referencesHtml += item.addressedByHtml;
+      }
+      // Then show influenced by section
+      if (item.parentReferencesHtml) {
+        referencesHtml += item.parentReferencesHtml;
+      }
+    }
+    
+    if (referencesHtml) {
+      parentReferencesEl.innerHTML = referencesHtml;
       linkifyReferences(parentReferencesEl);
       parentReferencesEl.classList.add("visible");
     } else {
@@ -450,7 +534,7 @@ async function main() {
       parentReferencesEl.classList.remove("visible");
     }
     
-    noteContentEl.innerHTML = renderMarkdown(node.content);
+    noteContentEl.innerHTML = renderMarkdown(item.content);
     linkifyReferences(noteContentEl);
     appEl.classList.add("pane-open");
 
@@ -458,7 +542,8 @@ async function main() {
 
     addToHistory(id);
 
-    if (zoomTo) {
+    if (zoomTo && isGraphNode) {
+      const node = nodeById.get(id);
       const rect = graphPane.getBoundingClientRect();
       const k = 1.8;
       const isPortrait = window.matchMedia("(orientation: portrait)").matches;

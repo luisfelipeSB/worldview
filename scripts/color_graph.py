@@ -72,17 +72,21 @@ def color_graph(graph_json_path: Path) -> None:
         color_by_id[root_id] = palette[i % len(palette)]
     
     # Step 2: Identify and shade subtree roots
+    # Subtree root = ancestorPath[1] (direct child of root)
     subtree_roots = set()
     for node in nodes:
-        sr = node.get("subtreeRoot")
-        if sr and sr != node["id"] and sr not in is_root:
-            subtree_roots.add(sr)
+        path = node.get("ancestorPath", [])
+        if len(path) > 1:
+            sr = path[1]  # Direct child of root
+            if sr != node["id"] and sr not in is_root:
+                subtree_roots.add(sr)
     
     # Group subtree roots by their parent root
     subtree_roots_by_parent = {}
     for sr in subtree_roots:
         node = node_by_id.get(sr)
-        main_root_id = node.get("assignedRoot") if node else None
+        path = node.get("ancestorPath", []) if node else []
+        main_root_id = path[0] if path else None
         if main_root_id not in subtree_roots_by_parent:
             subtree_roots_by_parent[main_root_id] = []
         subtree_roots_by_parent[main_root_id].append(sr)
@@ -150,7 +154,8 @@ def color_graph(graph_json_path: Path) -> None:
     # Assign colors to nodes
     for node in nodes:
         node["color"] = color_by_id.get(node["id"], "#888888")
-        main_root_id = node.get("assignedRoot")
+        path = node.get("ancestorPath", [])
+        main_root_id = path[0] if path else None
         node["rootColor"] = color_by_id.get(main_root_id, "#888888") if main_root_id in is_root else "#888888"
     
     # Write the modified graph back
