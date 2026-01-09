@@ -491,7 +491,6 @@ async function main() {
 
     selectedId = id;
 
-    // Check if this is a problem node (on the graph)
     const isGraphNode = nodeById.has(id);
     
     if (isGraphNode) {
@@ -522,7 +521,6 @@ async function main() {
           );
         });
     } else {
-      // Solution or component - clear graph selection
       selectedNeighborhoodIds = null;
       nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
       linkSel.classed("active", false).classed("dim", false);
@@ -530,12 +528,10 @@ async function main() {
       // Handle filtering for solutions and components
       const solution = solutionById.get(id);
       if (solution && solution.addresses) {
-        // Solution: highlight only addressed problems
         selectedNeighborhoodIds = new Set(solution.addresses);
         isFilteringBySolutionOrComponent = true;
         zoomTo = true; // Will zoom out for solutions
       } else {
-        // Component: dim all problems
         selectedNeighborhoodIds = new Set();
         isFilteringBySolutionOrComponent = true;
         zoomTo = false; // Don't zoom for components
@@ -544,14 +540,12 @@ async function main() {
 
     noteTitleEl.textContent = item.title;
     
-    // Build all reference sections for problem nodes
+    // Note content references section
     let referencesHtml = "";
     if (isGraphNode) {
-      // Show addressed by section first
       if (item.addressedByHtml) {
         referencesHtml += item.addressedByHtml;
       }
-      // Then show influenced by section
       if (item.parentReferencesHtml) {
         referencesHtml += item.parentReferencesHtml;
       }
@@ -586,10 +580,10 @@ async function main() {
       
       if (paneOpen) {
         if (isPortrait) {
-          // Vertical: center node at 1/4 from top (above the bottom pane)
+          // Vertical orientation: center node at 1/4 from top (above the bottom pane)
           centerY = rect.height / 4;
         } else {
-          // Horizontal: center node at 3/4 from left (to the right of the side pane)
+          // Horizontal orientation: center node at 3/4 from left (to the right of the side pane)
           centerX = (rect.width * 3) / 4;
         }
       }
