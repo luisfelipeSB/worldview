@@ -1,3 +1,0 @@
-- Affected entities:
-	- Road Authorities
-- Influences:

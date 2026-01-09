@@ -1,4 +1,0 @@
-- Affected entities:
-	- First Responders
-- Influences:
-	- [[Low emergency service success rate]]

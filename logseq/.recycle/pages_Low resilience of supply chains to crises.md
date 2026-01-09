@@ -1,4 +1,0 @@
-- Affected entities:
-	- Private Enterprises
-- Influences:
-	- [[Low reliability of supply chains]]

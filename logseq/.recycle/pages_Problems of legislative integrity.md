@@ -1,4 +1,0 @@
-- [[High susceptibility of government officials to corruption]]
-- [[Low degree of transparency in legislative processes]]
-- [[Low degree of accountability over legislative failures]]
-- [[High occurrence of conflicts of interest in legislative decision-making]]

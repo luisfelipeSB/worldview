@@ -1,4 +1,0 @@
-- Affected entities:
-	- Central Banks
-- Influences:
-	- [[High concentration of risk in centralized financial institutions]]

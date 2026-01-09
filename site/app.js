@@ -122,6 +122,7 @@ async function main() {
   const childrenByEntity = new Map();
 
   let selectedNeighborhoodIds = null;
+  let isFilteringBySolutionOrComponent = false;
 
   function nodeMatchesSelectedEntities(nodeId) {
     const set = affectedEntitiesById.get(nodeId);
@@ -133,6 +134,23 @@ async function main() {
   }
 
   function updateFilterEffects() {
+    // Handle solution/component filtering
+    if (isFilteringBySolutionOrComponent) {
+      nodeSel.classed("filter-dim", (d) => {
+        if (!selectedNeighborhoodIds) return true; // Dim all if no neighborhood (component case)
+        return !selectedNeighborhoodIds.has(d.id); // Dim if not in the addressed set (solution case)
+      });
+
+      linkSel.classed("filter-dim", (l) => {
+        if (!selectedNeighborhoodIds) return true; // Dim all if no neighborhood (component case)
+        const s = l.source.id || l.source;
+        const t = l.target.id || l.target;
+        return !(selectedNeighborhoodIds.has(s) || selectedNeighborhoodIds.has(t));
+      });
+      return;
+    }
+
+    // Handle entity-based filtering
     if (selectedEntities.size === 0) {
       nodeSel.classed("filter-dim", false);
       linkSel.classed("filter-dim", false);
@@ -450,6 +468,7 @@ async function main() {
   function clearSelection() {
     selectedId = null;
     selectedNeighborhoodIds = null;
+    isFilteringBySolutionOrComponent = false;
     nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
     linkSel.classed("active", false).classed("dim", false);
     linkSel.attr("marker-end", "url(#arrow)");
@@ -507,7 +526,20 @@ async function main() {
       selectedNeighborhoodIds = null;
       nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
       linkSel.classed("active", false).classed("dim", false);
-      zoomTo = false; // Don't zoom for non-graph nodes
+      
+      // Handle filtering for solutions and components
+      const solution = solutionById.get(id);
+      if (solution && solution.addresses) {
+        // Solution: highlight only addressed problems
+        selectedNeighborhoodIds = new Set(solution.addresses);
+        isFilteringBySolutionOrComponent = true;
+        zoomTo = true; // Will zoom out for solutions
+      } else {
+        // Component: dim all problems
+        selectedNeighborhoodIds = new Set();
+        isFilteringBySolutionOrComponent = true;
+        zoomTo = false; // Don't zoom for components
+      }
     }
 
     noteTitleEl.textContent = item.title;
@@ -564,6 +596,18 @@ async function main() {
       
       const tx = centerX - node.x * k;
       const ty = centerY - node.y * k;
+      svg
+        .transition()
+        .duration(550)
+        .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+    }
+
+    // Zoom out for solutions to show the whole graph
+    if (zoomTo && !isGraphNode && solutionById.has(id)) {
+      const rect = graphPane.getBoundingClientRect();
+      const k = 0.25;
+      const tx = rect.width / 2;
+      const ty = rect.height / 2;
       svg
         .transition()
         .duration(550)

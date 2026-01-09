@@ -1,5 +1,0 @@
-- Affected entities:
-	- Consumers
-- Influences:
-	- [[The occurrence of drip pricing and hidden fees]]
-	- [[High degree of imbalance between product manufacturing costs and market prices]]

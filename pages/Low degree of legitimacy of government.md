@@ -1,0 +1,2 @@
+- A situation where the government lacks public trust and acceptance
+  - [[General problems of governance]]
