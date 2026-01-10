@@ -1,2 +1,1 @@
-- [[High concentration of risk in centralized critical infrastructures]]
-- [[Low efficacy of infrastructure integrity monitoring]]
+- [[Problems of infrastructure security]]

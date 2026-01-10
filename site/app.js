@@ -36,7 +36,7 @@ async function main() {
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
   const solutionById = new Map(solutions.map((s) => [s.id, s]));
   const componentById = new Map(components.map((c) => [c.id, c]));
-  
+
   // Map for looking up any node/solution/component by ID
   const allById = new Map([...nodeById, ...solutionById, ...componentById]);
 
@@ -276,7 +276,7 @@ async function main() {
     return `M 0 ${-size} L ${size} 0 L 0 ${size} L ${-size} 0 Z`;
   };
 
-  nodeSel.each(function(d) {
+  nodeSel.each(function (d) {
     const multiplier = getSizeMultiplier(d);
     const baseSize = roots.includes(d.id) ? 14 : 9;
     const size = baseSize * multiplier;
@@ -287,8 +287,8 @@ async function main() {
         .append("path")
         .attr("d", diamondPath(size))
         .attr("fill", (node) => node.color)
-        .attr("stroke", (node) => node.color)
-        .attr("stroke-width", 2);
+        .style("stroke", "black")
+        .style("stroke-width", 2);
     } else {
       // Circle for all other nodes
       d3.select(this)
@@ -296,7 +296,7 @@ async function main() {
         .attr("r", size)
         .attr("fill", (node) => node.color);
     }
-    
+
     // Add outer circles for each addressing solution
     if (d.addressingSolutionIds && d.addressingSolutionIds.length > 0) {
       const addressingRadius = size + 5;
@@ -308,7 +308,7 @@ async function main() {
             .attr("r", addressingRadius)
             .attr("fill", "none")
             .style("stroke", solution.color)
-            .attr("stroke-width", 1.5);
+            .style("stroke-width", 3);
         }
       });
     }
@@ -386,6 +386,9 @@ async function main() {
     .alphaDecay(0.045)
     .on("tick", ticked);
 
+  // Stop the simulation after 4 seconds to improve performance
+  setTimeout(() => sim.alphaDecay(0.99), 4000);
+  
   function ticked() {
     const getLineCoords = (d, isStart) => {
       const s = nodeById.get(d.source.id || d.source);
@@ -435,11 +438,11 @@ async function main() {
 
   function addToHistory(id) {
     if (isNavigating) return;
-    
+
     if (currentHistoryIndex < navigationHistory.length - 1) {
       navigationHistory.splice(currentHistoryIndex + 1);
     }
-    
+
     navigationHistory.push(id);
     currentHistoryIndex = navigationHistory.length - 1;
     updateNavigationButtons();
@@ -492,7 +495,7 @@ async function main() {
     selectedId = id;
 
     const isGraphNode = nodeById.has(id);
-    
+
     if (isGraphNode) {
       const node = nodeById.get(id);
       const inboundSet = new Set(inbound[id] || []);
@@ -524,7 +527,7 @@ async function main() {
       selectedNeighborhoodIds = null;
       nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
       linkSel.classed("active", false).classed("dim", false);
-      
+
       // Handle filtering for solutions and components
       const solution = solutionById.get(id);
       if (solution && solution.addresses) {
@@ -539,7 +542,7 @@ async function main() {
     }
 
     noteTitleEl.textContent = item.title;
-    
+
     // Note content references section
     let referencesHtml = "";
     if (isGraphNode) {
@@ -550,7 +553,7 @@ async function main() {
         referencesHtml += item.parentReferencesHtml;
       }
     }
-    
+
     if (referencesHtml) {
       parentReferencesEl.innerHTML = referencesHtml;
       linkifyReferences(parentReferencesEl);
@@ -559,7 +562,7 @@ async function main() {
       parentReferencesEl.innerHTML = "";
       parentReferencesEl.classList.remove("visible");
     }
-    
+
     noteContentEl.innerHTML = renderMarkdown(item.content);
     linkifyReferences(noteContentEl);
     appEl.classList.add("pane-open");
@@ -574,10 +577,10 @@ async function main() {
       const k = 1.8;
       const isPortrait = window.matchMedia("(orientation: portrait)").matches;
       const paneOpen = appEl.classList.contains("pane-open");
-      
+
       let centerX = rect.width / 2;
       let centerY = rect.height / 2;
-      
+
       if (paneOpen) {
         if (isPortrait) {
           // Vertical orientation: center node at 1/4 from top (above the bottom pane)
@@ -587,7 +590,7 @@ async function main() {
           centerX = (rect.width * 3) / 4;
         }
       }
-      
+
       const tx = centerX - node.x * k;
       const ty = centerY - node.y * k;
       svg
@@ -669,7 +672,7 @@ async function main() {
 
   const clearSearchBtn = document.getElementById('clearSearch');
   const updateClearButton = () => (clearSearchBtn.style.display = searchInput.value ? 'flex' : 'none');
-  
+
   searchInput.addEventListener("input", () => {
     onSearch();
     updateClearButton();

@@ -340,7 +340,7 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
         content = file_path.read_text(encoding="utf-8", errors="replace")
         
         # Classify by naming convention
-        if note_id.startswith("S - "):
+        if note_id.startswith("Solution - "):
             # This is a solution
             solutions_by_id[note_id] = {
                 "id": note_id,
@@ -531,6 +531,20 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
             node["parentReferencesHtml"] = ""
         
         nodes.append(node)
+
+    # Append Solutions index to README node
+    readme_node = next((n for n in nodes if n["id"] == "README"), None)
+    readme_node["content"] += "\n<br><br>\n---\n<br>\n"
+    if readme_node:
+        solutions_by_count = sorted(
+            solutions_by_id.keys(),
+            key=lambda sol_id: len(solution_metadata[sol_id]["addresses"]),
+            reverse=True
+        )
+        
+        solution_links = "\n".join(f"| [[{sol_id}]] |" for sol_id in solutions_by_count)
+        solutions_index = f"\n\n| Solutions index |\n|---|\n{solution_links}"
+        readme_node["content"] += solutions_index
 
     for k in inbound:
         inbound[k] = sorted(set(inbound[k]), key=str.lower)
