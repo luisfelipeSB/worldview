@@ -147,12 +147,6 @@ body {
   border-collapse: collapse;
 }
 
-#noteContent thead th {
-  font-size: larger;
-  padding: 0 1em;
-}
-
-#noteContent th,
 #noteContent td {
   padding: 1.25em 1em;
   border: 1px solid;

@@ -543,7 +543,7 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
         )
         
         solution_links = "\n".join(f"| [[{sol_id}]] |" for sol_id in solutions_by_count)
-        solutions_index = f"\n\n| Solutions index |\n|---|\n{solution_links}"
+        solutions_index = f"\n\n| <h3>Solutions index</h3> |\n|---|\n{solution_links}"
         readme_node["content"] += solutions_index
 
     for k in inbound:
