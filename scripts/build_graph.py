@@ -14,6 +14,7 @@ TOPIC_MARKER = "<!-- worldview:topic -->"
 TOPIC_HEADING_RE = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
 TOPIC_TYPE_RE = re.compile(r"^- Type:\s*(.*?)\s*$", re.IGNORECASE)
 NODE_TYPES = {"problem", "solution", "component"}
+EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("Entities.md")}
 COLOR_PALETTE = [
     "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
     "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
@@ -36,6 +37,7 @@ def _iter_markdown_files(notes_dir: Path) -> list[Path]:
     excluded = {".git", ".github", "site", "scripts"}
     return sorted(
         path for path in notes_dir.rglob("*.md")
+        if path.relative_to(notes_dir) not in EXCLUDED_NOTE_FILES
         if not any(
             part.startswith(".") or part in excluded
             for part in path.relative_to(notes_dir).parts
@@ -280,7 +282,6 @@ def _compute_colors(graph: dict[str, Any]) -> None:
 def build_graph(
     notes_dir: Path,
     root_ids: list[str],
-    exclude_ids: set[str],
     entities_path: Path,
 ) -> dict[str, Any]:
     if not entities_path.exists():
@@ -301,8 +302,6 @@ def build_graph(
             records = _parse_topic_markdown(source, file_path)
         else:
             note_id = file_path.stem
-            if note_id in exclude_ids:
-                continue
             record_type = (
                 "solution" if note_id.startswith("Solution - ")
                 else "component" if note_id.startswith("{") and note_id.endswith("}")
@@ -312,8 +311,6 @@ def build_graph(
 
         for record in records:
             note_id = record["id"]
-            if note_id in exclude_ids:
-                continue
             if note_id in seen_ids:
                 raise ValueError(f"Duplicate note id: {note_id}")
             seen_ids.add(note_id)
@@ -478,7 +475,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build the Worldview problem graph")
     parser.add_argument("--notes-dir", default=project_root / "pages")
     parser.add_argument("--roots", default=project_root / "pages" / "contents.md")
-    parser.add_argument("--exclude", default=project_root / "site" / "exclude.json")
     parser.add_argument("--entities", default=project_root / "pages" / "Entities.md")
     parser.add_argument("--out", default=project_root / "site" / "data" / "graph.json")
     args = parser.parse_args()
@@ -486,16 +482,9 @@ def main() -> int:
     roots_path = Path(args.roots)
     root_ids = _extract_links(roots_path.read_text(encoding="utf-8", errors="replace"))
 
-    exclude_path = Path(args.exclude)
-    exclude_ids = (
-        set(json.loads(exclude_path.read_text(encoding="utf-8", errors="replace")))
-        if exclude_path.exists()
-        else set()
-    )
     graph = build_graph(
         Path(args.notes_dir),
         root_ids,
-        exclude_ids,
         Path(args.entities),
     )
 

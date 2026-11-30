@@ -297,6 +297,10 @@ body {
   cursor: pointer;
 }
 
+.node path {
+  cursor: pointer;
+}
+
 .node text {
   fill: var(--primary-text);
   font-size: 9.5px;
@@ -305,6 +309,7 @@ body {
 }
 
 .node.dragging circle,
+.node.dragging path,
 .node.dragging text {
   cursor: grabbing;
 }

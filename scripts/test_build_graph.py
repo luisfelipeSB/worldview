@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,7 +56,7 @@ class TopicMarkdownTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            graph = build_graph(notes_dir, ["Root"], set(), entities_path)
+            graph = build_graph(notes_dir, ["Root"], entities_path)
 
         node_by_id = {node["id"]: node for node in graph["nodes"]}
         self.assertEqual(graph["outbound"]["Root"], ["Child"])
@@ -110,7 +111,7 @@ class TopicMarkdownTests(unittest.TestCase):
             entities_path = root / "Entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
 
-            graph = build_graph(notes_dir, ["Second", "First"], set(), entities_path)
+            graph = build_graph(notes_dir, ["Second", "First"], entities_path)
 
         node = next(node for node in graph["nodes"] if node["id"] == "Shared")
         self.assertEqual(node["ancestorPath"], ["Second", "Shared"])
@@ -137,7 +138,7 @@ class TopicMarkdownTests(unittest.TestCase):
             entities_path = root / "Entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
 
-            graph = build_graph(notes_dir, ["Root"], set(), entities_path)
+            graph = build_graph(notes_dir, ["Root"], entities_path)
 
         self.assertEqual(graph["outbound"]["Root"], [title])
 
@@ -148,9 +149,9 @@ class TopicMarkdownTests(unittest.TestCase):
             notes_dir.mkdir()
             note_path = notes_dir / "Root.md"
             note_path.write_text("Text without a leading bullet.\n", encoding="utf-8")
-            roots_path = root / "roots.md"
+            roots_path = notes_dir / "contents.md"
             roots_path.write_text("[[Root]]", encoding="utf-8")
-            entities_path = root / "Entities.md"
+            entities_path = notes_dir / "Entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
             output_path = root / "graph.json"
             with patch(
@@ -159,13 +160,14 @@ class TopicMarkdownTests(unittest.TestCase):
                     "build_graph.py",
                     "--notes-dir", str(notes_dir),
                     "--roots", str(roots_path),
-                    "--exclude", str(root / "exclude.json"),
                     "--entities", str(entities_path),
                     "--out", str(output_path),
                 ],
             ):
                 self.assertEqual(main(), 0)
             self.assertEqual(note_path.read_text(encoding="utf-8"), "Text without a leading bullet.\n")
+            graph = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual([node["id"] for node in graph["nodes"]], ["Root"])
 
 
 if __name__ == "__main__":
