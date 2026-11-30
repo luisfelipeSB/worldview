@@ -1,8 +1,0 @@
-- [[Low degree of market transparency]]
-- [[Low transparency and oversight of over-the-counter trading]]
-- [[Low accuracy of market participant understanding of financial instruments]]
-- [[Low accuracy of market participant understanding of market dynamics]]
-- [[The occurrence of information asymmetry between market participants]]
-- [[Low liquidity of niche financial assets]]
-- [[High concentration of risk in centralized financial market exchanges]]
-- [[High systemic risk and susceptibility to financial contagion in financial markets]]

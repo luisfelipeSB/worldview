@@ -1,9 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[High degree of substance misuse]]
-	- [[High degree of antibiotic misuse]]
-	- [[Low adherence to routine medical check-ups]]
-	- [[Low adherence to routine psychological check-ups]]
-	- [[High adherence to sedentary lifestyle habits]]
-	- [[High adherence to unhealthy dietary habits]]

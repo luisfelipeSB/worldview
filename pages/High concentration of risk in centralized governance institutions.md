@@ -1,4 +1,0 @@
-- Affected entities:
-	- Governance Entities
-- Influences:
-	- [[Low degree of alignment between government officials' and the public's interest]]

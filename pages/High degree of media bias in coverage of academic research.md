@@ -1,4 +1,0 @@
-- Affected entities:
-	- Research Institutes
-- Influences:
-	- [[High concentration of academic research investment in a small number of institutions]]

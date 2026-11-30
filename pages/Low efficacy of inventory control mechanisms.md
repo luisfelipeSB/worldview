@@ -1,4 +1,0 @@
-- Affected entities:
-	- Producers
-- Influences:
-	- [[High rate of new business failure]]

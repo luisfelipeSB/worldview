@@ -1,5 +1,0 @@
-- Affected entities:
-	- Urban Populations
-	- Environmental Entities
-- Influences:
-	- [[Low accessibility to parks in urban areas]]

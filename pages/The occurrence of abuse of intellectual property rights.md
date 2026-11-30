@@ -1,5 +1,0 @@
-- Affectet entities:
-	- Producers
-	- Consumers
-- Influences:
-	- [[The ocurrence of patent evergreening]]

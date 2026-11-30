@@ -1,7 +1,0 @@
-- Affected entities:
-	- Governance Entities
-	- Civil Society Entities
-	- Environmental Entities
-- Influences:
-	- [[Low efficiency of land utilization]]
-	- [[High degree of spatial inequality]]

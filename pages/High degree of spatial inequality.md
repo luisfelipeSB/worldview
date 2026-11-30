@@ -1,7 +1,0 @@
-- Affected entities:
-	- Governance Entities
-	- Civil Society Entities
-	- Environmental Entities
-- Influences:
-	- [[High degree of inequality of education across regions]]
-	- [[High degree of inequality of emergency services across regions]]

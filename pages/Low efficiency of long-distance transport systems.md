@@ -1,5 +1,0 @@
-- Affected entities:
-	- Most Entities
-- Influences:
-	- [[High trip times for long-distance passenger transport]]
-	- [[High trip times for long-distance freight transport]]

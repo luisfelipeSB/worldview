@@ -11,9 +11,7 @@
 - Fitness:
 	- Directness: High
 	- Technological practicality: Medium
-	  id:: 6959acf6-7b95-41d1-9a86-e0c5535b5290
 	- Economic practicality: Medium
-	  id:: 6959acf6-4f11-4dad-9436-d186fd3614af
 	- Sociopolitical practicality: Low
 	- Scalability: High
 	- Incorruptibility: High

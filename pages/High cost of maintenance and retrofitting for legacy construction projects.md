@@ -1,4 +1,0 @@
-- Affected entities:
-	- Urban Infrastructure Providers & Buildings
-- Influences:
-	- [[Low quality and diversity of housing]]

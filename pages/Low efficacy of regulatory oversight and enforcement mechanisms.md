@@ -1,5 +1,0 @@
-- Affected entities:
-	- Citizens
-- Influences:
-	- [[Low capability of enforcement of information security regulations]]
-	- [[Low degree or efficacy of financial institution regulation and supervision]]

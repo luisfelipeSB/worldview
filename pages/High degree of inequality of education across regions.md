@@ -1,5 +1,0 @@
-- Affected entities:
-	- Education Institutions
-- Influences:
-	- [[High disparity in education infrastructure quality between regions]]
-	- [[Low degree of mutual recognition of educational credentials between different credentialing systems]]

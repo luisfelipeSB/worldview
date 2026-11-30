@@ -1,4 +1,0 @@
-- Affected entities:
-	- Stock Exchanges
-- Influences:
-	- [[High concentration of risk in centralized financial institutions]]

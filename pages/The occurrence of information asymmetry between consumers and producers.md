@@ -1,4 +1,0 @@
-- Affected entities:
-	- Consumers
-- Influences:
-	- [[The occurrence of price discrimination]]

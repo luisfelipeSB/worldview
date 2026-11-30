@@ -1,8 +1,0 @@
-- [[Low efficacy and flexibility of long-distance transport routes]]
-- [[Low reliability of long-distance transport schedules]]
-- [[High implementation, maintenance, and operational cost of long-distance transport networks]]
-- [[High implementation, maintenance, and operational cost of major transport hubs]]
-- [[High rate of logistical bottlenecks at major transport hubs]]
-- [[Low efficacy of vehicle fuel exhaustion prevention mechanisms]]
-- [[Low accessibility to public transport in remote communities]]
-- [[Low efficacy of wildlife crossings in long-distance transport networks]]

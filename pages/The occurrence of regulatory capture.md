@@ -1,6 +1,0 @@
-- Affected entities:
-	- Civil Servants
-	- The Legislative
-	- Executive Agencies
-- Influences:
-	- (executive counterpart)

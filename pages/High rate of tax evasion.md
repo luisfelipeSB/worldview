@@ -1,4 +1,0 @@
-- Affected entities:
-	- Governance Entities
-- Influences:
-	- [[High rate of corporate crime]]

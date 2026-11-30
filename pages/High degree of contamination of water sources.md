@@ -1,5 +1,0 @@
-- Affected entities:
-	- Ecosystems
-- Influences:
-	- [[High rate of water supply outages]]
-	- [[High degree of environmental pollution]]

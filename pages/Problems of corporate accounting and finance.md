@@ -1,4 +1,0 @@
-- [[Low efficacy of internal audit mechanisms]]
-- [[High complexity of corporate tax codes and reporting standards]]
-- [[Low accessibility to formal financial services]]
-- [[High rate of tax evasion]]

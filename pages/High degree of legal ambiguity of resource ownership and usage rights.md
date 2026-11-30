@@ -1,4 +1,0 @@
-- Affected entities:
-	- Resource Extraction Companies
-- Influences:
-	- [[The occurrence of conflict over resource ownership and usage rights]]

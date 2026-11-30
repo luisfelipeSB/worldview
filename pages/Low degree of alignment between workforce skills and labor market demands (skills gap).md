@@ -1,5 +1,0 @@
-- Affected entities:
-	- Private Enterprises
-	- Governance Entities
-- Influences:
-	- [[High degree of imbalance between available staff and staff requirements (understaffing and overstaffing)]]

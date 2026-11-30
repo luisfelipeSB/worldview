@@ -1,3 +1,0 @@
-- Affected entities:
-	- Citizens (bank account owners)
-	- Civil Society Entities (bank account owners)

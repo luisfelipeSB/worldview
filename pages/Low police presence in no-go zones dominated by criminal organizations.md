@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[High rate of street crime]]
-	- [[Low responsiveness of police to crime reports and alerts]]

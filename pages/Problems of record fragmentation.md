@@ -1,4 +1,0 @@
-- [[Low consistency of information across governmental registries]]
-- [[High degree of information duplication across governmental registries]]
-- [[Low degree and efficacy of record linkage across governmental registries]]
-- [[Low interoperability between governmental registries]]

@@ -1,4 +1,0 @@
-- Affected entities:
-	- Water Utility Companies
-- Influences:
-	- [[High degree of contamination of water sources]]

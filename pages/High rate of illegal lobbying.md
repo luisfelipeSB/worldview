@@ -1,5 +1,0 @@
-- Affected entities:
-	- Governance Entities
-- Influences:
-	- [[The occurrence of regulatory capture]]
-	- Fake scientific papers

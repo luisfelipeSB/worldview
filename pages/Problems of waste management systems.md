@@ -1,8 +1,0 @@
-- [[High amount of waste generation relative to processing capacity]]
-- [[High rate of improper small and large scale waste disposal]]
-- [[Low efficacy of improper waste disposal detection and prevention mechanisms]]
-- [[High implementation cost of waste management infrastructures]]
-- [[High operational cost of waste management infrastructures]]
-- [[Low efficacy of waste collection systems]]
-- [[Low efficacy of waste sorting systems]]
-- [[Low efficacy of waste recycling systems]]

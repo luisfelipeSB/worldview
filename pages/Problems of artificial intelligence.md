@@ -1,2 +1,0 @@
-- [[Low efficacy of artificial intelligence regulation]]
-- [[High energy consumption by artificial intelligence systems]]

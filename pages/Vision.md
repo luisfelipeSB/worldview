@@ -2,7 +2,6 @@
 	- [[Problem-Solving]]
 - ## Ideas
 	- Introduction
-	  collapsed:: true
 		- Consider starting by the problems, actually. Starting from the SDGs, mapping the relationships between solutions that address them, in terms of how strongly correlated the success of one depends on the success of another.
 		- Key idea 1: Centralized power is corruptible. When power is centralized, it is prone for abuse, corruption, or exploitation.
 		- Key idea 2: The institutions of society can be defined flexibly as open information systems. Our current models of governance and economics were designed in a time before we had the enabling ICT tools and infrastructures we have today. We should use these new tools to design new systems that address the roots of the limiting problems of our current systems, such as the corruptibility of centralized power.
@@ -73,7 +72,6 @@
 		- Public Services (Summary)
 		  The
 	- Conclusion
-	  collapsed:: true
 		- Where does one problem begin and another end?
 		- Existem percepções diferentes do que é uma cidade dependendo do seu status social
 		- Giving people conditions to be free to focus on themselves, not have to focus on taking care of their families

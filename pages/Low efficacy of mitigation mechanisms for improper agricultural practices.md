@@ -1,8 +1,0 @@
-- Affected entities:
-	- Agribusiness
-- Influences:
-	- [[High degree of agricultural pollution]]
-	- [[High adherence to monocropping in agribusiness]]
-	- [[High water consumption by industrial agriculture]]
-	- [[High adoption of harmful chemicals in agricultural production]]
-	- [[High degree of cruelty to animals in animal farming]]

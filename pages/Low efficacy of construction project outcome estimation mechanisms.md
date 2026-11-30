@@ -1,4 +1,0 @@
-- Affected entities:
-	- Construction Companies
-- Influences:
-	- [[Low accuracy of construction project cost, time, and quality estimations]]

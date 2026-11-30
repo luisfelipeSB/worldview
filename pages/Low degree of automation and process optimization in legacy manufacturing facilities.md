@@ -1,4 +1,0 @@
-- Affected entities:
-	- Manufacturing Companies
-- Influences:
-	- [[Low efficiency of manufacturing processes]]

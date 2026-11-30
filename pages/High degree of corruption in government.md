@@ -1,4 +1,0 @@
-- Affected entities:
-	- All Entities
-- Influences:
-	- hoo boy

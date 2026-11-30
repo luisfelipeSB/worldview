@@ -1,7 +1,0 @@
-- Affected entities:
-	- Financial Institutions
-- Influences:
-	- [[Low efficacy of economic stabilization policies]]
-	- [[Low efficacy of economic allocation policies]]
-	- [[Low efficacy of economic distribution policies]]
-	- [[Low efficacy of economic growth policies]]

@@ -1,4 +1,0 @@
-- Affected entities:
-	- All Entities
-- Influences:
-	- [[High technological gap relative to advanced countries]]

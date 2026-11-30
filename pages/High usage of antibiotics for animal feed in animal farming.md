@@ -1,4 +1,0 @@
-- Affected entities:
-	- Local Fauna
-- Influences:
-	- [[High rate of zoonotic disease emergence in animal farming]]

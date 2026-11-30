@@ -1,4 +1,0 @@
-- Affected entities:
-	- Manufacturing Companies
-- Influences:
-	- [[Low quality of manufacturing infrastructures]]

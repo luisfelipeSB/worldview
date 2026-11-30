@@ -1,4 +1,0 @@
-- Affected entities:
-	- Incarcerated Populations
-- Influences:
-	- [[High rate of recidivism among former inmates]]

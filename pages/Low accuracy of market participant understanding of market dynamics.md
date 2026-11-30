@@ -1,5 +1,0 @@
-- Affected entities:
-	- Financial Market Participants
-- Influences:
-	- [[High susceptibility of market participants to speculation]]
-	- [[High susceptibility of market participants to manipulation]]

@@ -1,4 +1,0 @@
-- Affected entities:
-	- Administrative Agencies
-- Influences:
-	- [[Low efficacy of disaster management strategies]]

@@ -1,5 +1,0 @@
-- Affected entities:
-	- Development Agencies
-	- Private Enterprises
-- Influences:
-	- [[High cost of vehicle fuel or energy]]

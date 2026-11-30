@@ -1,9 +1,0 @@
-- Affected entities:
-	- Citizens
-	- Local Communities
-	- Financial Institutions
-	- Financial Market Participants
-- Influences:
-	- [[Low transparency of government revenue collection]]
-	- [[Low transparency of government expenditure]]
-	- [[High susceptibility of government officials to corruption]]

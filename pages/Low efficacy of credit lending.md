@@ -1,3 +1,0 @@
-- Affected entities:
-	- Banks
-	- Central Banks

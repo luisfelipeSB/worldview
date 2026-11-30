@@ -1,5 +1,0 @@
-- Affected entities:
-	- Young Adults
-	- The Lower Class
-	- The Lower-Middle Class
-	- Students in Tertiary Education

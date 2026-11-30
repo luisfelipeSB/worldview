@@ -1,4 +1,0 @@
-- Affected entities:
-	- Adult Learners
-- Influences:
-	- [[High barriers to entry for adult upskilling and reskilling]]

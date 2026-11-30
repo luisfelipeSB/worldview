@@ -1,4 +1,0 @@
-- Affected entities:
-	- The Legislative
-- Influences:
-	- [[The occurrence of contradictions in law codes]]

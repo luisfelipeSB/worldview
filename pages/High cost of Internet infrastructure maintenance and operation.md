@@ -1,4 +1,0 @@
-- Affected entities:
-	- Internet Service Providers
-- Influences:
-	- [[High cost of broadband Internet access]]

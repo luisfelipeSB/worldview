@@ -1,5 +1,0 @@
-- [[High concentration of risk in centralized digital platform ecosystems]]
-- [[High degree of imbalance between attention economy incentives and corporate social responsibility in digital platforms]]
-- [[Low degree of user control over personal data in digital platforms]]
-- [[The occurrence of arbitrary deplatforming of users in digital platforms]]
-- [[High rate of digital platform policy and API changes]]

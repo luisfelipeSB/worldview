@@ -1,4 +1,0 @@
-- Affected entities:
-	- Citizens
-- Influences:
-	- [[Low capacity of executive bodies to meet policy goals]]

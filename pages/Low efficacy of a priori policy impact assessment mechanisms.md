@@ -1,5 +1,0 @@
-- Affected entities:
-	- The Legislative
-- Influences:
-	- [[Low quality of justification of legislative output]]
-	-

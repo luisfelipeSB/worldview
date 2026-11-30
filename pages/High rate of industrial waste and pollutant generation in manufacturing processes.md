@@ -1,5 +1,0 @@
-- Affected entities:
-	- Ecosystems
-- Influences:
-	- [[High environmental impact of manufacturing]]
-	- [[High rate of waste and pollutant generation in construction materials manufacturing processes]]

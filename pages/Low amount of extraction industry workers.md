@@ -1,3 +1,0 @@
-- Affected entities:
-	- Resource Extraction Companies
-	- Extraction Industry Workers

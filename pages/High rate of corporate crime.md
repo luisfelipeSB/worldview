@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-	- Governance Entities
-	- Economic Entities
-	- Civil Society Entities

@@ -1,5 +1,0 @@
-- Affected entities:
-	- The Judiciary
-- Influences:
-	- [[Low agility of judicial processes]]
-	- [[Low fairness of court judgments]]

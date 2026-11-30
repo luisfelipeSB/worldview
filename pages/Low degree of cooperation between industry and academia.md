@@ -1,7 +1,0 @@
-- Affected entities:
-	- Learners
-	- Private Enterprises
-- Influences:
-	- [[Low degree of alignment between curricula and labor market demands]]
-	- [[Low adaptability of curricula to emerging knowledge domains]]
-	- [[Low efficacy of technology transfer from academia to industry]]

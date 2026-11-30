@@ -1,6 +1,0 @@
-- Affected entities:
-	- Producers
-	- Supply Chains
-- Influences:
-	- [[High rate of freight deterioration and loss in transit]]
-	- [[Low transparency and traceability across supply chains]]

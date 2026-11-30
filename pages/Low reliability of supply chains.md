@@ -1,6 +1,0 @@
-- Affected entities:
-	- Producers
-	- Supply Chains
-	- Consumers
-- Influences:
-	- [[High supply chain volatility]]

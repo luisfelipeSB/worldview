@@ -1,5 +1,0 @@
-- Affected entities:
-	- The Legislative
-	- Any Entity
-- Influences:
-	- [[High rate of unintended negative side effects of passed legislation]]

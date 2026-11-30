@@ -1,5 +1,0 @@
-- Affected entities:
-	- Water Utility Companies
-- Influences:
-	- [[High operational cost of water infrastructures]]
-	- [[Low reliability of water supply networks]]

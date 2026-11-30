@@ -1,8 +1,0 @@
-- [[The occurrence of fiscal dominance over monetary policy]]
-- [[Low efficacy of monetary policy transmission mechanisms]]
-- [[Low accessibility to monetary authority economic data]]
-- [[Low transparency of monetary policy decision-making]]
-- [[Low credibility of monetary policy commitments]]
-- [[Low efficacy of credit lending]]
-- [[Low currency stability and strength]]
-- [[Low efficacy of monetary policies]]

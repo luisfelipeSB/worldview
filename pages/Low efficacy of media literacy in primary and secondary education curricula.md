@@ -1,4 +1,0 @@
-- Affected entities:
-	- Students in Primary/Secondary Education
-- Influences:
-	- [[High susceptibility of audiences to sensationalist content]]

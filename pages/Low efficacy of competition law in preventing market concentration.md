@@ -1,4 +1,0 @@
-- Affected entities:
-	- Regulatory Agencies
-- Influences:
-	- [[High degree of market consolidation]]

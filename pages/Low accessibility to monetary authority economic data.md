@@ -1,3 +1,0 @@
-- Affected entities:
-	- Financial Market Participants
-	- Knowledge Institutions

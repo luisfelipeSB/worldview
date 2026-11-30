@@ -1,5 +1,0 @@
-- Affected entities:
-	- Factory Workers
-- Influences:
-	- [[High rate of occupational injury among factory workers]]
-	- [[High rate of chronic conditions among factory workers]]

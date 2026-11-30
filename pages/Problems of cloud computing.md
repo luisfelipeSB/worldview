@@ -1,3 +1,0 @@
-- [[High degree of market concentration in cloud providers]]
-- [[High degree of reliance on foreign cloud providers]]
-- [[The occurrence of single points of failure in cloud infrastructures]]

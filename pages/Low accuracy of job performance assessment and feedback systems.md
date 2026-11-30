@@ -1,4 +1,0 @@
-- Affected entities:
-	- Workers
-- Influences:
-	- [[Low degree of alignment between real wages and worker productivity]]

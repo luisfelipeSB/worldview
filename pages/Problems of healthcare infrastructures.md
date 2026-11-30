@@ -1,4 +1,0 @@
-- [[Low geographic coverage of healthcare transport]]
-- [[Low amount or efficiency of investiment in healthcare infrastructures]]
-- [[Low capacity utilization of healthcare infrastructures]]
-- [[High vulnerability of healthcare infrastructures to cyber attacks]]

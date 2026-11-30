@@ -1,4 +1,0 @@
-- [[Low degree of health literacy among the general public]]
-- [[Low efficacy of medical screening technologies and practices]]
-- [[Low adoption of personal health monitoring technologies]]
-- [[Low interoperability of personal health record data across health monitoring systems]]

@@ -1,2 +1,0 @@
-- Affected entities:
-	- Water Utility Companies

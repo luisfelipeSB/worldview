@@ -1,6 +1,0 @@
-- Affected entities:
-	- Public Spaces
-	- Urban Populations
-	- Local Fauna
-- Influences:
-	- [[High rate of street crime]]

@@ -1,7 +1,0 @@
-- Affected entities:
-	- Private Enterprises
-- Influences:
-	- [[High rate of tax evasion]]
-	- [[The occurrence of conflicts of interest in corporate decision-making]]
-	- [[High rate of illegal lobbying]]
-	- [[Low efficacy of internal whistleblower protection mechanisms]]

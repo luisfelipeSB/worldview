@@ -1,6 +1,0 @@
-- Affected entities:
-	- The Judiciary
-	- Citizens
-- Influences:
-	- [[High amount of legal cases in court backlogs]]
-	- [[Low public trust in government institutions]]

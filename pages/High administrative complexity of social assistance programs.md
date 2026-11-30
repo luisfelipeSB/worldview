@@ -1,4 +1,0 @@
-- Affected entities:
-	- Administrative Agencies
-- Influences:
-	- [[High administrative cost of social assistance programs]]

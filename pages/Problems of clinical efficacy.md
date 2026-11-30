@@ -1,6 +1,0 @@
-- [[Low personalization of medical treatments]]
-- [[Low efficacy of medical treatments for rare diseases]]
-- [[Low efficacy of medical diagnosis processes]]
-- [[High rate of medical errors]]
-- [[Low adoption of evidence-based practices in healthcare]]
-- [[High waiting times for non-emergency healthcare services]]

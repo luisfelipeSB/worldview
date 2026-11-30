@@ -1,5 +1,0 @@
-- Affected entities:
-	- Consumers
-- Influences:
-	- [[High concentration of risk in monopolies and oligopolies]]
-	- [[High barriers to entry for new market competitors]]

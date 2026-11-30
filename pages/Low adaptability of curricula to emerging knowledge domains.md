@@ -1,4 +1,0 @@
-- Affected entities:
-	- Learners
-	- Education Institutions
-	- Learned Societies

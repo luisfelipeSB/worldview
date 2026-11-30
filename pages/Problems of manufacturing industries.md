@@ -1,5 +1,0 @@
-- [[Low amount of factory workers]]
-- [[High cost of manufacturing infrastructures]]
-- [[Low efficacy of production planning]]
-- [[The occurrence of planned obsolescence in product design]]
-- [[Low degree of automation and process optimization in legacy manufacturing facilities]]

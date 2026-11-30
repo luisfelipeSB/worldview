@@ -1,4 +1,0 @@
-- Affected entities:
-	- Research Institutes
-- Influences:
-	- [[Low rate of technological development]]

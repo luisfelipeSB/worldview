@@ -1,3 +1,0 @@
-- Affected Entity
-	- General Public
-	- Private Enterprises

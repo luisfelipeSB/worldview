@@ -1,4 +1,0 @@
-- Affected entities:
-	- Police
-- Influences:
-	- [[High degree of corruption in police forces]]

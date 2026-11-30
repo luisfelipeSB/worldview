@@ -1,5 +1,0 @@
-- [[Low quality of correctional infrastructures]]
-- [[Low efficacy of correctional programs]]
-- [[High degree of reliance on private correctional facilities]]
-- [[Low oversight and accountability of correctional facilities]]
-- [[Low fairness of some pre-trial detentions]]

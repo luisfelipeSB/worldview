@@ -1,2 +1,0 @@
-- Influences:
-	- [[Low quality of construction materials and equipment]]

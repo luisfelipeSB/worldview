@@ -1,7 +1,0 @@
-- Many more things influence this, think about it
-- Affected entities:
-	- Education Institutions
-	- Learners
-- Influences:
-	- [[Low degree of alignment between assessment methods and student competence]]
-	- [[Low capacity of educators to inspire interest in academic disciplines and knowledge domains]]

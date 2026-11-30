@@ -1,7 +1,0 @@
-- Affected entities:
-	- Students in Primary/Secondary Education
-- Influences:
-	- [[Low degree of civility]]
-	- [[Low degree of civic engagement]]
-	- [[Low rate of voter turnout]]
-	- [[The occurrence of systemic discrimination]]

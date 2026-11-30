@@ -1,4 +1,0 @@
-- [[High degree of mismanagement in national security agencies]]
-- [[Low amount of investment in national security agencies]]
-- [[Low degree of oversight over national security operations]]
-- [[Low consistency of national security strategies amidst shifting public policies]]

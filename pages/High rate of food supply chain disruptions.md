@@ -1,5 +1,0 @@
-- Affected entities:
-	- Food Companies
-	- Consumers
-- Influences:
-	- [[High cost of staple foods]]

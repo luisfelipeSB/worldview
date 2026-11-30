@@ -1,5 +1,0 @@
-- Affected entities:
-	- Producers
-	- Supply Chains
-- Influences:
-	- [[The occurrence of single points of failure in supply chains]]

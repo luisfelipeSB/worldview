@@ -1,3 +1,0 @@
-- Affected entities:
-	- Waste Management Companies
-	- Waste Management Systems

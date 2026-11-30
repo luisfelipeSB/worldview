@@ -1,5 +1,0 @@
-- Affected entities:
-	- Any Entity
-- Influences:
-	- [[Low responsiveness of the legislature to societal transformation]]
-	- [[High latency of legislative action during crises]]

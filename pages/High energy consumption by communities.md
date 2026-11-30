@@ -1,5 +1,0 @@
-- Affected entities:
-	- Urban Populations
-	- Rural Populations
-- Influences:
-	- [[High cost of electricity for end consumers]]

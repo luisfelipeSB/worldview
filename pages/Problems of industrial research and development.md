@@ -1,4 +1,0 @@
-- [[Low amount of industry researchers and engineers]]
-- [[Low degree of cooperation between industry and academia]]
-- [[Low degree of alignment between industry research and development investment and societal needs]]
-- [[High cost and long timelines of industry research and development]]

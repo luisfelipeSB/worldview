@@ -1,4 +1,0 @@
-- Affected entities:
-	- Manufacturing Companies
-- Influences:
-	- [[High environmental impact of manufacturing]]

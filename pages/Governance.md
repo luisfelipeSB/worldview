@@ -1,7 +1,0 @@
-- [[General problems of governance]]
-- [[Records Management]]
-- [[The Legislative]]
-- [[The Executive]]
-- [[The Judiciary]]
-- [[Public Security]]
-- [[National Security]]

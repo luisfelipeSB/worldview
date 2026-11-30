@@ -1,2 +1,0 @@
-- Affectet entities:
-	- Consumers

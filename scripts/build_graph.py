@@ -1,64 +1,136 @@
 import argparse
 import colorsys
 import json
-import os
 import re
 import sys
+from collections import deque
 from pathlib import Path
-from typing import Optional
+from typing import Any
 
 
 LINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
-_BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
-_WIN_INVALID_CHARS = {":", "\\\\", "/", "*", "?", '"', "<", ">", "|"}
+BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
+TOPIC_MARKER = "<!-- worldview:topic -->"
+TOPIC_HEADING_RE = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
+TOPIC_TYPE_RE = re.compile(r"^- Type:\s*(.*?)\s*$", re.IGNORECASE)
+NODE_TYPES = {"problem", "solution", "component"}
+COLOR_PALETTE = [
+    "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
+    "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
+]
+SOLUTION_COLORS = {
+    "#FF6B6B": "Red",
+    "#4ECDC4": "Teal",
+    "#45B7D1": "Blue",
+    "#96CEB4": "Green",
+    "#FFEAA7": "Yellow",
+    "#DDA15E": "Brown",
+    "#BC6C25": "Dark Brown",
+    "#D4A5A5": "Mauve",
+    "#9B59B6": "Purple",
+    "#E74C3C": "Crimson",
+}
 
 
 def _iter_markdown_files(notes_dir: Path) -> list[Path]:
-    """Find all markdown files, excluding standard directories."""
-    exclude_dirs = {".git", ".github", "site", "scripts"}
-    return sorted([
-        f for f in notes_dir.rglob("*.md")
-        if not any(p.startswith(".") or p in exclude_dirs for p in f.relative_to(notes_dir).parts)
-    ])
-
-
-def _fix_markdown_file(path: Path) -> None:
-    """Ensure markdown file starts with a bullet point."""
-    text = path.read_text(encoding="utf-8", errors="replace")
-    if text.strip() and not text.lstrip().startswith(('-', '*', '+')):
-        fixed = f"- {text}" if not text.startswith('\n') else f"-{text}"
-        path.write_text(fixed, encoding="utf-8")
-
-
-def _strip_logseq_directives(markdown: str) -> str:
-    """Remove LogSeq directives (id::, collapsed::, etc.)."""
-    return "\n".join(
-        line for line in markdown.splitlines()
-        if not (line.strip() and "::" in line and re.match(r"^\w+::", line.strip()))
+    excluded = {".git", ".github", "site", "scripts"}
+    return sorted(
+        path for path in notes_dir.rglob("*.md")
+        if not any(
+            part.startswith(".") or part in excluded
+            for part in path.relative_to(notes_dir).parts
+        )
     )
 
 
-def _parse_entities_md(markdown: str) -> tuple[list[dict], dict[str, Optional[str]]]:
-    """Parse entity hierarchy from markdown with nested bullets."""
-    tree, parent_by_name = [], {}
-    stack: list[tuple[int, dict]] = []
+def _is_topic_markdown(markdown: str) -> bool:
+    return markdown.lstrip().startswith(TOPIC_MARKER)
+
+
+def _parse_topic_markdown(markdown: str, source: Path) -> list[dict[str, str]]:
+    if not _is_topic_markdown(markdown):
+        raise ValueError(f"Not a topic Markdown file: {source}")
+
+    lines = markdown.splitlines()
+    headings: list[tuple[int, str]] = []
+    fence_char = None
+    fence_length = 0
+
+    for index, line in enumerate(lines):
+        if fence_char:
+            closing = re.match(r"^\s*(`+|~+)\s*$", line)
+            if (
+                closing
+                and closing.group(1)[0] == fence_char
+                and len(closing.group(1)) >= fence_length
+            ):
+                fence_char = None
+            continue
+
+        opening = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if opening:
+            fence_char = opening.group(1)[0]
+            fence_length = len(opening.group(1))
+            continue
+
+        heading = TOPIC_HEADING_RE.match(line)
+        if heading:
+            title = heading.group(1).strip()
+            if not title:
+                raise ValueError(f"Empty record title in {source}")
+            headings.append((index, title))
+
+    if not headings:
+        raise ValueError(f"No node records found in {source}")
+
+    records = []
+    for position, (start, title) in enumerate(headings):
+        end = headings[position + 1][0] if position + 1 < len(headings) else len(lines)
+        record_type = None
+        content = []
+
+        for line in lines[start + 1:end]:
+            type_field = TOPIC_TYPE_RE.fullmatch(line)
+            if not type_field:
+                content.append(line)
+                continue
+            if record_type is not None:
+                raise ValueError(f"Duplicate Type field in {source}: {title}")
+            record_type = type_field.group(1).lower()
+            if record_type not in NODE_TYPES:
+                raise ValueError(f"Invalid Type field in {source}: {title}")
+
+        if record_type is None:
+            raise ValueError(f"Missing Type field in {source}: {title}")
+        records.append({
+            "id": title,
+            "type": record_type,
+            "content": "\n".join(content).strip(),
+        })
+
+    record_ids = [record["id"] for record in records]
+    if len(record_ids) != len(set(record_ids)):
+        raise ValueError(f"Duplicate record title in {source}")
+    return records
+
+
+def _parse_entities_md(markdown: str) -> tuple[list[dict[str, Any]], dict[str, str | None]]:
+    tree: list[dict[str, Any]] = []
+    parent_by_name: dict[str, str | None] = {}
+    stack: list[tuple[int, dict[str, Any]]] = []
 
     for line in markdown.splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("collapsed::") or stripped.startswith("id::"):
+        bullet = BULLET_RE.match(line)
+        if not bullet:
             continue
 
-        m = _BULLET_RE.match(line)
-        if not m:
+        name = bullet.group(2).strip()
+        if not name:
             continue
+        if name in parent_by_name:
+            raise ValueError(f"Duplicate entity: {name}")
 
-        indent = len(m.group(1).expandtabs())
-        name = m.group(2).strip()
-        if not name or name in parent_by_name:
-            if name in parent_by_name:
-                raise ValueError(f"Duplicate entity: {name}")
-            continue
-
+        indent = len(bullet.group(1).expandtabs())
         node = {"name": name, "children": []}
         while stack and indent <= stack[-1][0]:
             stack.pop()
@@ -69,489 +141,306 @@ def _parse_entities_md(markdown: str) -> tuple[list[dict], dict[str, Optional[st
         else:
             tree.append(node)
             parent_by_name[name] = None
-
         stack.append((indent, node))
 
     return tree, parent_by_name
 
 
-def _expand_entities_with_ancestors(entities: set[str], parent_by_name: dict[str, Optional[str]]) -> set[str]:
-    """Add all ancestor entities to the set."""
-    out = set(entities)
-    for e in list(out):
-        while parent := parent_by_name.get(e):
-            out.add(parent)
-            e = parent
-    return out
+def _expand_entities_with_ancestors(
+    entities: set[str], parent_by_name: dict[str, str | None]
+) -> set[str]:
+    expanded = set(entities)
+    for entity in entities:
+        while parent := parent_by_name.get(entity):
+            expanded.add(parent)
+            entity = parent
+    return expanded
 
 
-def _extract_affected_entities(markdown: str) -> list[str]:
-    """Extract entities from 'Affected entities:' section."""
+def _section_bullets(markdown: str, section_name: str) -> list[tuple[int, str]]:
     lines = markdown.splitlines()
-    for i, line in enumerate(lines):
-        m = _BULLET_RE.match(line)
-        if not m or m.group(2).strip() != "Affected entities:":
+    for index, line in enumerate(lines):
+        section = BULLET_RE.match(line)
+        if not section or not section.group(2).strip().startswith(section_name):
             continue
 
-        base_indent = len(m.group(1).expandtabs())
-        entities, child_indent = [], None
-        
-        for line2 in lines[i + 1:]:
-            if not line2.strip():
+        base_indent = len(section.group(1).expandtabs())
+        items = []
+        for child in lines[index + 1:]:
+            if not child.strip():
                 continue
-            m2 = _BULLET_RE.match(line2)
-            if not m2:
-                if len(line2[: len(line2) - len(line2.lstrip())].expandtabs()) <= base_indent:
-                    break
-                continue
-            
-            indent2 = len(m2.group(1).expandtabs())
-            if indent2 <= base_indent:
+            bullet = BULLET_RE.match(child)
+            indent = (
+                len(bullet.group(1).expandtabs())
+                if bullet
+                else len(child) - len(child.lstrip())
+            )
+            if indent <= base_indent:
                 break
-            if child_indent is None:
-                child_indent = indent2
-            if indent2 == child_indent:
-                item = re.sub(r"\s*\([^)]*\)\s*$", "", m2.group(2).strip()).strip()
-                if item:
-                    entities.append(item)
-
-        return entities
+            if bullet:
+                items.append((indent, bullet.group(2).strip()))
+        return items
     return []
 
 
-def _extract_links(markdown: str) -> list[str]:
-    """Extract all [[...]] links."""
+def _extract_affected_entities(markdown: str) -> list[str]:
+    items = _section_bullets(markdown, "Affected entities:")
+    if not items:
+        return []
+
+    direct_indent = items[0][0]
     return [
-        m.group(1).strip().removesuffix(".md")
-        for m in LINK_RE.finditer(markdown)
-        if m.group(1).strip()
+        cleaned
+        for indent, item in items
+        if indent == direct_indent
+        and (cleaned := re.sub(r"\s*\([^)]*\)\s*$", "", item).strip())
     ]
 
 
-def _mix_oklch(colors: list[str]) -> str:
-    """Mix colors in OKLch color space (simplified approximation)."""
-    if not colors:
-        return "#888888"
-    
-    # Convert hex to RGB then to HSL for simplified mixing
-    # (Full OKLch would require external library, but this approximation is close)
-    rgb_values = []
-    for color in colors:
-        color = color.lstrip('#')
-        r = int(color[0:2], 16) / 255.0
-        g = int(color[2:4], 16) / 255.0
-        b = int(color[4:6], 16) / 255.0
-        rgb_values.append((r, g, b))
-    
-    # Average RGB values
-    avg_r = sum(r for r, g, b in rgb_values) / len(rgb_values)
-    avg_g = sum(g for r, g, b in rgb_values) / len(rgb_values)
-    avg_b = sum(b for r, g, b in rgb_values) / len(rgb_values)
-    
-    # Convert back to hex
-    return f"#{int(avg_r * 255):02x}{int(avg_g * 255):02x}{int(avg_b * 255):02x}"
-
-
-def _lighten_color(hex_color: str, amount: float) -> str:
-    """Lighten or darken a color by adjusting lightness."""
-    color = hex_color.lstrip('#')
-    r = int(color[0:2], 16) / 255.0
-    g = int(color[2:4], 16) / 255.0
-    b = int(color[4:6], 16) / 255.0
-    
-    h, l, s = colorsys.rgb_to_hls(r, g, b)
-    
-    # Adjust lightness (clamp to valid range)
-    l = max(0.2, min(0.95, l + amount))
-    
-    r, g, b = colorsys.hls_to_rgb(h, l, s)
-    return f"#{int(r * 255):02x}{int(g * 255):02x}{int(b * 255):02x}"
-
-
-def _compute_colors(graph: dict) -> None:
-    """Compute and embed colors in graph based on structure."""
-    nodes = graph.get("nodes", [])
-    roots = graph.get("roots", [])
-    inbound = graph.get("inbound", {})
-    
-    # D3 color palette (simplified Tableau10)
-    palette = [
-        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-        "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
+def _extract_links(markdown: str) -> list[str]:
+    return [
+        target.strip().removesuffix(".md")
+        for match in LINK_RE.finditer(markdown)
+        if (target := match.group(1).strip())
     ]
-    
-    node_by_id = {n["id"]: n for n in nodes}
-    color_by_id = {}
-    is_root = set(roots)
-    
-    # Step 1: Color root nodes
-    for i, root_id in enumerate(roots):
-        color_by_id[root_id] = palette[i % len(palette)]
-    
-    # Step 2: Identify and shade subtree roots
-    # Subtree root = ancestorPath[1] (direct child of root)
-    subtree_roots = set()
-    for node in nodes:
-        path = node.get("ancestorPath", [])
-        if len(path) > 1:
-            sr = path[1]  # Direct child of root
-            if sr != node["id"] and sr not in is_root:
-                subtree_roots.add(sr)
-    
-    # Group subtree roots by their parent root
-    subtree_roots_by_parent = {}
-    for sr in subtree_roots:
-        node = node_by_id.get(sr)
-        path = node.get("ancestorPath", []) if node else []
-        main_root_id = path[0] if path else None
-        if main_root_id not in subtree_roots_by_parent:
-            subtree_roots_by_parent[main_root_id] = []
-        subtree_roots_by_parent[main_root_id].append(sr)
-    
-    # Shade subtree roots with per-root indexing
-    for main_root_id, srs in subtree_roots_by_parent.items():
-        base_color = color_by_id.get(main_root_id, "#666666")
-        for i, sr in enumerate(sorted(srs)):
-            # Create a shade of the parent root's color
-            lighten_amount = ((i % 3) - 1) * 0.12  # -0.12, 0, or 0.12
-            shaded_color = _lighten_color(base_color, lighten_amount)
-            color_by_id[sr] = shaded_color
-    
-    # Step 3: Color remaining nodes by mixing parent colors
-    # Use iterative approach to handle nodes waiting for parents to be colored
-    max_passes = len(nodes)
-    for _ in range(max_passes):
-        colored_any = False
-        
-        for node in nodes:
-            node_id = node["id"]
-            if node_id in color_by_id:
-                continue
-            
-            parent_ids = [pid for pid in inbound.get(node_id, []) if pid != node_id]
-            
-            if not parent_ids:
-                color_by_id[node_id] = "#888888"
-                colored_any = True
-            else:
-                # Check if all parents are colored
-                if all(pid in color_by_id for pid in parent_ids):
-                    parent_colors = [color_by_id.get(pid, "#888888") for pid in parent_ids]
-                    color_by_id[node_id] = _mix_oklch(parent_colors)
-                    colored_any = True
-        
-        if not colored_any:
-            break
-    
-    # Final fallback pass: color any remaining nodes (e.g., in cycles)
-    for _ in range(max_passes):
-        colored_any = False
-        
-        for node in nodes:
-            node_id = node["id"]
-            if node_id in color_by_id:
-                continue
-            
-            parent_ids = [pid for pid in inbound.get(node_id, []) if pid != node_id]
-            colored_parents = [pid for pid in parent_ids if pid in color_by_id]
-            
-            if colored_parents:
-                parent_colors = [color_by_id[pid] for pid in colored_parents]
-                color_by_id[node_id] = _mix_oklch(parent_colors)
-                colored_any = True
-        
-        if not colored_any:
-            break
-    
-    # Safety pass: ensure all nodes have a color
-    for node in nodes:
-        if node["id"] not in color_by_id:
-            color_by_id[node["id"]] = "#888888"
-    
-    # Assign colors to nodes
-    for node in nodes:
-        node["color"] = color_by_id.get(node["id"], "#888888")
-        path = node.get("ancestorPath", [])
-        main_root_id = path[0] if path else None
-        node["rootColor"] = color_by_id.get(main_root_id, "#888888") if main_root_id in is_root else "#888888"
 
 
 def _extract_section_links(markdown: str, section_name: str) -> list[str]:
-    """Extract links from a specific section (e.g., 'Addresses', 'Components')."""
-    lines = markdown.splitlines()
-    section_start = None
-    base_indent = None
-    
-    for i, line in enumerate(lines):
-        m = _BULLET_RE.match(line)
-        if not m or not m.group(2).strip().startswith(section_name):
+    return [
+        link
+        for _, item in _section_bullets(markdown, section_name)
+        for link in _extract_links(item)
+    ]
+
+
+def _ancestor_paths(root_ids: list[str], node_ids: list[str], outbound: dict[str, list[str]]) -> dict[str, list[str]]:
+    parents: dict[str, str | None] = dict.fromkeys(root_ids)
+    queue = deque(parents)
+
+    while queue:
+        parent = queue.popleft()
+        for child in outbound.get(parent, []):
+            if child not in parents:
+                parents[child] = parent
+                queue.append(child)
+
+    paths = {}
+    for node_id in node_ids:
+        if node_id not in parents:
+            paths[node_id] = [node_id]
             continue
-        section_start = i
-        base_indent = len(m.group(1).expandtabs())
-        break
-    
-    if section_start is None:
-        return []
-    
-    links = []
-    for line in lines[section_start + 1:]:
-        if not line.strip():
-            continue
-        m = _BULLET_RE.match(line)
-        if not m:
-            indent = len(line[:len(line) - len(line.lstrip())].expandtabs())
-            if indent <= base_indent:
-                break
-            continue
-        
-        indent = len(m.group(1).expandtabs())
-        if indent <= base_indent:
-            break
-        
-        text = m.group(2).strip()
-        extracted = _extract_links(text)
-        links.extend(extracted)
-    
-    return links
-
-
-def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], entities_path: Path) -> dict:
-    """Build knowledge graph from markdown files."""
-    md_files = _iter_markdown_files(notes_dir)
-    
-    if not entities_path.exists():
-        raise ValueError(f"Entities file not found: {entities_path}")
-
-    entity_tree, entity_parent_by_name = _parse_entities_md(
-        entities_path.read_text(encoding="utf-8", errors="replace")
-    )
-    entity_names = set(entity_parent_by_name.keys())
-
-    # Parse all markdown files into nodes, solutions, and components
-    nodes_by_id: dict[str, dict] = {}
-    solutions_by_id: dict[str, dict] = {}
-    components_by_id: dict[str, dict] = {}
-    
-    for file_path in md_files:
-        note_id = file_path.stem
-        if note_id in exclude_ids or note_id in nodes_by_id:
-            continue
-
-        content = file_path.read_text(encoding="utf-8", errors="replace")
-        
-        # Classify by naming convention
-        if note_id.startswith("Solution - "):
-            # This is a solution
-            solutions_by_id[note_id] = {
-                "id": note_id,
-                "title": note_id,
-                "content": _strip_logseq_directives(content),
-            }
-        elif note_id.startswith("{") and note_id.endswith("}"):
-            # This is a component
-            components_by_id[note_id] = {
-                "id": note_id,
-                "title": note_id,
-                "content": _strip_logseq_directives(content),
-            }
-        else:
-            # This is a regular problem node
-            # Check for empty content
-            stripped_content = _strip_logseq_directives(content).strip()
-            if not stripped_content:
-                raise ValueError(f"Empty note: {note_id}")
-            
-            explicit_entities = _extract_affected_entities(content)
-            
-            invalid = [e for e in explicit_entities if e not in entity_names]
-            if invalid:
-                raise ValueError(f"Invalid entities in {note_id}: {', '.join(invalid)}")
-
-            expanded = _expand_entities_with_ancestors(set(explicit_entities), entity_parent_by_name)
-            nodes_by_id[note_id] = {
-                "id": note_id,
-                "title": note_id,
-                "content": stripped_content,
-                "affectedEntities": sorted(expanded, key=str.lower),
-            }
-
-    all_ids = set(nodes_by_id.keys()) | set(solutions_by_id.keys()) | set(components_by_id.keys())
-    missing_roots = [r for r in root_ids if r not in all_ids]
-    if missing_roots:
-        raise ValueError(f"Root ids not found: {', '.join(missing_roots)}")
-
-    # Build links (for problems and solutions)
-    links, inbound, outbound = [], {id: [] for id in nodes_by_id.keys()}, {id: [] for id in nodes_by_id.keys()}
-    missing_links: dict[str, set[str]] = {}
-
-    def _encode_windows_chars(s: str) -> str:
-        return "".join(f"%{ord(ch):02X}" if ch in _WIN_INVALID_CHARS else ch for ch in s)
-
-    # Extract links from problem nodes
-    for note_id, node in nodes_by_id.items():
-        for target in _extract_links(node["content"]):
-            resolved = target if target in all_ids else _encode_windows_chars(target)
-            if resolved not in all_ids:
-                missing_links.setdefault(note_id, set()).add(target)
-                continue
-            if resolved in nodes_by_id:  # Only add edges between problems
-                links.append({"source": note_id, "target": resolved})
-                outbound[note_id].append(resolved)
-                inbound[resolved].append(note_id)
-
-    # Extract links from solutions and components (for reference tracking)
-    for sol_id, sol in solutions_by_id.items():
-        for target in _extract_links(sol["content"]):
-            resolved = target if target in all_ids else _encode_windows_chars(target)
-            if resolved not in all_ids:
-                missing_links.setdefault(sol_id, set()).add(target)
-    
-    for comp_id, comp in components_by_id.items():
-        for target in _extract_links(comp["content"]):
-            resolved = target if target in all_ids else _encode_windows_chars(target)
-            if resolved not in all_ids:
-                missing_links.setdefault(comp_id, set()).add(target)
-
-    if missing_links:
-        msgs = ["Missing linked notes:"]
-        for src, targets in sorted(missing_links.items()):
-            for t in sorted(targets):
-                msgs.append(f"- {src} -> [[{t}]]")
-        raise ValueError("\n".join(msgs))
-
-    # Extract solution metadata
-    solution_metadata = {}
-    for sol_id, sol in solutions_by_id.items():
-        addresses = _extract_section_links(sol["content"], "Addresses")
-        components = _extract_section_links(sol["content"], "Components")
-        solution_metadata[sol_id] = {
-            "addresses": addresses,
-            "components": components,
-        }
-    
-    # Extract component references (which other components each links to)
-    component_links = {}
-    for comp_id, comp in components_by_id.items():
-        component_links[comp_id] = _extract_links(comp["content"])
-
-    # Compute hierarchical ancestor paths based on outbound hierarchy from roots
-    def bfs_distances(start_id: str) -> dict[str, int]:
-        """BFS to find distance from start_id to all reachable nodes."""
-        dist = {start_id: 0}
-        queue = [start_id]
-        for current in queue:
-            for neighbor in outbound.get(current, []):
-                if neighbor not in dist:
-                    dist[neighbor] = dist[current] + 1
-                    queue.append(neighbor)
-        return dist
-    
-    root_distances = {root_id: bfs_distances(root_id) for root_id in root_ids}
-    
-    ancestor_path_by_node = {}
-    for node_id in nodes_by_id.keys():
-        # Find closest root for this node
-        best_root = None
-        best_dist = float('inf')
-        for root_id in root_ids:
-            dist = root_distances[root_id].get(node_id, float('inf'))
-            if dist < best_dist:
-                best_dist = dist
-                best_root = root_id
-        
-        if not best_root:
-            ancestor_path_by_node[node_id] = [node_id]
-            continue
-        
-        # BFS forward from root to find the shortest path to this node
-        parent_map = {best_root: None}
-        queue = [best_root]
-        for current in queue:
-            if current == node_id:
-                break
-            for child in outbound.get(current, []):
-                if child not in parent_map:
-                    parent_map[child] = current
-                    queue.append(child)
-        
-        # Reconstruct path from root to node using parent_map
         path = []
         current = node_id
         while current is not None:
-            path.insert(0, current)
-            current = parent_map.get(current)
-        ancestor_path_by_node[node_id] = path
-    
-    # Assign colors to solutions
-    solution_colors = {
-        "#FF6B6B": "Red",
-        "#4ECDC4": "Teal",
-        "#45B7D1": "Blue",
-        "#96CEB4": "Green",
-        "#FFEAA7": "Yellow",
-        "#DDA15E": "Brown",
-        "#BC6C25": "Dark Brown",
-        "#D4A5A5": "Mauve",
-        "#9B59B6": "Purple",
-        "#E74C3C": "Crimson",
-    }
-    solution_color_list = list(solution_colors.keys())
-    solution_id_to_color = {}
-    for i, sol_id in enumerate(sorted(solutions_by_id.keys())):
-        solution_id_to_color[sol_id] = solution_color_list[i % len(solution_color_list)]
-    
-    # Build nodes with precomputed parent and solution references HTML
-    nodes = []
-    for n in sorted(nodes_by_id.values(), key=lambda x: x["id"].lower()):
-        node = {
-            "id": n["id"],
-            "title": n["title"],
-            "content": n["content"],
-            "affectedEntities": n["affectedEntities"],
-            "ancestorPath": ancestor_path_by_node.get(n["id"], [n["id"]])
+            path.append(current)
+            current = parents[current]
+        paths[node_id] = path[::-1]
+    return paths
+
+
+def _lighten_color(hex_color: str, amount: float) -> str:
+    color = hex_color.lstrip("#")
+    rgb = tuple(int(color[index:index + 2], 16) / 255 for index in (0, 2, 4))
+    hue, lightness, saturation = colorsys.rgb_to_hls(*rgb)
+    lightness = max(0.2, min(0.95, lightness + amount))
+    red, green, blue = colorsys.hls_to_rgb(hue, lightness, saturation)
+    return f"#{int(red * 255):02x}{int(green * 255):02x}{int(blue * 255):02x}"
+
+
+def _compute_colors(graph: dict[str, Any]) -> None:
+    nodes = graph["nodes"]
+    roots = graph["roots"]
+    root_ids = set(roots)
+    colors = {}
+    for index, root in enumerate(roots):
+        colors[root] = COLOR_PALETTE[index % len(COLOR_PALETTE)]
+
+    subtree_roots: dict[str, set[str]] = {}
+    for node in nodes:
+        path = node["ancestorPath"]
+        if len(path) > 1 and path[1] != node["id"] and path[1] not in root_ids:
+            subtree_roots.setdefault(path[0], set()).add(path[1])
+
+    for root, children in subtree_roots.items():
+        base_color = colors.get(root, "#666666")
+        for index, child in enumerate(sorted(children)):
+            shade = ((index % 3) - 1) * 0.12
+            colors[child] = _lighten_color(base_color, shade)
+
+    for node in nodes:
+        path = node["ancestorPath"]
+        root = path[0] if path else None
+        node["color"] = colors.get(
+            path[1] if len(path) > 1 else node["id"],
+            colors.get(root, "#888888"),
+        )
+        node["rootColor"] = colors.get(root, "#888888") if root in root_ids else "#888888"
+
+
+def build_graph(
+    notes_dir: Path,
+    root_ids: list[str],
+    exclude_ids: set[str],
+    entities_path: Path,
+) -> dict[str, Any]:
+    if not entities_path.exists():
+        raise ValueError(f"Entities file not found: {entities_path}")
+
+    entity_tree, entity_parents = _parse_entities_md(
+        entities_path.read_text(encoding="utf-8", errors="replace")
+    )
+    entity_names = set(entity_parents)
+    nodes_by_id: dict[str, dict[str, Any]] = {}
+    solutions: dict[str, dict[str, str]] = {}
+    components: dict[str, dict[str, str]] = {}
+    seen_ids = set()
+
+    for file_path in _iter_markdown_files(notes_dir):
+        source = file_path.read_text(encoding="utf-8", errors="replace")
+        if _is_topic_markdown(source):
+            records = _parse_topic_markdown(source, file_path)
+        else:
+            note_id = file_path.stem
+            if note_id in exclude_ids:
+                continue
+            record_type = (
+                "solution" if note_id.startswith("Solution - ")
+                else "component" if note_id.startswith("{") and note_id.endswith("}")
+                else "problem"
+            )
+            records = [{"id": note_id, "type": record_type, "content": source}]
+
+        for record in records:
+            note_id = record["id"]
+            if note_id in exclude_ids:
+                continue
+            if note_id in seen_ids:
+                raise ValueError(f"Duplicate note id: {note_id}")
+            seen_ids.add(note_id)
+
+            content = record["content"]
+            if record["type"] == "solution":
+                solutions[note_id] = {"id": note_id, "content": content}
+            elif record["type"] == "component":
+                components[note_id] = {"id": note_id, "content": content}
+            else:
+                content = content.strip()
+                if not content:
+                    raise ValueError(f"Empty note: {note_id}")
+                affected = _extract_affected_entities(content)
+                invalid = [name for name in affected if name not in entity_names]
+                if invalid:
+                    raise ValueError(f"Invalid entities in {note_id}: {', '.join(invalid)}")
+                nodes_by_id[note_id] = {
+                    "id": note_id,
+                    "title": note_id,
+                    "content": content,
+                    "affectedEntities": sorted(
+                        _expand_entities_with_ancestors(set(affected), entity_parents),
+                        key=str.lower,
+                    ),
+                }
+
+    all_ids = set(nodes_by_id) | set(solutions) | set(components)
+    missing_roots = [root for root in root_ids if root not in all_ids]
+    if missing_roots:
+        raise ValueError(f"Root ids not found: {', '.join(missing_roots)}")
+
+    node_ids = sorted(nodes_by_id, key=lambda note_id: f"{note_id}.md")
+    inbound = {node_id: [] for node_id in node_ids}
+    outbound = {node_id: [] for node_id in node_ids}
+    links = []
+    missing_links: dict[str, set[str]] = {}
+
+    for source_id in node_ids:
+        for target in _extract_links(nodes_by_id[source_id]["content"]):
+            if target not in all_ids:
+                missing_links.setdefault(source_id, set()).add(target)
+            elif target in nodes_by_id:
+                links.append({"source": source_id, "target": target})
+                outbound[source_id].append(target)
+                inbound[target].append(source_id)
+
+    for source_id, record in (*solutions.items(), *components.items()):
+        for target in _extract_links(record["content"]):
+            if target not in all_ids:
+                missing_links.setdefault(source_id, set()).add(target)
+
+    if missing_links:
+        details = [
+            f"- {source} -> [[{target}]]"
+            for source, targets in sorted(missing_links.items())
+            for target in sorted(targets)
+        ]
+        raise ValueError("Missing linked notes:\n" + "\n".join(details))
+
+    solution_metadata = {
+        solution_id: {
+            "addresses": _extract_section_links(solution["content"], "Addresses"),
+            "components": _extract_section_links(solution["content"], "Components"),
         }
-        
-        # Find solutions that address this problem
-        addressing_solutions = [sol_id for sol_id, meta in solution_metadata.items() if n["id"] in meta["addresses"]]
-        node["addressingSolutionIds"] = addressing_solutions
-        
-        # Precompute addressed by HTML
-        if addressing_solutions:
-            solution_items = "".join(f"<li>[[{sol_id}]]</li>" for sol_id in addressing_solutions)
-            node["addressedByHtml"] = f"<ul><li>Addressed by:<ul>{solution_items}</ul></li></ul>"
-        else:
-            node["addressedByHtml"] = ""
-        
-        # Precompute parent references HTML
-        parent_ids = inbound.get(n["id"], [])
-        if parent_ids:
-            parent_items = "".join(f"<li>[[{parent_id}]]</li>" for parent_id in parent_ids)
-            node["parentReferencesHtml"] = f"<ul><li>Influenced by:<ul>{parent_items}</ul></li></ul>"
-        else:
-            node["parentReferencesHtml"] = ""
-        
+        for solution_id, solution in solutions.items()
+    }
+    component_links = {
+        component_id: _extract_links(component["content"])
+        for component_id, component in components.items()
+    }
+    ancestor_paths = _ancestor_paths(root_ids, node_ids, outbound)
+    solution_color_list = list(SOLUTION_COLORS)
+    solution_colors = {
+        solution_id: solution_color_list[index % len(solution_color_list)]
+        for index, solution_id in enumerate(sorted(solutions))
+    }
+
+    nodes = []
+    for record in sorted(nodes_by_id.values(), key=lambda item: item["id"].lower()):
+        node_id = record["id"]
+        addressing = [
+            solution_id for solution_id, metadata in solution_metadata.items()
+            if node_id in metadata["addresses"]
+        ]
+        parents = inbound[node_id]
+        node = {
+            "id": node_id,
+            "title": node_id,
+            "content": record["content"],
+            "affectedEntities": record["affectedEntities"],
+            "ancestorPath": ancestor_paths[node_id],
+            "addressingSolutionIds": addressing,
+            "addressedByHtml": (
+                "<ul><li>Addressed by:<ul>"
+                + "".join(f"<li>[[{solution_id}]]</li>" for solution_id in addressing)
+                + "</ul></li></ul>"
+                if addressing else ""
+            ),
+            "parentReferencesHtml": (
+                "<ul><li>Influenced by:<ul>"
+                + "".join(f"<li>[[{parent_id}]]</li>" for parent_id in parents)
+                + "</ul></li></ul>"
+                if parents else ""
+            ),
+        }
         nodes.append(node)
 
-    # Append Solutions index to README node
-    readme_node = next((n for n in nodes if n["id"] == "README"), None)
-    readme_node["content"] += "\n<br><br>\n---\n<br>\n"
-    if readme_node:
-        solutions_by_count = sorted(
-            solutions_by_id.keys(),
-            key=lambda sol_id: len(solution_metadata[sol_id]["addresses"]),
-            reverse=True
+    readme = next((node for node in nodes if node["id"] == "README"), None)
+    if readme:
+        readme["content"] += "\n<br><br>\n---\n<br>\n"
+        by_address_count = sorted(
+            solutions,
+            key=lambda solution_id: len(solution_metadata[solution_id]["addresses"]),
+            reverse=True,
         )
-        
-        solution_links = "\n".join(f"| [[{sol_id}]] |" for sol_id in solutions_by_count)
-        solutions_index = f"\n\n| <h3>Solutions index</h3> |\n|---|\n{solution_links}"
-        readme_node["content"] += solutions_index
+        index_rows = "\n".join(f"| [[{solution_id}]] |" for solution_id in by_address_count)
+        readme["content"] += f"\n\n| <h3>Solutions index</h3> |\n|---|\n{index_rows}"
 
-    for k in inbound:
-        inbound[k] = sorted(set(inbound[k]), key=str.lower)
-    for k in outbound:
-        outbound[k] = sorted(set(outbound[k]), key=str.lower)
-
-    # Build the graph structure
+    inbound = {
+        node_id: sorted(set(parents), key=str.lower)
+        for node_id, parents in inbound.items()
+    }
+    outbound = {
+        node_id: sorted(set(children), key=str.lower)
+        for node_id, children in outbound.items()
+    }
     graph = {
         "nodes": nodes,
         "links": links,
@@ -561,79 +450,64 @@ def build_graph(notes_dir: Path, root_ids: list[str], exclude_ids: set[str], ent
         "entityTree": entity_tree,
         "solutions": [
             {
-                "id": sol_id,
-                "title": sol_id,
-                "content": solutions_by_id[sol_id]["content"],
-                "color": solution_id_to_color[sol_id],
-                "components": solution_metadata[sol_id]["components"],
-                "addresses": solution_metadata[sol_id]["addresses"],
+                "id": solution_id,
+                "title": solution_id,
+                "content": solutions[solution_id]["content"],
+                "color": solution_colors[solution_id],
+                "components": solution_metadata[solution_id]["components"],
+                "addresses": solution_metadata[solution_id]["addresses"],
             }
-            for sol_id in sorted(solutions_by_id.keys())
+            for solution_id in sorted(solutions)
         ],
         "components": [
             {
-                "id": comp_id,
-                "title": comp_id,
-                "content": components_by_id[comp_id]["content"],
-                "links": component_links.get(comp_id, []),
+                "id": component_id,
+                "title": component_id,
+                "content": components[component_id]["content"],
+                "links": component_links[component_id],
             }
-            for comp_id in sorted(components_by_id.keys())
+            for component_id in sorted(components)
         ],
     }
-    
-    # Compute and embed colors
     _compute_colors(graph)
-    
     return graph
 
 
 def main() -> int:
-    """Parse notes and generate knowledge graph."""
-    script_dir = Path(__file__).parent.resolve()
-    project_root = script_dir.parent
-    
-    parser = argparse.ArgumentParser(description="Build knowledge graph from markdown notes")
-    parser.add_argument("--notes-dir", default=str(project_root / "pages"))
-    parser.add_argument("--roots", default=str(project_root / "pages" / "contents.md"))
-    parser.add_argument("--exclude", default=str(project_root / "site" / "exclude.json"))
-    parser.add_argument("--entities", default=str(project_root / "pages" / "Entities.md"))
-    parser.add_argument("--out", default=str(project_root / "site" / "data" / "graph.json"))
+    project_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description="Build the Worldview problem graph")
+    parser.add_argument("--notes-dir", default=project_root / "pages")
+    parser.add_argument("--roots", default=project_root / "pages" / "contents.md")
+    parser.add_argument("--exclude", default=project_root / "site" / "exclude.json")
+    parser.add_argument("--entities", default=project_root / "pages" / "Entities.md")
+    parser.add_argument("--out", default=project_root / "site" / "data" / "graph.json")
     args = parser.parse_args()
 
-    notes_dir = Path(args.notes_dir).resolve()
-    for file_path in _iter_markdown_files(notes_dir):
-        _fix_markdown_file(file_path)
-    
-    roots_path = Path(args.roots).resolve()
-    try:
-        root_ids = _extract_links(roots_path.read_text(encoding="utf-8", errors="replace"))
-    except Exception as e:
-        raise ValueError(f"Failed to read roots from {roots_path}: {e}")
+    roots_path = Path(args.roots)
+    root_ids = _extract_links(roots_path.read_text(encoding="utf-8", errors="replace"))
 
-    exclude_ids = set()
-    exclude_path = Path(args.exclude).resolve()
-    if exclude_path.exists():
-        try:
-            exclude_ids = set(json.loads(exclude_path.read_text(encoding="utf-8", errors="replace")))
-        except Exception as e:
-            raise ValueError(f"Failed to read exclude list from {exclude_path}: {e}")
-
+    exclude_path = Path(args.exclude)
+    exclude_ids = (
+        set(json.loads(exclude_path.read_text(encoding="utf-8", errors="replace")))
+        if exclude_path.exists()
+        else set()
+    )
     graph = build_graph(
-        notes_dir=notes_dir,
-        root_ids=root_ids,
-        exclude_ids=exclude_ids,
-        entities_path=Path(args.entities).resolve(),
+        Path(args.notes_dir),
+        root_ids,
+        exclude_ids,
+        Path(args.entities),
     )
 
-    out_path = Path(args.out).resolve()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+    output_path = Path(args.out)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
     return 0
 
 
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except Exception as e:
-        print(str(e), file=sys.stderr)
+    except (OSError, ValueError) as error:
+        print(str(error), file=sys.stderr)
         raise SystemExit(1)

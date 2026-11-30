@@ -1,6 +1,0 @@
-- Affected entities:
-	- Healthcare Institutions
-	- Healthcare Facilities
-- Influences:
-	- [[Low quality of physical healthcare infrastructures]]
-	- [[Low quality of digital healthcare infrastructures]]

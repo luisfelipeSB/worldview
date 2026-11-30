@@ -1,5 +1,0 @@
-- Affected entities:
-	- Water Utility Companies
-	- Ecosystems
-- Influences:
-	- [[High cost of water for end consumers]]

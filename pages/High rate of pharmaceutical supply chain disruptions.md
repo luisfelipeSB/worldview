@@ -1,4 +1,0 @@
-- Affected entities:
-	- Pharmaceutical Companies
-- Influences:
-	- [[High cost of essential medicines and vaccines]]

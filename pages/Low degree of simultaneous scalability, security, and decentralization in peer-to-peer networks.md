@@ -1,4 +1,0 @@
-- Affected entities:
-	- Executive Agencies (who manage this type of system)
-	- Private Enterprises (who manage this type of system)
-	- Online Communities (who manage this type of system)

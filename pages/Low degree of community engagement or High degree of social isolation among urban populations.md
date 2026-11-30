@@ -1,5 +1,0 @@
-- Affected entities:
-	- Urban Populations
-	- Community Organizations
-- Influences:
-	- [[Low degree of social cohesion or High degree of social fragmentation]]

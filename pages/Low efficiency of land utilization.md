@@ -1,7 +1,0 @@
-- Affected entities:
-	- Governance Entities
-	- Civil Society Entities
-	- Environmental Entities
-- Affected entities:
-	- Urban Populations
-	- Infrastructural Entities

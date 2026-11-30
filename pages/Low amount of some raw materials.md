@@ -1,4 +1,0 @@
-- Affected entities:
-	- Resource Extraction Companies
-- Influences:
-	- [[High cost of raw materials]]

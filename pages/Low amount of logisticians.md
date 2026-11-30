@@ -1,3 +1,0 @@
-- Affected entities:
-	- Producers
-	- Supply Chains

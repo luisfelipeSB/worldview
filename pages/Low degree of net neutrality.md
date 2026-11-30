@@ -1,3 +1,0 @@
-- Affected entities:
-	- Content Creators
-	- Small-Medium Scale Private Enterprises

@@ -1,1 +1,0 @@
-- [[Low efficacy of intelligence cycle management]]

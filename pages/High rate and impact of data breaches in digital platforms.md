@@ -1,3 +1,0 @@
-- Affected entities:
-	- Digital Platforms
-	- Online Communities

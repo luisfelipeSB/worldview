@@ -1,7 +1,0 @@
-- [[Low amount of first responders]]
-- [[High response time of first responders]]
-- [[High degree of occupational stress, burnout, and turnover among first responders]]
-- [[High rate of occupational injury among first responders]]
-- [[Low efficacy of coordination protocols among first responders]]
-- [[Low quality of first responder gear]]
-- [[High degree of inequality of emergency services across regions]]

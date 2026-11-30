@@ -1,3 +1,0 @@
-- Affected entities:
-	- Rural Populations
-	- Urban Populations

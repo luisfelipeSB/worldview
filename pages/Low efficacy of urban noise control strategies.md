@@ -1,3 +1,0 @@
-- Affected entities:
-	- Urban Populations
-	- Local Fauna

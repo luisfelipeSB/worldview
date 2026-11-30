@@ -1,4 +1,0 @@
-- [[High complexity of business incorporation]]
-- [[Low accessibility to early-stage capital for new businesses]]
-- [[Low efficacy of business incubation and acceleration mechanisms]]
-- [[High cost of regulatory compliance during business development]]

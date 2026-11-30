@@ -1,4 +1,0 @@
-- Affected entities:
-	- Entrepreneurs
-- Influences:
-	- [[Low degree of market competition]]

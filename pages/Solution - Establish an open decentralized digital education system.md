@@ -5,7 +5,6 @@
 - Addresses:
 	- [[Low flexibility of curricula and Low agility of curricula development cycles]]
 	- [[Low flexibility of the educational grade-level system]]
-	  collapsed:: true
 	- [[Low availability of continuing education infrastructures]]
 	- [[Low degree of mutual recognition of educational credentials between different credentialing systems]]
 - Fitness:

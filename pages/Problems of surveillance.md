@@ -1,7 +1,0 @@
-- [[Low coverage of public spaces by surveillance systems]]
-- [[Low coverage of online communities by surveillance systems]]
-- [[Low efficacy of surveillance systems in detecting criminal activity]]
-- [[Low transparency and oversight of surveillance programs]]
-- [[Low integration of surveillance data across agencies]]
-- [[High degree of reliance on private surveillance companies]]
-- [[Low efficacy of data protection systems for surveillance data]]

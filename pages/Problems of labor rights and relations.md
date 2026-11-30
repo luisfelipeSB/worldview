@@ -1,5 +1,0 @@
-- [[Low efficacy of labor relations frameworks]]
-- [[Low degree of adherence to labor standards and regulations]]
-- [[High degree of exploitation of labor]]
-- [[Low degree of alignment between real wages and worker productivity]]
-- [[Low degree of job security]]

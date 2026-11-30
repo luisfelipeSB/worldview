@@ -1,5 +1,0 @@
-- Affected entities:
-	- The Judiciary
-	- Citizens
-- Influences:
-	- [[Low fairness of court judgments]]

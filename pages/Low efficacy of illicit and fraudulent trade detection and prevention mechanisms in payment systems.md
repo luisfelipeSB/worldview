@@ -1,5 +1,0 @@
-- Affected entities:
-	- Consumers
-	- Producers
-- Influences:
-	- [[High rate of illicit trade in privacy-preserving decentralized finance platforms]]
