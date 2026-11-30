@@ -1,8 +1,10 @@
 const GRAPH_URL = "data/graph.json";
+const THEME_STORAGE_KEY = "worldview-theme";
 
 const svg = d3.select("#graph");
 const appEl = document.getElementById("app");
 const graphPane = document.getElementById("graphPane");
+const themeToggleEl = document.getElementById("themeToggle");
 
 const noteTitleEl = document.getElementById("noteTitle");
 const noteContentEl = document.getElementById("noteContent");
@@ -16,6 +18,34 @@ const entityFilterBodyEl = document.getElementById("entityFilterBody");
 
 const searchInput = document.getElementById("searchInput");
 const searchResultsEl = document.getElementById("searchResults");
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = theme;
+  themeToggleEl.textContent = isDark ? "☀️" : "🌙";
+  themeToggleEl.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeToggleEl.setAttribute("aria-pressed", String(isDark));
+}
+
+function initThemeToggle() {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  const initialTheme =
+    savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+
+  applyTheme(initialTheme);
+
+  themeToggleEl.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  });
+}
+
+initThemeToggle();
 
 async function main() {
   const res = await fetch(GRAPH_URL, { cache: "no-store" });

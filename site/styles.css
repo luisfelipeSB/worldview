@@ -1,11 +1,55 @@
+:root {
+  color-scheme: light;
+  --page-background: whitesmoke;
+  --panel-background: white;
+  --primary-text: black;
+  --secondary-text: dimgray;
+  --border-color: lightgray;
+  --link-color: royalblue;
+  --link-hover-color: blue;
+  --focus-color: royalblue;
+  --control-background: white;
+  --control-hover-background: aliceblue;
+  --control-border: lightsteelblue;
+  --graph-background: aliceblue;
+  --graph-edge: lightsteelblue;
+  --graph-edge-active: royalblue;
+  --node-outline: slategray;
+  --node-selected: black;
+  --node-neighbor: royalblue;
+  --navigation-background: aliceblue;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-background: #1e1e1e;
+  --panel-background: #252526;
+  --primary-text: #cccccc;
+  --secondary-text: #9d9d9d;
+  --border-color: #3c3c3c;
+  --link-color: #c5c5c5;
+  --link-hover-color: white;
+  --focus-color: #adadad;
+  --control-background: #2d2d2d;
+  --control-hover-background: #3c3c3c;
+  --control-border: #454545;
+  --graph-background: #1e1e1e;
+  --graph-edge: #4a4a4a;
+  --graph-edge-active: #c5c5c5;
+  --node-outline: #666666;
+  --node-selected: white;
+  --node-neighbor: #a0a0a0;
+  --navigation-background: #252526;
+}
+
 html,
 body {
   height: 100%;
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
     "Apple Color Emoji", "Segoe UI Emoji";
-  background: #FAF9F6;
-  color: #1f2328;
+  background: var(--page-background);
+  color: var(--primary-text);
 }
 
 #app {
@@ -26,7 +70,7 @@ body {
   width: 100%;
   height: 100%;
   display: block;
-  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #e9edf2 65%);
+  background: var(--graph-background);
   cursor: grab;
 }
 
@@ -41,9 +85,9 @@ body {
   left: 0;
   width: 420px;
   max-width: 50vw;
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-right: 1px solid var(--border-color);
+  background: var(--panel-background);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   transform: translateX(-101%);
@@ -61,23 +105,23 @@ body {
 
 #sidePaneHeader {
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--border-color);
 }
 
 #noteTitle {
   font-weight: 650;
   font-size: 20px;
   line-height: 1.25;
-  color: #111418;
+  color: var(--primary-text);
   word-break: break-word;
 }
 
 #parentReferences {
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--border-color);
   font-size: 15px;
   line-height: 1.55;
-  color: rgba(17, 20, 24, 0.92);
+  color: var(--primary-text);
   display: none;
   max-height: 250px;
   overflow-y: auto;
@@ -104,13 +148,13 @@ body {
 }
 
 #parentReferences a.wikilink {
-  color: rgba(18, 98, 197, 0.95);
+  color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 #parentReferences a.wikilink:hover {
-  color: rgba(18, 98, 197, 1);
+  color: var(--link-hover-color);
 }
 
 #noteContent {
@@ -119,17 +163,17 @@ body {
   flex: 1;
   font-size: 15px;
   line-height: 1.55;
-  color: rgba(17, 20, 24, 0.92);
+  color: var(--primary-text);
 }
 
 #noteContent a.wikilink {
-  color: rgba(18, 98, 197, 0.95);
+  color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 #noteContent a.wikilink:hover {
-  color: rgba(18, 98, 197, 1);
+  color: var(--link-hover-color);
 }
 
 #noteContent pre {
@@ -150,29 +194,33 @@ body {
 #noteContent td {
   padding: 1.25em 1em;
   border: 1px solid;
-  border-color: rgba(0, 0, 0, 0.1);
+  border-color: var(--border-color);
 }
 
 #search {
   position: absolute;
   top: 12px;
   right: 16px;
-  width: 360px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 460px;
   max-width: calc(100vw - 32px);
   z-index: 5;
 }
 
 .search-container {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 }
 
 #searchInput {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.92);
-  color: #111418;
+  border: 1px solid var(--border-color);
+  background: var(--control-background);
+  color: var(--primary-text);
   border-radius: 10px;
   padding: 10px 36px 10px 10px;
   outline: none;
@@ -188,7 +236,7 @@ body {
   border: none;
   cursor: pointer;
   padding: 4px;
-  color: rgba(0, 0, 0, 0.3);
+  color: var(--secondary-text);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -197,16 +245,16 @@ body {
 }
 
 .clear-button:hover {
-  color: rgba(0, 0, 0, 0.7);
-  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--primary-text);
+  background-color: var(--control-hover-background);
 }
 
 .clear-button:active {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: var(--control-hover-background);
 }
 
 #searchInput:focus {
-  border-color: rgba(18, 98, 197, 0.5);
+  border-color: var(--focus-color);
 }
 
 #searchResults {
@@ -220,9 +268,9 @@ body {
   width: 100%;
   text-align: left;
   box-sizing: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.92);
-  color: rgba(17, 20, 24, 0.95);
+  border: 1px solid var(--border-color);
+  background: var(--control-background);
+  color: var(--primary-text);
   padding: 10px 10px;
   border-radius: 10px;
   margin-bottom: 8px;
@@ -230,27 +278,27 @@ body {
 }
 
 .searchResult:hover {
-  border-color: rgba(18, 98, 197, 0.5);
+  border-color: var(--focus-color);
 }
 
 .link {
-  stroke: rgba(55, 70, 90, 0.22);
+  stroke: var(--graph-edge);
   stroke-width: 1;
 }
 
 .link.active {
-  stroke: rgba(18, 98, 197, 0.85);
+  stroke: var(--graph-edge-active);
   stroke-width: 1.6;
 }
 
 .node circle {
-  stroke: rgba(0, 0, 0, 0.18);
+  stroke: var(--node-outline);
   stroke-width: 1;
   cursor: pointer;
 }
 
 .node text {
-  fill: rgba(17, 20, 24, 0.92);
+  fill: var(--primary-text);
   font-size: 9.5px;
   pointer-events: auto;
   cursor: pointer;
@@ -262,12 +310,12 @@ body {
 }
 
 .node.selected circle {
-  stroke: rgba(0, 0, 0, 0.75);
+  stroke: var(--node-selected);
   stroke-width: 2;
 }
 
 .node.neighbor circle {
-  stroke: rgba(18, 98, 197, 0.45);
+  stroke: var(--node-neighbor);
   stroke-width: 1.5;
 }
 
@@ -278,9 +326,9 @@ body {
   width: 300px;
   max-width: calc(100vw - 32px);
   z-index: 4;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--control-background);
   padding: 8px 10px;
   display: flex;
   flex-direction: column-reverse;
@@ -290,7 +338,7 @@ body {
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: rgba(17, 20, 24, 0.92);
+  color: var(--primary-text);
   list-style: none;
 }
 
@@ -338,7 +386,7 @@ body {
 .entityLabel {
   font-size: 12px;
   line-height: 1.2;
-  color: rgba(17, 20, 24, 0.92);
+  color: var(--primary-text);
 }
 
 .filter-dim {
@@ -353,8 +401,8 @@ body {
   display: flex;
   gap: 8px;
   padding: 12px 16px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid var(--border-color);
+  background: var(--navigation-background);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease;
@@ -368,11 +416,11 @@ body {
 
 .nav-button {
   padding: 6px 8px;
-  background: rgba(18, 98, 197, 0.08);
-  border: 1px solid rgba(18, 98, 197, 0.2);
+  background: var(--control-background);
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   cursor: pointer;
-  color: rgba(18, 98, 197, 0.9);
+  color: var(--link-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -381,13 +429,37 @@ body {
 }
 
 .nav-button:hover:not(:disabled) {
-  background: rgba(18, 98, 197, 0.15);
-  border-color: rgba(18, 98, 197, 0.4);
-  color: rgba(18, 98, 197, 1);
+  background: var(--control-hover-background);
+  border-color: var(--focus-color);
+  color: var(--link-hover-color);
 }
 
 .nav-button:active:not(:disabled) {
-  background: rgba(18, 98, 197, 0.25);
+  background: var(--control-hover-background);
+}
+
+.theme-button {
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--control-background);
+  color: var(--primary-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.theme-button:hover {
+  background: var(--control-hover-background);
+}
+
+.theme-button:focus-visible,
+#searchInput:focus-visible,
+.clear-button:focus-visible,
+.nav-button:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
 }
 
 .nav-button:disabled {
@@ -406,7 +478,7 @@ body {
     max-width: 100%;
     height: 60vh;
     border-right: none;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-top: 1px solid var(--border-color);
     transform: translateY(101%);
   }
 
