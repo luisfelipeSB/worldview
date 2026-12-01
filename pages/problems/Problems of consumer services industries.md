@@ -2,7 +2,6 @@
 # Problems of consumer services industries
 
 ## Problems of consumer services industries
-- Type: problem
 -
 -
 - High variability in service quality and safety standards

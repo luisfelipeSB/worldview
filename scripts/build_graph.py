@@ -11,9 +11,7 @@ from typing import Any
 LINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
 BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
 TOPIC_MARKER = "<!-- worldview:topic -->"
-TOPIC_HEADING_RE = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
-TOPIC_TYPE_RE = re.compile(r"^- Type:\s*(.*?)\s*$", re.IGNORECASE)
-NODE_TYPES = {"problem", "solution", "component"}
+TOPIC_HEADING_RE = re.compile(r"^ {0,3}(#{2,3})\s+(.+?)\s*$")
 EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("Entities.md")}
 COLOR_PALETTE = [
     "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
@@ -53,8 +51,12 @@ def _parse_topic_markdown(markdown: str, source: Path) -> list[dict[str, str]]:
     if not _is_topic_markdown(markdown):
         raise ValueError(f"Not a topic Markdown file: {source}")
 
+    category = source.parent.name
+    if category not in {"problems", "solutions"}:
+        raise ValueError(f"Topic file must be inside a problems or solutions folder: {source}")
+
     lines = markdown.splitlines()
-    headings: list[tuple[int, str]] = []
+    headings: list[tuple[int, int, str]] = []
     fence_char = None
     fence_length = 0
 
@@ -77,37 +79,35 @@ def _parse_topic_markdown(markdown: str, source: Path) -> list[dict[str, str]]:
 
         heading = TOPIC_HEADING_RE.match(line)
         if heading:
-            title = heading.group(1).strip()
+            level = len(heading.group(1))
+            title = heading.group(2).strip()
             if not title:
                 raise ValueError(f"Empty record title in {source}")
-            headings.append((index, title))
+            headings.append((index, level, title))
 
     if not headings:
         raise ValueError(f"No node records found in {source}")
 
     records = []
-    for position, (start, title) in enumerate(headings):
+    has_solution_heading = False
+    for position, (start, level, title) in enumerate(headings):
         end = headings[position + 1][0] if position + 1 < len(headings) else len(lines)
-        record_type = None
-        content = []
+        if category == "problems":
+            if level != 2:
+                raise ValueError(f"Problem records must use level-two headings in {source}: {title}")
+            record_type = "problem"
+        elif level == 2:
+            has_solution_heading = True
+            record_type = "solution"
+        elif has_solution_heading:
+            record_type = "component"
+        else:
+            raise ValueError(f"Component has no parent solution in {source}: {title}")
 
-        for line in lines[start + 1:end]:
-            type_field = TOPIC_TYPE_RE.fullmatch(line)
-            if not type_field:
-                content.append(line)
-                continue
-            if record_type is not None:
-                raise ValueError(f"Duplicate Type field in {source}: {title}")
-            record_type = type_field.group(1).lower()
-            if record_type not in NODE_TYPES:
-                raise ValueError(f"Invalid Type field in {source}: {title}")
-
-        if record_type is None:
-            raise ValueError(f"Missing Type field in {source}: {title}")
         records.append({
             "id": title,
             "type": record_type,
-            "content": "\n".join(content).strip(),
+            "content": "\n".join(lines[start + 1:end]).strip(),
         })
 
     record_ids = [record["id"] for record in records]

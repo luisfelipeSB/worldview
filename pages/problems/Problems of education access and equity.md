@@ -2,14 +2,12 @@
 # Problems of education access and equity
 
 ## Problems of education access and equity
-- Type: problem
 - [[Low accessibility to quality education institutions in remote communities]]
 - [[High degree of inequality of education across regions]]
 - [[Low degree of adherence to accessibility standards and regulations in learning environments]]
 - [[High cost of tertiary education]]
 
 ## High cost of tertiary education
-- Type: problem
 - Affected entities:
 	- Young Adults
 	- The Lower Class
@@ -17,7 +15,6 @@
 	- Students in Tertiary Education
 
 ## High degree of inequality of education across regions
-- Type: problem
 - Affected entities:
 	- Education Institutions
 - Influences:
@@ -25,7 +22,6 @@
 	- [[Low degree of mutual recognition of educational credentials between different credentialing systems]]
 
 ## Low accessibility to quality education institutions in remote communities
-- Type: problem
 - Contexts:
 	- Large nations with isolated rural regions
 - Affected entities:
@@ -36,7 +32,6 @@
 	- [[Low accessibility to digital education resources in remote communities]]
 
 ## Low degree of adherence to accessibility standards and regulations in learning environments
-- Type: problem
 - Affected entities:
 	- Socially Vulnerable Groups
 - Influences:

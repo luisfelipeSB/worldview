@@ -2,7 +2,6 @@
 # Transport Infrastructures
 
 ## Transport Infrastructures
-- Type: problem
 - ## Problems
 	- [[General problems of transport]]
 	- [[Problems of urban transport]]

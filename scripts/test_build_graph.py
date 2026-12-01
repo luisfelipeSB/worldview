@@ -8,43 +8,46 @@ from build_graph import _parse_topic_markdown, build_graph, main
 
 
 class TopicMarkdownTests(unittest.TestCase):
-    def test_build_graph_reads_multiple_typed_records_and_keeps_cycles(self) -> None:
+    def test_build_graph_infers_record_types_and_keeps_cycles(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             notes_dir = root / "pages"
-            notes_dir.mkdir()
-            topic_path = notes_dir / "Pilot.md"
-            topic_path.write_text(
+            problems_dir = notes_dir / "problems"
+            solutions_dir = notes_dir / "solutions"
+            problems_dir.mkdir(parents=True)
+            solutions_dir.mkdir()
+            (problems_dir / "Pilot.md").write_text(
                 """<!-- worldview:topic -->
 # Pilot
 
 ## Root
-- Type: problem
 - Influences:
   - [[Child]]
 
 ## Child
-- Type: problem
 - Affected entities:
   - The Judiciary
 - Influences:
   - [[Root]]
 
+## README
+- Introduction
+""",
+                encoding="utf-8",
+            )
+            (solutions_dir / "Pilot.md").write_text(
+                """<!-- worldview:topic -->
+# Pilot solutions
+
 ## Solution - Pilot
-- Type: solution
 - Addresses:
   - [[Child]]
 - Components:
   - [[{pilot component}]]
 
-## {pilot component}
-- Type: component
+### {pilot component}
 - Uses:
   - [[Child]]
-
-## README
-- Type: problem
-- Introduction
 """,
                 encoding="utf-8",
             )
@@ -66,7 +69,7 @@ class TopicMarkdownTests(unittest.TestCase):
             node_by_id["Child"]["affectedEntities"],
             ["Governance Bodies", "Governance Entities", "The Judiciary"],
         )
-        self.assertNotIn("- Type: problem", node_by_id["Child"]["content"])
+        self.assertNotIn("- Type:", node_by_id["Child"]["content"])
         self.assertNotIn("domains", node_by_id["Child"])
         self.assertEqual(graph["solutions"][0]["addresses"], ["Child"])
         self.assertEqual(graph["solutions"][0]["components"], ["{pilot component}"])
@@ -74,36 +77,42 @@ class TopicMarkdownTests(unittest.TestCase):
         self.assertTrue(node_by_id["Child"]["color"])
         self.assertTrue(node_by_id["Child"]["rootColor"])
 
-    def test_invalid_topic_record_type_fails(self) -> None:
+    def test_topic_parser_rejects_component_without_parent_solution(self) -> None:
         markdown = (
             "<!-- worldview:topic -->\n"
-            "# Pilot\n"
-            "## A problem\n"
-            "- Type: domain\n"
+            "### {orphan component}\n"
             "- Body\n"
         )
-        with self.assertRaisesRegex(ValueError, "Invalid Type field"):
-            _parse_topic_markdown(markdown, Path("Pilot.md"))
+        with self.assertRaisesRegex(ValueError, "no parent solution"):
+            _parse_topic_markdown(markdown, Path("pages/solutions/Pilot.md"))
+
+    def test_problem_topic_records_must_use_level_two_headings(self) -> None:
+        markdown = (
+            "<!-- worldview:topic -->\n"
+            "### Not a problem record\n"
+            "- Body\n"
+        )
+        with self.assertRaisesRegex(ValueError, "level-two headings"):
+            _parse_topic_markdown(markdown, Path("pages/problems/Pilot.md"))
 
     def test_shared_node_uses_first_root_in_configured_order(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             notes_dir = root / "pages"
             notes_dir.mkdir()
-            (notes_dir / "Pilot.md").write_text(
+            problems_dir = notes_dir / "problems"
+            problems_dir.mkdir(parents=True)
+            (problems_dir / "Pilot.md").write_text(
                 """<!-- worldview:topic -->
 ## First
-- Type: problem
 - Influences:
   - [[Shared]]
 
 ## Second
-- Type: problem
 - Influences:
   - [[Shared]]
 
 ## Shared
-- Type: problem
 - Description
 """,
                 encoding="utf-8",
@@ -122,15 +131,15 @@ class TopicMarkdownTests(unittest.TestCase):
             root = Path(temp_dir)
             notes_dir = root / "pages"
             notes_dir.mkdir()
-            (notes_dir / "Pilot.md").write_text(
+            problems_dir = notes_dir / "problems"
+            problems_dir.mkdir(parents=True)
+            (problems_dir / "Pilot.md").write_text(
                 f"""<!-- worldview:topic -->
 ## Root
-- Type: problem
 - Influences:
   - [[{title}]]
 
 ## {title}
-- Type: problem
 - Description
 """,
                 encoding="utf-8",

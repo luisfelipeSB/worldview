@@ -2,7 +2,6 @@
 # Businesses & Labor
 
 ## Businesses & Labor
-- Type: problem
 - ## Problems
 	- [[Problems of business formation and growth]]
 	- [[Problems of governance in businesses]]

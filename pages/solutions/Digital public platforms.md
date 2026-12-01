@@ -2,7 +2,6 @@
 # Digital public platforms
 
 ## Solution - Establish an open decentralized digital education system
-- Type: solution
 - Description:
 	- Overview: An education system based on an open decentralized digital platform that provides learners and educators with extensive flexibility without compromising education quality.
 	- Components:
@@ -21,8 +20,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## {an open decentralized digital platform for education}
-- Type: component
+### {an open decentralized digital platform for education}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -36,7 +34,6 @@
 	- Integrates with [[{an open decentralized digital platform for records management}]] to enable citizens to record their academic achievements.
 
 ## Solution - Establish an open decentralized digital identity and access management system
-- Type: solution
 - Description:
 	- Overview: An authentication/authorization ecosystem based on open standards
 	- Components:
@@ -53,15 +50,13 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## {an open decentralized digital identity system}
-- Type: component
+### {an open decentralized digital identity system}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Internet hosting.
 	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
 	- A self-sovereign identity system based on an open standard available to use by any digital platform.
 
-## {an open digital authorization system}
-- Type: component
+### {an open digital authorization system}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Internet hosting.
 	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
@@ -69,7 +64,6 @@
 	- An access delegation system based on an open standard (like [OAuth](https://oauth.net/2/)), available to use by any digital platform.
 
 ## Solution - Establish an open decentralized digital incentives program
-- Type: solution
 - Description:
 	- Overview: An incentives program based on an open decentralized digital platform.
 	- Components:
@@ -87,8 +81,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## {an open decentralized digital incentives platform}
-- Type: component
+### {an open decentralized digital incentives platform}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -96,7 +89,6 @@
 	- Any entity in society may post work items for which they will grant rewards upon completion.
 
 ## Solution - Establish an open decentralized digital public governance system
-- Type: solution
 - Description:
 	- Overview: A set of public governance systems based on flexible digital platforms that leverage civic engagement to enhance transparency and efficiency.
 	- Components:
@@ -135,8 +127,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## {an open decentralized public discourse platform}
-- Type: component
+### {an open decentralized public discourse platform}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -146,8 +137,7 @@
 	- Mechanisms of this platform help citizens prioritize issues.
 	- Mechanisms of this platform help citizens arrive at consensus.
 
-## {an open decentralized digital platform for public legislation}
-- Type: component
+### {an open decentralized digital platform for public legislation}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -161,8 +151,7 @@
 	- Mechanisms of this platform allow affected entities to communicate feedback on the effects of passed popular initiatives.
 	- The legislative process is itself modifiable via this platform.
 
-## {an open decentralized platform for public execution}
-- Type: component
+### {an open decentralized platform for public execution}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -174,8 +163,7 @@
 	- Integrates with [[{an open decentralized digital platform for education}]] and [[{an open decentralized digital platform for records management}]] to enforce life experience requirements for citizens to be able to engage with public projects in different aspects of societies.
 	- Mechanisms of this platform allow affected entities to communicate feedback on the effects of implemented regulations and public projects.
 
-## {an open decentralized platform public adjudication}
-- Type: component
+### {an open decentralized platform public adjudication}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -185,7 +173,6 @@
 	- Integrates with [[{an open decentralized digital platform for education}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
 
 ## Solution - Establish an open decentralized digital public records management system
-- Type: solution
 - Description:
 	- Overview: A government records management system based on an open decentralized digital platform.
 	- Components:
@@ -209,8 +196,7 @@
 	- Incorruptibility: Medium
 	- Efficiency: High
 
-## {an open decentralized digital platform for records management}
-- Type: component
+### {an open decentralized digital platform for records management}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -219,7 +205,6 @@
 	- Authorities attest to the records claimed by citizens.
 
 ## Solution - Establish an open decentralized social media platform
-- Type: solution
 - Description:
 	- Overview: A social media platform that adopts an open governance model.
 	- Components:
@@ -238,8 +223,7 @@
 	- Incorruptibility:
 	- Efficiency:
 
-## {an open decentralized social media platform}
-- Type: component
+### {an open decentralized social media platform}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
@@ -249,7 +233,6 @@
 	- Mechanisms of this platform ensure algorithmic transparency.
 
 ## Solution - Establish an open grid computing system for digital public infrastructure
-- Type: solution
 - Description:
 	- Overview: An open grid computing platform for digital public infrastructure.
 	- Components:
@@ -269,8 +252,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## {an open grid computing platform}
-- Type: component
+### {an open grid computing platform}
 - Details:
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
 	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
@@ -280,7 +262,6 @@
 	- Mechanisms of this system determine the optimal arrangement of computing resources to host a set of digital public infrastructure services.
 
 ## Solution - Establish an open semicentralized digital financial system
-- Type: solution
 - Description:
 	- Overview: A nationally adopted open semicentralized cryptocurrency system that leverages the benefits of centralized and decentralized financial systems while avoiding their drawbacks.
 	- Components:
@@ -301,8 +282,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## {an open semicentralized cryptocurrency system}
-- Type: component
+### {an open semicentralized cryptocurrency system}
 - Details:
 	- Uses [[{an open grid computing platform}]] for Internet hosting.
 	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.

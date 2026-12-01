@@ -2,7 +2,6 @@
 # Industries
 
 ## Industries
-- Type: problem
 - [[Problems of industrial research and development]]
 - [[Problems of logistics]]
 - [[Problems of resource extraction industries]]

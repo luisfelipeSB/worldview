@@ -2,7 +2,6 @@
 # Problems of enterprise services industries
 
 ## Problems of enterprise services industries
-- Type: problem
 -
 -
 - High cost of regulatory compliance and legal services

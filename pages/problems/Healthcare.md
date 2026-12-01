@@ -2,7 +2,6 @@
 # Healthcare
 
 ## Healthcare
-- Type: problem
 - ## Problems
 	- [[General problems of healthcare and public health]]
 	- [[Problems of preventive health and health monitoring]]

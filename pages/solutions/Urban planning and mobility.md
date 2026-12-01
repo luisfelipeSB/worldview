@@ -2,7 +2,6 @@
 # Urban planning and mobility
 
 ## Solution - Establish an open decentralized dynamic ride-sharing public transport system
-- Type: solution
 - Description:
 	- Overview: A public transport system based on a dynamic ride-sharing platform, integrated with with a smart road network.
 	- Components:
@@ -26,8 +25,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## {a dynamic ride-sharing public transport platform}
-- Type: component
+### {a dynamic ride-sharing public transport platform}
 - The government purchases a fleet of autonomous self-driving cars to serve as the primary transport fleet within urban areas.
 - Integrates with [[{an open decentralized digital platform for public legislation}]] to determine the transport service pricing strategy.
 - Transport shuttles come in various sizes to support various passenger capacities.
@@ -38,12 +36,10 @@
 - Integrates with [[{a spatial planning platform}]] to preemptively distribute transport shuttles over urban areas in order to dynamically meet demand.
 - Transport shuttles can be hailed easily through smart devices.
 
-## {a smart road network}
-- Type: component
+### {a smart road network}
 - Mechanisms of this network provide transport shuttles and Road Network Operators with metrics that can be used for routing, traffic management, and congestion control.
 
 ## Solution - Establish urban development standards that balance several quality of life metrics
-- Type: solution
 - Description:
 	- Overview: An urban development approach based on a spatial planning platform that seeks to balance several quality of life metrics.
 	- Components:
@@ -72,8 +68,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## {a spatial planning platform}
-- Type: component
+### {a spatial planning platform}
 - Uses [[{an open grid computing platform}]] for Web hosting.
 - Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
 - Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.
@@ -88,8 +83,7 @@
 	- Community engagement
 	- Public security
 
-## {a community engagement platform}
-- Type: component
+### {a community engagement platform}
 - Uses [[{an open grid computing platform}]] for Web hosting.
 - Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
 - Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this platform.

@@ -2,7 +2,6 @@
 # Distributed utilities
 
 ## Solution - Establish a distributed energy production and storage infrastructure development program
-- Type: solution
 - Description:
 	- Overview: A model for electrical utility development focused on highly distributed infrastructures.
 	- Components:
@@ -26,15 +25,13 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## {a program for highly distributed electrical utility infrastructure development}
-- Type: component
+### {a program for highly distributed electrical utility infrastructure development}
 - The government invests in the development of, and incentivizes citizens to install enectricity generation and storage equipment on a per-household or per-building basis, encouraging systematic energy independence. Citizens may sell excess energy back to the grid.
 - The government invests in the development of, and installs electrical utility nodes in public spaces, to further weave electricity generation and storage infrastructures into the fabric of cities.
 - Integrates with [[{a program for highly distributed water utility infrastructure development}]] and [[{a program for highly distributed waste management infrastructure development}]] to supply water and waste management utility nodes with electricity.
 - Integrates with [[{a dynamic ride-sharing public transport platform}]] to supply transport shuttle charging stations with electricity.
 
 ## Solution - Establish distributed waste collection, sorting, and recycling infrastructures
-- Type: solution
 - Description:
 	- Overview: A model for electrical utility development focused on highly distributed infrastructures.
 	- Components:
@@ -55,14 +52,12 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## {a program for highly distributed waste management infrastructure development}
-- Type: component
+### {a program for highly distributed waste management infrastructure development}
 - The government invests in the development of, and incentivizes citizens to install waste collection, sorting, and recycling equipment on a per-household or per-building basis.
 - The government invests in the development of, and installs waste management utility nodes in public spaces, to further weave waste collection, sorting, and recycling infrastructures into the fabric of cities. Integrates directly with public waste containers.
 - The government incentivizes companies to buy recycled materials for use in manufacturing processes.
 
 ## Solution - Establish distributed water collection, purification, storage, and treatment infrastructures
-- Type: solution
 - Description:
 	- Overview: A model for water utility development focused on highly distributed infrastructures.
 	- Components:
@@ -87,8 +82,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## {a program for highly distributed water utility infrastructure development}
-- Type: component
+### {a program for highly distributed water utility infrastructure development}
 - The government invests in the development of, and incentivizes citizens to install water water collection, purification, storage, and treatment equipment on a per-household or per-building basis, encouraging systematic water independence.
 - The government invests in the development of, and installs water utility nodes in public spaces, to further weave water collection, purification, storage, and treatment infrastructures into the fabric of cities. Integrates directly with public water fountains.
 - Integrates with [[{a program for highly distributed waste management infrastructure development}]] to supply waste management utility nodes with water.

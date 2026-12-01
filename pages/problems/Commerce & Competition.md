@@ -2,7 +2,6 @@
 # Commerce & Competition
 
 ## Commerce & Competition
-- Type: problem
 - ## Problems
 	- [[Problems of market structure and concentration]]
 	- [[Problems of anti-competitive practices]]

@@ -2,7 +2,6 @@
 # Education
 
 ## Education
-- Type: problem
 - ## Problems
 	- [[Problems of education access and equity]]
 	- [[Problems of education infrastructures]]

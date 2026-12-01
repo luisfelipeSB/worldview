@@ -2,7 +2,6 @@
 # Information Systems
 
 ## Information Systems
-- Type: problem
 - ## Problems
 	- [[Problems of Internet infrastructures]]
 	- [[Problems of information security]]

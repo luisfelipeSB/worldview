@@ -2,7 +2,6 @@
 # Root topics
 
 ## Economics
-- Type: problem
 - [[General problems of economics]]
 - [[Financial Systems]]
 - [[Public Finance]]
@@ -12,7 +11,6 @@
 - [[Financial Markets & Services]]
 
 ## Governance
-- Type: problem
 - [[General problems of governance]]
 - [[Records Management]]
 - [[The Legislative]]
@@ -22,7 +20,6 @@
 - [[National Security]]
 
 ## Infrastructures
-- Type: problem
 - [[General problems of infrastructures]]
 - [[Utilities Infrastructures]]
 - [[Transport Infrastructures]]
@@ -30,7 +27,6 @@
 - [[Information Systems]]
 
 ## Social Services
-- Type: problem
 - [[Education]]
 - [[Healthcare]]
 - [[Welfare Services]]

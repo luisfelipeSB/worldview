@@ -2,7 +2,6 @@
 # Problems of governance in education
 
 ## Problems of governance in education
-- Type: problem
 - [[Low amount of educators]]
 - [[High degree of mismanagement in education institutions]]
 - [[Low amount of investment in education institutions]]
@@ -10,7 +9,6 @@
 - [[Low degree of incentive for education in alignment with labor market demand]]
 
 ## High degree of mismanagement in education institutions
-- Type: problem
 - Affected entities:
 	- Education Institutions
 	- Educators
@@ -19,7 +17,6 @@
 	- [[Low degree of adherence to school safety regulations]]
 
 ## Low amount of educators
-- Type: problem
 - Affected entities:
 	- Education Institutions
 - Influences:
@@ -29,7 +26,6 @@
 	- [[High rate of bullying in learning environments]]
 
 ## Low amount of investment in education institutions
-- Type: problem
 - Affected entities:
 	- Education Institutions
 - Influences:
@@ -40,7 +36,6 @@
 	- [[Low degree of adherence to school safety regulations]]
 
 ## Low degree of incentive for education in alignment with labor market demand
-- Type: problem
 - Affected entities:
 	- Learners
 	- Entry-Level Workers
@@ -49,7 +44,6 @@
 	- [[Low degree of alignment between workforce skills and labor market demands (skills gap)]]
 
 ## Low degree of adherence to school safety regulations
-- Type: problem
 - Affected entities:
 	- Learners
 	- Educators
