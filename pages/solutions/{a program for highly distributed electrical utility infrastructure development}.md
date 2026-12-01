@@ -1,4 +1,0 @@
-- The government invests in the development of, and incentivizes citizens to install enectricity generation and storage equipment on a per-household or per-building basis, encouraging systematic energy independence. Citizens may sell excess energy back to the grid.
-- The government invests in the development of, and installs electrical utility nodes in public spaces, to further weave electricity generation and storage infrastructures into the fabric of cities.
-- Integrates with [[{a program for highly distributed water utility infrastructure development}]] and [[{a program for highly distributed waste management infrastructure development}]] to supply water and waste management utility nodes with electricity.
-- Integrates with [[{a dynamic ride-sharing public transport platform}]] to supply transport shuttle charging stations with electricity.

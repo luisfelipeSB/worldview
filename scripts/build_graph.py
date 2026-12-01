@@ -302,12 +302,7 @@ def build_graph(
             records = _parse_topic_markdown(source, file_path)
         else:
             note_id = file_path.stem
-            record_type = (
-                "solution" if note_id.startswith("Solution - ")
-                else "component" if note_id.startswith("{") and note_id.endswith("}")
-                else "problem"
-            )
-            records = [{"id": note_id, "type": record_type, "content": source}]
+            records = [{"id": note_id, "type": "problem", "content": source}]
 
         for record in records:
             note_id = record["id"]
@@ -371,12 +366,13 @@ def build_graph(
         ]
         raise ValueError("Missing linked notes:\n" + "\n".join(details))
 
+    solution_ids = sorted(solutions)
     solution_metadata = {
         solution_id: {
-            "addresses": _extract_section_links(solution["content"], "Addresses"),
-            "components": _extract_section_links(solution["content"], "Components"),
+            "addresses": _extract_section_links(solutions[solution_id]["content"], "Addresses"),
+            "components": _extract_section_links(solutions[solution_id]["content"], "Components"),
         }
-        for solution_id, solution in solutions.items()
+        for solution_id in solution_ids
     }
     component_links = {
         component_id: _extract_links(component["content"])
@@ -386,7 +382,7 @@ def build_graph(
     solution_color_list = list(SOLUTION_COLORS)
     solution_colors = {
         solution_id: solution_color_list[index % len(solution_color_list)]
-        for index, solution_id in enumerate(sorted(solutions))
+        for index, solution_id in enumerate(solution_ids)
     }
 
     nodes = []
@@ -423,7 +419,7 @@ def build_graph(
     if readme:
         readme["content"] += "\n<br><br>\n---\n<br>\n"
         by_address_count = sorted(
-            solutions,
+            solution_ids,
             key=lambda solution_id: len(solution_metadata[solution_id]["addresses"]),
             reverse=True,
         )
@@ -454,7 +450,7 @@ def build_graph(
                 "components": solution_metadata[solution_id]["components"],
                 "addresses": solution_metadata[solution_id]["addresses"],
             }
-            for solution_id in sorted(solutions)
+            for solution_id in solution_ids
         ],
         "components": [
             {

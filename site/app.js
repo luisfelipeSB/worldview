@@ -4,6 +4,8 @@ const THEME_STORAGE_KEY = "worldview-theme";
 const svg = d3.select("#graph");
 const appEl = document.getElementById("app");
 const graphPane = document.getElementById("graphPane");
+const sidePaneEl = document.getElementById("sidePane");
+const sidePaneResizerEl = document.getElementById("sidePaneResizer");
 const themeToggleEl = document.getElementById("themeToggle");
 
 const noteTitleEl = document.getElementById("noteTitle");
@@ -45,7 +47,75 @@ function initThemeToggle() {
   });
 }
 
+function getSidePaneWidthLimits() {
+  return {
+    min: Math.min(260, window.innerWidth / 2),
+    max: window.innerWidth * 0.75,
+  };
+}
+
+function updateSidePaneResizerAria(width = sidePaneEl.getBoundingClientRect().width) {
+  const { min, max } = getSidePaneWidthLimits();
+  const value = Math.round(Math.max(min, Math.min(max, width)));
+  sidePaneResizerEl.setAttribute("aria-valuemin", String(Math.round(min)));
+  sidePaneResizerEl.setAttribute("aria-valuemax", String(Math.round(max)));
+  sidePaneResizerEl.setAttribute("aria-valuenow", String(value));
+}
+
+function setSidePaneWidth(width) {
+  const { min, max } = getSidePaneWidthLimits();
+  const clampedWidth = Math.round(Math.max(min, Math.min(max, width)));
+  sidePaneEl.style.setProperty("--side-pane-width", `${clampedWidth}px`);
+  updateSidePaneResizerAria(clampedWidth);
+}
+
+function initSidePaneResizer() {
+  let activePointerId = null;
+  updateSidePaneResizerAria();
+  window.addEventListener("resize", () => updateSidePaneResizerAria());
+
+  const stopResizing = (event) => {
+    if (event.pointerId !== activePointerId) return;
+    activePointerId = null;
+    appEl.classList.remove("resizing-pane");
+    sidePaneResizerEl.classList.remove("resizing");
+  };
+
+  sidePaneResizerEl.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    activePointerId = event.pointerId;
+    sidePaneResizerEl.setPointerCapture(event.pointerId);
+    appEl.classList.add("resizing-pane");
+    sidePaneResizerEl.classList.add("resizing");
+    setSidePaneWidth(event.clientX);
+    event.preventDefault();
+  });
+
+  sidePaneResizerEl.addEventListener("pointermove", (event) => {
+    if (event.pointerId === activePointerId) setSidePaneWidth(event.clientX);
+  });
+  sidePaneResizerEl.addEventListener("pointerup", stopResizing);
+  sidePaneResizerEl.addEventListener("pointercancel", stopResizing);
+  sidePaneResizerEl.addEventListener("lostpointercapture", stopResizing);
+
+  sidePaneResizerEl.addEventListener("keydown", (event) => {
+    const currentWidth = sidePaneEl.getBoundingClientRect().width;
+    const step = event.shiftKey ? 40 : 10;
+    const nextWidth = {
+      ArrowLeft: currentWidth - step,
+      ArrowRight: currentWidth + step,
+      Home: getSidePaneWidthLimits().min,
+      End: getSidePaneWidthLimits().max,
+    }[event.key];
+
+    if (nextWidth === undefined) return;
+    event.preventDefault();
+    setSidePaneWidth(nextWidth);
+  });
+}
+
 initThemeToggle();
+initSidePaneResizer();
 
 async function main() {
   const res = await fetch(GRAPH_URL, { cache: "no-store" });
