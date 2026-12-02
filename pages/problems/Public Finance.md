@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Public Finance
 
 ## Public Finance

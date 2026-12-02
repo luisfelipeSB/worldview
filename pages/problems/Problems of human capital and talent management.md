@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of human capital and talent management
 
 ## Problems of human capital and talent management

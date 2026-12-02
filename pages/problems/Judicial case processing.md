@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Judicial case processing
 
 ## Problems of judiciary capability

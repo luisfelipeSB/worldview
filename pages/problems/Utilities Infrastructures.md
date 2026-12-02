@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Utilities Infrastructures
 
 ## Utilities Infrastructures

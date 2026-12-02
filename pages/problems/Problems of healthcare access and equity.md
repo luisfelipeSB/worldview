@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of healthcare access and equity
 
 ## Problems of healthcare access and equity

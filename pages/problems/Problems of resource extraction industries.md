@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of resource extraction industries
 
 ## Problems of resource extraction industries

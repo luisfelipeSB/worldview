@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Information Systems
 
 ## Information Systems

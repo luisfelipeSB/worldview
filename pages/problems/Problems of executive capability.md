@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of executive capability
 
 ## Problems of executive capability

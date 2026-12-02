@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of preventive health and health monitoring
 
 ## Problems of preventive health and health monitoring

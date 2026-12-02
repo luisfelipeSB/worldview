@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of business formation and growth
 
 ## Problems of business formation and growth

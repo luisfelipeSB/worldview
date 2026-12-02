@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of industrial research and development
 
 ## Problems of industrial research and development

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of financial markets
 
 ## Problems of financial markets

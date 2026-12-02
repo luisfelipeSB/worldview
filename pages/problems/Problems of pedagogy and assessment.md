@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of pedagogy and assessment
 
 ## Problems of pedagogy and assessment

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Urban Infrastructures
 
 ## Urban Infrastructures

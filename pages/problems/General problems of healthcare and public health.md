@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # General problems of healthcare and public health
 
 ## General problems of healthcare and public health

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of social assistance
 
 ## Problems of social assistance

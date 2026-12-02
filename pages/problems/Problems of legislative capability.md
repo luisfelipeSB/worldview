@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of legislative capability
 
 ## Problems of legislative capability

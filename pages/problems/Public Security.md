@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Public Security
 
 ## Public Security

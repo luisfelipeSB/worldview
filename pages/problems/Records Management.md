@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Records Management
 
 ## Records Management

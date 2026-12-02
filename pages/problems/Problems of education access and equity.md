@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of education access and equity
 
 ## Problems of education access and equity

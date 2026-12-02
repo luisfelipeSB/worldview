@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of digital platforms
 
 ## Problems of digital platforms

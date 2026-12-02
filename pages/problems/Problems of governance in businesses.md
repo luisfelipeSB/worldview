@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of governance in businesses
 
 ## Problems of governance in businesses

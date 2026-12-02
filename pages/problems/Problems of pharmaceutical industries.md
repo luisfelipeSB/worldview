@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of pharmaceutical industries
 
 ## Problems of pharmaceutical industries

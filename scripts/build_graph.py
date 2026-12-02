@@ -10,7 +10,6 @@ from typing import Any
 
 LINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
 BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
-TOPIC_MARKER = "<!-- worldview:topic -->"
 TOPIC_HEADING_RE = re.compile(r"^ {0,3}(#{2,3})\s+(.+?)\s*$")
 EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("Entities.md")}
 COLOR_PALETTE = [
@@ -43,15 +42,9 @@ def _iter_markdown_files(notes_dir: Path) -> list[Path]:
     )
 
 
-def _is_topic_markdown(markdown: str) -> bool:
-    return markdown.lstrip().startswith(TOPIC_MARKER)
-
-
-def _parse_topic_markdown(markdown: str, source: Path) -> list[dict[str, str]]:
-    if not _is_topic_markdown(markdown):
-        raise ValueError(f"Not a topic Markdown file: {source}")
-
-    category = source.parent.name
+def _parse_topic_markdown(
+    markdown: str, source: Path, category: str
+) -> list[dict[str, str]]:
     if category not in {"problems", "solutions"}:
         raise ValueError(f"Topic file must be inside a problems or solutions folder: {source}")
 
@@ -298,8 +291,9 @@ def build_graph(
 
     for file_path in _iter_markdown_files(notes_dir):
         source = file_path.read_text(encoding="utf-8", errors="replace")
-        if _is_topic_markdown(source):
-            records = _parse_topic_markdown(source, file_path)
+        relative_path = file_path.relative_to(notes_dir)
+        if relative_path.parts[0] in {"problems", "solutions"}:
+            records = _parse_topic_markdown(source, file_path, relative_path.parts[0])
         else:
             note_id = file_path.stem
             records = [{"id": note_id, "type": "problem", "content": source}]

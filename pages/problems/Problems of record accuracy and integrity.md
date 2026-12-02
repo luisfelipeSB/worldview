@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of record accuracy and integrity
 
 ## Problems of record accuracy and integrity

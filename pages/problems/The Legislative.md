@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # The Legislative
 
 ## The Legislative

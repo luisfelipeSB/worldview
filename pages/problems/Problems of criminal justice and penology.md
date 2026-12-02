@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of criminal justice and penology
 
 ## Problems of criminal justice and penology

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # General problems of governance
 
 ## General problems of governance

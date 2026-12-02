@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of social security
 
 ## Problems of social security

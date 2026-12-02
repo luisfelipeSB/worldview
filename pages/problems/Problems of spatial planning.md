@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of spatial planning
 
 ## Problems of spatial planning

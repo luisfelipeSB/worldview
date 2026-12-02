@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of healthcare infrastructures
 
 ## Problems of healthcare infrastructures

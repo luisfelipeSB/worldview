@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of media and entertainment industries
 
 ## Problems of media and entertainment industries

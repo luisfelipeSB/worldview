@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of academic research and development
 
 ## Problems of academic research and development

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # The Judiciary
 
 ## The Judiciary

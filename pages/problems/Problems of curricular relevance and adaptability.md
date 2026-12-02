@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of curricular relevance and adaptability
 
 ## Problems of curricular relevance and adaptability

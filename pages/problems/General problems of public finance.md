@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # General problems of public finance
 
 ## General problems of public finance

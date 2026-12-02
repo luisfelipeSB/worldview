@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of national threat response
 
 ## Problems of national threat response

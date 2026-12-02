@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of non-urban transport
 
 ## Problems of non-urban transport

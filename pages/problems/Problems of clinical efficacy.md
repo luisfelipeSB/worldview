@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of clinical efficacy
 
 ## Problems of clinical efficacy

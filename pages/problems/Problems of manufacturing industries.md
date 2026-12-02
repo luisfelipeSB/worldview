@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of manufacturing industries
 
 ## Problems of manufacturing industries

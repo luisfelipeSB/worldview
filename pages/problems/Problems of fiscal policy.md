@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of fiscal policy
 
 ## Problems of fiscal policy

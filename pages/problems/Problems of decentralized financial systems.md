@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of decentralized financial systems
 
 ## Problems of decentralized financial systems

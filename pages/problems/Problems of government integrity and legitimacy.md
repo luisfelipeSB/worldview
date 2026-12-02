@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of government integrity and legitimacy
 
 ## Problems of government integrity and legitimacy

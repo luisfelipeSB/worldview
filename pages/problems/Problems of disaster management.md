@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of disaster management
 
 ## Problems of disaster management

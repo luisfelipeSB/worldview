@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of peer-to-peer computing
 
 ## Problems of peer-to-peer computing

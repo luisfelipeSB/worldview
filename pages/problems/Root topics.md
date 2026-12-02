@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Root topics
 
 ## Economics

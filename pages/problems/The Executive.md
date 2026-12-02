@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # The Executive
 
 ## The Executive

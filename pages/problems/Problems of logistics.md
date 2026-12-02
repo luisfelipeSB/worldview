@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of logistics
 
 ## Problems of logistics

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of education infrastructures
 
 ## Problems of education infrastructures

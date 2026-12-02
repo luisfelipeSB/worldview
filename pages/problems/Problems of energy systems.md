@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of energy systems
 
 ## Problems of energy systems

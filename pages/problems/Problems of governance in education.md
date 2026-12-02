@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of governance in education
 
 ## Problems of governance in education

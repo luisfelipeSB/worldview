@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of law enforcement and public order
 
 ## Problems of law enforcement and public order

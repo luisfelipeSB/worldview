@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of economic security
 
 ## Problems of economic security

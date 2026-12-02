@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # General problems of transport
 
 ## General problems of transport

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of waste management systems
 
 ## Problems of waste management systems

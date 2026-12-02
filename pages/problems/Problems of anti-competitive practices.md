@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of anti-competitive practices
 
 ## Problems of anti-competitive practices

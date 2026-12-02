@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of market structure and concentration
 
 ## Problems of market structure and concentration

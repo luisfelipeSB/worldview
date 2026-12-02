@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of fog and edge computing
 
 ## Problems of fog and edge computing

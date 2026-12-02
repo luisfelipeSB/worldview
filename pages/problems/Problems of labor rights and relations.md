@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of labor rights and relations
 
 ## Problems of labor rights and relations

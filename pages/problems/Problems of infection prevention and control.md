@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of infection prevention and control
 
 ## Problems of infection prevention and control

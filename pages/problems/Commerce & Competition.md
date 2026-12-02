@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Commerce & Competition
 
 ## Commerce & Competition

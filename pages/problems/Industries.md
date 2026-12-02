@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Industries
 
 ## Industries

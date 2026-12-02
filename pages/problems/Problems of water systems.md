@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of water systems
 
 ## Problems of water systems

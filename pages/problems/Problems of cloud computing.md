@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of cloud computing
 
 ## Problems of cloud computing

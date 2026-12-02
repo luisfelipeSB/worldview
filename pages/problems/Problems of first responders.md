@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of first responders
 
 ## Problems of first responders

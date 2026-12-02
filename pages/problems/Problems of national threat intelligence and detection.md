@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of national threat intelligence and detection
 
 ## Problems of national threat intelligence and detection

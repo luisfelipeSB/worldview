@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of artificial intelligence
 
 ## Problems of artificial intelligence

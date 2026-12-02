@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of housing and community planning
 
 ## Problems of housing and community planning

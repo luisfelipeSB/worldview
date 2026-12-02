@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of record use and misuse
 
 ## Problems of record use and misuse

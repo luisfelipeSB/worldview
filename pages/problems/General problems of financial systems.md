@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # General problems of financial systems
 
 ## General problems of financial systems

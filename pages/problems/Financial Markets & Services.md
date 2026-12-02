@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Financial Markets & Services
 
 ## Financial Markets & Services

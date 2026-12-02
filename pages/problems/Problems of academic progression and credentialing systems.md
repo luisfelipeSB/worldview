@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of academic progression and credentialing systems
 
 ## Problems of academic progression and credentialing systems

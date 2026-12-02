@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Welfare Services
 
 ## Welfare Services

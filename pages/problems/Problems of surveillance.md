@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of surveillance
 
 ## Problems of surveillance

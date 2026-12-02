@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of record fragmentation
 
 ## Problems of record fragmentation

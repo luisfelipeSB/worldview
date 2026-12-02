@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of learner and educator well-being
 
 ## Problems of learner and educator well-being

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Transport Infrastructures
 
 ## Transport Infrastructures

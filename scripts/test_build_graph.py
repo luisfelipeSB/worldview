@@ -17,8 +17,7 @@ class TopicMarkdownTests(unittest.TestCase):
             problems_dir.mkdir(parents=True)
             solutions_dir.mkdir()
             (problems_dir / "Pilot.md").write_text(
-                """<!-- worldview:topic -->
-# Pilot
+                """# Pilot
 
 ## Root
 - Influences:
@@ -36,8 +35,7 @@ class TopicMarkdownTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (solutions_dir / "Pilot.md").write_text(
-                """<!-- worldview:topic -->
-# Pilot solutions
+                """# Pilot solutions
 
 ## Solution - Pilot
 - Addresses:
@@ -79,21 +77,19 @@ class TopicMarkdownTests(unittest.TestCase):
 
     def test_topic_parser_rejects_component_without_parent_solution(self) -> None:
         markdown = (
-            "<!-- worldview:topic -->\n"
             "### {orphan component}\n"
             "- Body\n"
         )
         with self.assertRaisesRegex(ValueError, "no parent solution"):
-            _parse_topic_markdown(markdown, Path("pages/solutions/Pilot.md"))
+            _parse_topic_markdown(markdown, Path("pages/solutions/Pilot.md"), "solutions")
 
     def test_problem_topic_records_must_use_level_two_headings(self) -> None:
         markdown = (
-            "<!-- worldview:topic -->\n"
             "### Not a problem record\n"
             "- Body\n"
         )
         with self.assertRaisesRegex(ValueError, "level-two headings"):
-            _parse_topic_markdown(markdown, Path("pages/problems/Pilot.md"))
+            _parse_topic_markdown(markdown, Path("pages/problems/Pilot.md"), "problems")
 
     def test_shared_node_uses_first_root_in_configured_order(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -103,8 +99,7 @@ class TopicMarkdownTests(unittest.TestCase):
             problems_dir = notes_dir / "problems"
             problems_dir.mkdir(parents=True)
             (problems_dir / "Pilot.md").write_text(
-                """<!-- worldview:topic -->
-## First
+                """## First
 - Influences:
   - [[Shared]]
 
@@ -134,8 +129,7 @@ class TopicMarkdownTests(unittest.TestCase):
             problems_dir = notes_dir / "problems"
             problems_dir.mkdir(parents=True)
             (problems_dir / "Pilot.md").write_text(
-                f"""<!-- worldview:topic -->
-## Root
+                f"""## Root
 - Influences:
   - [[{title}]]
 

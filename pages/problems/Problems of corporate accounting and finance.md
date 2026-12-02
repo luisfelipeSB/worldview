@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of corporate accounting and finance
 
 ## Problems of corporate accounting and finance

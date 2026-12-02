@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of monetary policy
 
 ## Problems of monetary policy

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of financial services
 
 ## Problems of financial services

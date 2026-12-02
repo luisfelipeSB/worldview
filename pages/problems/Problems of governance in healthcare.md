@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of governance in healthcare
 
 ## Problems of governance in healthcare

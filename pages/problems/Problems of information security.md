@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of information security
 
 ## Problems of information security

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of consumer services industries
 
 ## Problems of consumer services industries

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of enterprise services industries
 
 ## Problems of enterprise services industries

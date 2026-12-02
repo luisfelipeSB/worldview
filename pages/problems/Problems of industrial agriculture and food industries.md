@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of industrial agriculture and food industries
 
 ## Problems of industrial agriculture and food industries

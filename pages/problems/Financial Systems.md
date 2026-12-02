@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Financial Systems
 
 ## Financial Systems

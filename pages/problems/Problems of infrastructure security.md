@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of infrastructure security
 
 ## Problems of infrastructure security

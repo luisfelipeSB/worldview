@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of governance in national security
 
 ## Problems of governance in national security

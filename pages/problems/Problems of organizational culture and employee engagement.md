@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of organizational culture and employee engagement
 
 ## Problems of organizational culture and employee engagement

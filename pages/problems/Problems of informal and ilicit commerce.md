@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of informal and ilicit commerce
 
 ## Problems of informal and ilicit commerce

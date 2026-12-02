@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of urban transport
 
 ## Problems of urban transport

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of Internet infrastructures
 
 ## Problems of Internet infrastructures

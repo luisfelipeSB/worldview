@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Problems of construction industries
 
 ## Problems of construction industries

@@ -1,4 +1,3 @@
-<!-- worldview:topic -->
 # Businesses & Labor
 
 ## Businesses & Labor
