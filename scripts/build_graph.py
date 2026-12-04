@@ -285,8 +285,8 @@ def build_graph(
     )
     entity_names = set(entity_parents)
     nodes_by_id: dict[str, dict[str, Any]] = {}
-    solutions: dict[str, dict[str, str]] = {}
-    components: dict[str, dict[str, str]] = {}
+    Proposals: dict[str, dict[str, str]] = {}
+    Proposals: dict[str, dict[str, str]] = {}
     seen_ids = set()
 
     for file_path in _iter_markdown_files(notes_dir):

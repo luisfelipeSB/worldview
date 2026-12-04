@@ -1,55 +1,100 @@
 # Governance
 
-## Solution - Establish an open decentralized digital incentives program
-- Description:
-	- Overview: An incentives program based on an open decentralized digital platform.
-	- Components:
-		- [[{a digital incentives platform}]]
-- Addresses:
-	- [[Low degree of incentive for civic engagement]]
-	  [[Low availability of community engagement infrastructures]]
-	  [[Low degree of incentive for community engagement]]
+## Solutions - The Legislative
+- Description: TODO
+- Proposals:
+	- [[{a public discourse platform}]]
+	- [[{an open decentralized legislative platform}]]
+
+### {a public discourse platform}
+- Overview: TODO
+- Details:
+	- Uses [[Technological Foundation]] solutions. 
+	- Citizens discuss public issues in a structured manner.
+	- Mechanisms of this platform help citizens identify problems and solutions in society.
+	- Mechanisms of this platform help citizens prioritize issues.
+	- Mechanisms of this platform help citizens arrive at consensus.
 - Fitness:
-	- Directness: Medium
+	- Directness: High
 	- Technological practicality: High
 	- Economic practicality: High
-	- Sociopolitical practicality: High
+	- Sociopolitical practicality: Low
 	- Scalability: High
 	- Incorruptibility: High
 	- Efficiency: High
 
-### {a digital incentives platform}
+### {an open decentralized legislative platform}
+- Overview: TODO
 - Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses itself to incentivize contributions to itself.
-	- Any entity in society may post work items for which they will grant rewards upon completion.
-
-## Solution - Establish an open decentralized digital public governance system
-- Description:
-	- Overview: A set of public governance systems based on flexible digital platforms that leverage civic engagement to enhance transparency and efficiency.
-	- Components:
-		- [[{a public discourse platform}]]
-		- [[{a legislative platform}]]
-		- [[{an executive platform}]]
-		- [[{a judiciary platform}]]
-- Addresses:
-	- [[High concentration of risk in centralized governance institutions]]
-	- [[Low degree of incentive for civic engagement]]
-	- [[Low transparency in public governance processes]]
-	- [[Low degree of accountability over public governance failures]]
-	- [[The occurrence of encroachment between branches of government]]
-	- [[The occurrence of conflicts of interest in government decision-making]]
-	- [[Low efficacy of the electoral system in selecting qualified government leadership]]
+	- Uses [[Technological Foundation]] solutions. 
+	- Citizens propose and vote on popular initiatives.
+	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
+	- Integrates with [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
+	- Mechanisms of this platform enforce writing standards and analyze the text so that contradictions with existing policies are prevented and implementation details are thoroughly specified.
+	- Mechanisms of this platform measure implementation details against budgeting constraints and Executive capacity, so unviable initiatives are blocked.
+	- Integrates with [[{an open decentralized social media platform}]] so that policy changes are communicated to affected entities, and affected entities can share feedback on the effects of policy changes, be they positive/negative and expected/unespected.
+	- The legislative process is itself modifiable via this platform.
+Addresses:
+	- [[Problems of government integrity and legitimacy]]
 	- [[Low degree of clarity or High degree of interpretative subjectivity of legislation]]
 	- [[Low quality of structural organization of law codes]]
 	- [[Low efficacy of policy analysis techniques]]
 	- [[Low efficacy of consensus mechanisms in legislative processes]]
 	- [[Low efficacy of communication of policy changes to affected entities]]
 	- [[Low efficacy of anticipatory legislation and long-term policy planning]]
+- Fitness:
+	- Directness: High
+	- Technological practicality: High
+	- Economic practicality: High
+	- Sociopolitical practicality: Low
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: High
+
+## Solutions - The Executive
+- Description: TODO
+- Proposals:
+	- [[{an open executive platform}]]
+
+### {an open executive platform}
+- Overview: TODO
+- Details:
+	- Uses [[Technological Foundation]] solutions. 
+	- Executive officials create regulations and public projects as a function of passed popular initiatives.
+	- Executive Agencies and Private Enterprises attest to compliance with regulations.
+	- Executive Agencies record progress on the implementation of public projects, which citizens can track.
+	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to contribute to public projects in different areas of societies.
+	- Integrates with [[{an open decentralized social media platform}]] so that regulatory changes are communicated to affected entities, and affected entities can share feedback on the effects of regulatory changes, be they positive/negative and expected/unespected.
+- Addresses:
+	- [[Problems of government integrity and legitimacy]]
 	- [[Low quality of structural organization of executive bodies]]
 	- [[Low efficacy, agility, and flexibility of executive processes]]
 	- [[Low efficacy of communication of regulatory changes to affected entities]]
+- Fitness:
+	- Directness: High
+	- Technological practicality: High
+	- Economic practicality: High
+	- Sociopolitical practicality: Low
+	- Scalability: High
+	- Incorruptibility: High
+	- Efficiency: High
+
+## Solutions - The Judiciary
+- Description: TODO
+- Proposals:
+	- [[{a public discourse platform}]]
+	- [[{an open decentralized legislative platform}]]
+	- [[{an open executive platform}]]
+	- [[{an decentralized judiciary platform}]]
+
+### {an decentralized judiciary platform}
+- Overview: TODO
+- Details:
+	- Uses [[Technological Foundation]] solutions. 
+	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
+	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
+	- Integrates with [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
+- Addresses:
 	- [[Low efficacy of legal case management systems]]
 	- [[Low efficacy of resource allocation for judicial processes]]
 	- [[Low degree of subject-matter expertise among judges]]
@@ -63,56 +108,18 @@
 	- Scalability: High
 	- Incorruptibility: High
 	- Efficiency: High
+	
+## Solutions - Records Management
+- Description: TODO
+- Proposals:
+	- [[{a records management platform}]]
 
-### {a public discourse platform}
+### {a records management platform}
+- Overview: A government records management system based on an open decentralized digital platform.
 - Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Citizens discuss public issues in a structured manner.
-	- Mechanisms of this platform help citizens identify problems and solutions in society.
-	- Mechanisms of this platform help citizens prioritize issues.
-	- Mechanisms of this platform help citizens arrive at consensus.
-
-### {a legislative platform}
-- Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Citizens propose and vote on popular initiatives.
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa
-	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
-	- Integrates with [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
-	- Mechanisms of this platform enforce writing standards and analyze the text so that contradictions with existing policies are prevented and implementation details are thoroughly specified.
-	- Mechanisms of this platform measure implementation details against budgeting constraints and Executive capacity, so unviable initiatives are blocked.
-	- Integrates with [[{an open decentralized social media platform}]] so that policy changes are communicated to affected entities, and affected entities can share feedback on the effects of policy changes, be they positive/negative and expected/unespected.
-	- The legislative process is itself modifiable via this platform.
-
-### {an executive platform}
-- Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Executive officials create regulations and public projects as a function of passed popular initiatives.
-	- Executive Agencies and Private Enterprises attest to compliance with regulations.
-	- Executive Agencies record progress on the implementation of public projects, which citizens can track.
-	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to contribute to public projects in different areas of societies.
-	- Integrates with [[{an open decentralized social media platform}]] so that regulatory changes are communicated to affected entities, and affected entities can share feedback on the effects of regulatory changes, be they positive/negative and expected/unespected.
-
-### {a judiciary platform}
-- Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
-	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
-	- Integrates with [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
-
-## Solution - Establish an open decentralized digital public records management system
-- Description:
-	- Overview: A government records management system based on an open decentralized digital platform.
-	- Components:
-		- [[{a records management platform}]]
+	- Uses [[Technological Foundation]] solutions. 
+	- Citizens record their vital, academic, professional, property, and any other kinds of records  that might be necessary or useful for public and private services.
+	- Authorities attest to the records claimed by citizens.
 - Addresses:
 	- [[High concentration of risk of centralized government registries]]
 	- [[Low efficacy of government  registry systems]]
@@ -132,10 +139,10 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa
 	- Incorruptibility: Medium
 	- Efficiency: High
 
-### {a records management platform}
-- Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Citizens record their vital, academic, professional, property, and any other kinds of records  that might be necessary or useful for public and private services.
-	- Authorities attest to the records claimed by citizens.
+## Solutions - National Defense
+
+### {stub3}
+
+## Solutions - Public Security
+
+### {stub2}

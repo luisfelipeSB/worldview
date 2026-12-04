@@ -1,10 +1,18 @@
 # Economics
 
-## Solution - Establish an open semicentralized digital financial system
-- Description:
-	- Overview: A nationally adopted open semicentralized cryptocurrency system that leverages the benefits of centralized and decentralized financial systems while avoiding their drawbacks.
-	- Components:
-		- [[{an open semicentralized cryptocurrency system}]]
+## Solutions - Economics
+- Description: TODO
+- Proposals:
+	- [[{an open semicentralized cryptocurrency system}]]
+
+### {an open semicentralized cryptocurrency system}
+- Overview: A nationally adopted open semicentralized cryptocurrency system that leverages the benefits of centralized and decentralized financial systems while avoiding their drawbacks.
+- Details:
+	- Uses [[{an open grid computing platform}]] for Internet hosting.
+	- Uses [[{an open decentralized digital identity and access management system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this system.
+	- Transactions are anonymized before being recorded on a blockchain, but regulatory authorities may deanonymize transactions for investigative purposes, with any investigative action being recorded on the blockchain.
+	- Public budgeting transactions are not anonymized.
 - Addresses:
 	- [[High concentration of risk in centralized financial institutions]]
 	- [[Low transparency of credit scoring by banks]]
@@ -20,11 +28,3 @@
 	- Scalability: High
 	- Incorruptibility: High
 	- Efficiency: Medium
-
-### {an open semicentralized cryptocurrency system}
-- Details:
-	- Uses [[{an open grid computing platform}]] for Internet hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this system.
-	- Transactions are anonymized before being recorded on a blockchain, but regulatory authorities may deanonymize transactions for investigative purposes, with any investigative action being recorded on the blockchain.
-	- Public budgeting transactions are not anonymized.

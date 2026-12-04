@@ -1,4 +1,8 @@
 # Worldview
+Let's rebuild the world together. Where should we start?
+Foreword.
+
+# Worldview
 A worldview open to anyone who would like to contribute to a collective understanding of the challenges and opportunities of modern complex societies. See https://luisfelipesb.github.io/worldview/.
 
 - `pages` : Contains the markdown notes defining problems, solutions, and relationships between them. Problems influence other problems, and are addressed by solutions, each of which consists of a set of components.

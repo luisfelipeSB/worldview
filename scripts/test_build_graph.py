@@ -37,10 +37,10 @@ class TopicMarkdownTests(unittest.TestCase):
             (solutions_dir / "Pilot.md").write_text(
                 """# Pilot solutions
 
-## Solution - Pilot
+## Solutions - Pilot
 - Addresses:
   - [[Child]]
-- Components:
+- Proposals:
   - [[{pilot component}]]
 
 ### {pilot component}

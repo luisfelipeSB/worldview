@@ -1,11 +1,82 @@
-https://storyset.com/illustration/construction/amico
-https://storyset.com/illustration/social-growth/rafiki
-https://storyset.com/illustration/coins/amico
-https://storyset.com/illustration/life-in-a-city/amico
-https://storyset.com/illustration/teaching/rafiki
-https://storyset.com/illustration/college-project/bro
-https://storyset.com/illustration/college-campus/amico
-https://storyset.com/illustration/college-class/rafiki
-https://storyset.com/illustration/autonomous-car/bro
+TECHNOLOGICAL FOUNDATION
+{an open grid computing platform}
+https://storyset.com/illustration/server/bro
+
+{an open decentralized digital identity and access management system}
+{an open digital authorization system}
+https://storyset.com/illustration/fingerprint/bro
+
+{a digital incentives platform}
+https://storyset.com/illustration/partnership/amico
+
+
+CULTURE
+{an open decentralized social media platform}
 https://storyset.com/illustration/online-world/amico
 
+{a community engagement platform}
+https://storyset.com/illustration/team-spirit/pana
+
+
+EDUCATION
+{an open education platform}
+https://storyset.com/illustration/education/bro
+
+ECONOMY
+{an open semicentralized cryptocurrency system}
+https://storyset.com/illustration/bitcoin-p2p/bro
+
+GOVERNANCE
+{a public discourse platform}
+https://storyset.com/illustration/group-chat/rafiki#7E57C2FF&hide=&hide=complete
+
+{an open decentralized legislative platform}
+https://storyset.com/illustration/choose/pana
+https://storyset.com/illustration/accept-tasks/rafiki
+
+{an open executive platform}
+https://storyset.com/illustration/on-the-office/amico
+
+{an decentralized judiciary platform}
+https://storyset.com/illustration/justice/bro
+
+{a records management platform}
+https://storyset.com/illustration/personal-files/rafiki
+https://storyset.com/illustration/documents/bro
+
+HEALTH
+{stub}
+https://storyset.com/illustration/health-professional-team/amico
+https://storyset.com/illustration/hospital-building/rafiki
+https://storyset.com/illustration/medicine/bro
+https://storyset.com/illustration/medicine/amico
+
+SECURITY
+{stub2}
+https://storyset.com/illustration/police-car/pana
+
+DEFENSE
+{stub3}
+https://storyset.com/illustration/soldiers/cuate
+
+INFRASTRUCTURE
+{a program for highly distributed electrical utility infrastructure development}
+https://storyset.com/illustration/electrician/amico#FFC100FF&hide=&hide=complete
+
+{a program for highly distributed water utility infrastructure development}
+https://storyset.com/illustration/garbage-management/amico
+
+{a program for highly distributed waste management infrastructure development}
+https://storyset.com/illustration/world-water-day/cuate#407BFFFF&hide=&hide=complete
+
+{a dynamic ride-sharing public transport platform integrated with a smart road network} (COMBINE)
+{a smart road network}
+https://storyset.com/illustration/autonomous-car/bro
+
+{a spatial planning platform}
+https://storyset.com/illustration/life-in-a-city/amico
+
+arrtibution
+https://storyset.com
+
+honorable 
