@@ -1,0 +1,193 @@
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+from build_graph import (
+    _extract_links,
+    _extract_section_links,
+    _parse_topic_markdown,
+    _section_bullets,
+)
+
+
+ASSET_BY_SOLUTION_SET = {
+    "Solutions - Big Tech": "big_tech.svg",
+    "Solutions - Social Media": "culture_social_media.svg",
+    "Solutions - Civic Engagement": "culture_civic_engagement.svg",
+    "Solutions - Economics": "econ_economics.svg",
+    "Solutions - Education": "edu_education.svg",
+    "Solutions - Health": "health_health.svg",
+    "Solutions - The Legislative": "gov_legislative.svg",
+    "Solutions - The Executive": "gov_executive.svg",
+    "Solutions - The Judiciary": "gov_judiciary.svg",
+    "Solutions - Records Management": "gov_records_mgmt.svg",
+    "Solutions - National Defense": "gov_defense.svg",
+    "Solutions - Public Security": "gov_security.svg",
+    "Solutions - Energy Infrastructures": "infra_energy.svg",
+    "Solutions - Water Infrastructures": "infra_water.svg",
+    "Solutions - Waste Management": "infra_waste_mgmt.svg",
+    "Solutions - Transport": "infra_transport.svg",
+    "Solutions - Urban Development": "infra_urban_dev.svg",
+}
+RELATION_TYPES = {
+    "uses": "uses",
+    "integrates with": "integrates_with",
+    "is informed by": "is_informed_by",
+}
+RELATION_PREFIX_RE = re.compile(r"^(Uses|Integrates with|Is informed by)\b(.*)$", re.IGNORECASE)
+
+
+def build_solution_graph(
+    solutions_dir: Path,
+    assets_dir: Path,
+    problem_ids: set[str],
+) -> dict[str, Any]:
+    sets_by_id: dict[str, dict[str, Any]] = {}
+    proposals_by_id: dict[str, dict[str, Any]] = {}
+    proposal_set_by_id: dict[str, str] = {}
+
+    for file_path in sorted(solutions_dir.rglob("*.md")):
+        records = _parse_topic_markdown(
+            file_path.read_text(encoding="utf-8", errors="replace"),
+            file_path,
+            "solutions",
+        )
+        current_set_id = None
+
+        for record in records:
+            if record["type"] == "solution":
+                set_id = record["id"]
+                if not set_id.startswith("Solutions - "):
+                    raise ValueError(f"Solution set title must start with 'Solutions - ': {set_id}")
+                if set_id in sets_by_id:
+                    raise ValueError(f"Duplicate solution set: {set_id}")
+                current_set_id = set_id
+                sets_by_id[set_id] = {
+                    "id": set_id,
+                    "title": set_id.removeprefix("Solutions - "),
+                    "content": record["content"],
+                    "proposals": [],
+                }
+            else:
+                if current_set_id is None:
+                    raise ValueError(f"Proposal has no solution set in {file_path}: {record['id']}")
+                proposal_id = record["id"]
+                if proposal_id in proposals_by_id:
+                    raise ValueError(f"Duplicate proposal: {proposal_id}")
+                proposal = {
+                    "id": proposal_id,
+                    "title": proposal_id,
+                    "solutionSetId": current_set_id,
+                    "content": record["content"],
+                    "addresses": _extract_section_links(record["content"], "Addresses"),
+                }
+                proposals_by_id[proposal_id] = proposal
+                proposal_set_by_id[proposal_id] = current_set_id
+                sets_by_id[current_set_id]["proposals"].append(proposal_id)
+
+    if not sets_by_id:
+        raise ValueError(f"No solution sets found in {solutions_dir}")
+
+    for set_id, asset_name in ASSET_BY_SOLUTION_SET.items():
+        if set_id in sets_by_id and not (assets_dir / asset_name).is_file():
+            raise ValueError(f"Missing SVG asset for {set_id}: {assets_dir / asset_name}")
+    unknown_sets = set(sets_by_id) - ASSET_BY_SOLUTION_SET.keys()
+    if unknown_sets:
+        raise ValueError(f"Missing SVG mappings for solution sets: {', '.join(sorted(unknown_sets))}")
+
+    for proposal in proposals_by_id.values():
+        invalid_addresses = [
+            problem_id for problem_id in proposal["addresses"]
+            if problem_id not in problem_ids
+        ]
+        if invalid_addresses:
+            raise ValueError(
+                f"Unknown problems addressed by {proposal['id']}: {', '.join(invalid_addresses)}"
+            )
+
+    edges: dict[tuple[str, str, str], set[str]] = {}
+    for proposal in proposals_by_id.values():
+        details = _section_bullets(proposal["content"], "Details:")
+        for _, bullet_text in details:
+            relation = RELATION_PREFIX_RE.match(bullet_text)
+            if not relation:
+                continue
+            relation_type = RELATION_TYPES[relation.group(1).lower()]
+            for target_id in _extract_links(relation.group(2)):
+                if target_id in proposals_by_id:
+                    target_set_id = proposal_set_by_id[target_id]
+                elif target_id in sets_by_id:
+                    target_set_id = target_id
+                else:
+                    raise ValueError(
+                        f"Unknown solution reference in {proposal['id']}: [[{target_id}]]"
+                    )
+
+                source_set_id = proposal["solutionSetId"]
+                if source_set_id != target_set_id:
+                    edges.setdefault(
+                        (source_set_id, target_set_id, relation_type), set()
+                    ).add(proposal["id"])
+
+    return {
+        "solutionSets": [
+            {
+                **sets_by_id[set_id],
+                "asset": f"assets/{ASSET_BY_SOLUTION_SET[set_id]}",
+            }
+            for set_id in sorted(sets_by_id)
+        ],
+        "proposals": [
+            proposals_by_id[proposal_id]
+            for proposal_id in sorted(proposals_by_id)
+        ],
+        "links": [
+            {
+                "source": source_id,
+                "target": target_id,
+                "type": relation_type,
+                "proposals": sorted(source_proposals),
+            }
+            for (source_id, target_id, relation_type), source_proposals
+            in sorted(edges.items())
+        ],
+    }
+
+
+def main() -> int:
+    project_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description="Build the solution relationship graph")
+    parser.add_argument("--solutions-dir", default=project_root / "pages" / "solutions")
+    parser.add_argument("--assets-dir", default=project_root / "site" / "assets")
+    parser.add_argument("--problem-graph", default=project_root / "site" / "data" / "graph.json")
+    parser.add_argument(
+        "--out",
+        default=project_root / "site" / "data" / "solutions_graph.json",
+    )
+    args = parser.parse_args()
+
+    problem_graph = json.loads(
+        Path(args.problem_graph).read_text(encoding="utf-8", errors="replace")
+    )
+    problem_ids = {node["id"] for node in problem_graph["nodes"]}
+    graph = build_solution_graph(
+        Path(args.solutions_dir),
+        Path(args.assets_dir),
+        problem_ids,
+    )
+
+    output_path = Path(args.out)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)

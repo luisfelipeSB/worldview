@@ -28,6 +28,9 @@ jobs:
       - name: Build graph.json
         run: python scripts/build_graph.py --notes-dir pages --out site/data/graph.json
 
+      - name: Build solutions_graph.json
+        run: python scripts/build_graph_solutions.py
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

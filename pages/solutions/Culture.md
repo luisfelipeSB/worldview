@@ -8,7 +8,7 @@
 ### {an open decentralized social media platform}
 - Overview: A social media platform that adopts an open governance model.
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Users of this platform may participate in collaborative decision-making thanks to its open governance model.
 	- Users of this platform determine the behavior of its recommender system, so that it balances socially responsible and attention-grabbing content to an acceptable degree.
 	- Mechanisms of this platform ensure algorithmic transparency.
@@ -35,7 +35,7 @@
 - Overview: TODO
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity and access management system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital identity and access management system}]] for access control.
 	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
 	- Integrates with [[{a records management platform}]] to build community member profiles, with adjustable privacy settings.
 	- Integrates with [[{an open decentralized social media platform}]] to enable several features that enhance community affinity and cohesion, and stimulate community development.

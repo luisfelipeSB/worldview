@@ -11,7 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   </head>
   <body>
-    <div id="app">
+    <div id="app" data-view="solutions">
       <div id="sidePane">
         <div id="sidePaneHeader">
           <div id="noteTitle">Select a node</div>
@@ -62,13 +62,40 @@
           <button id="themeToggle" class="theme-button" type="button" aria-pressed="false">
             Dark mode
           </button>
+          <button id="viewToggle" class="view-button" type="button">
+            Problem view
+          </button>
         </div>
         <svg id="graph"></svg>
+        <svg id="solutionGraph"></svg>
+        <div id="solutionLegend" role="group" aria-label="Solution relationship types">
+          <div>
+            <svg viewBox="0 0 34 10" aria-hidden="true">
+              <line class="uses" x1="0" y1="5" x2="34" y2="5"></line>
+            </svg>
+            <span>Uses</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 34 10" aria-hidden="true">
+              <line class="integrates_with" x1="0" y1="5" x2="34" y2="5"></line>
+            </svg>
+            <span>Integrates with</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 34 10" aria-hidden="true">
+              <line class="is_informed_by" x1="0" y1="5" x2="34" y2="5"></line>
+            </svg>
+            <span>Is informed by</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <script src="utils.js"></script>
     <script src="graph_layout.js"></script>
+    <script src="graph_layout_solutions.js"></script>
+    <script src="view_controller.js"></script>
     <script src="app.js"></script>
+    <script src="solutions_app.js"></script>
   </body>
 </html>

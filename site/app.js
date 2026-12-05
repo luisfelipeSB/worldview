@@ -549,6 +549,7 @@ async function main() {
   }
 
   function navigateBack() {
+    if (window.WorldviewView.activeView !== "problems") return;
     if (currentHistoryIndex > 0) {
       currentHistoryIndex--;
       isNavigating = true;
@@ -559,6 +560,7 @@ async function main() {
   }
 
   function navigateForward() {
+    if (window.WorldviewView.activeView !== "problems") return;
     if (currentHistoryIndex < navigationHistory.length - 1) {
       currentHistoryIndex++;
       isNavigating = true;
@@ -727,7 +729,11 @@ async function main() {
     event.stopPropagation();
     const targetId = a.getAttribute("data-note-id");
     if (!targetId) return;
-    selectNode(targetId);
+    if (solutionById.has(targetId) || componentById.has(targetId)) {
+      window.WorldviewView.navigate("solutions", targetId);
+    } else {
+      window.WorldviewView.navigate("problems", targetId);
+    }
   };
 
   parentReferencesEl.addEventListener("click", handleWikilinkClick);
@@ -755,7 +761,7 @@ async function main() {
       btn.addEventListener("click", () => {
         searchResultsEl.innerHTML = "";
         updateClearButton();
-        selectNode(r.item.id);
+        window.WorldviewView.navigate("problems", r.item.id);
       });
       searchResultsEl.appendChild(btn);
     });
@@ -783,6 +789,16 @@ async function main() {
     updateClearButton();
   });
   updateClearButton();
+
+  window.addEventListener("worldview:navigate", (event) => {
+    if (event.detail.view !== "problems") return;
+    if (event.detail.id) selectNode(event.detail.id);
+    else clearSelection();
+  });
+  const currentNavigation = window.WorldviewView.currentNavigation;
+  if (currentNavigation.view === "problems" && currentNavigation.id) {
+    selectNode(currentNavigation.id);
+  }
 
   window.addEventListener("resize", debounce(() => {
     ({ width, height } = setSvgSize());

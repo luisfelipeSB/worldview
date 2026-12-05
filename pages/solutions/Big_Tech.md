@@ -1,19 +1,16 @@
 # Big Tech
 
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA DIGITAL INCENTIVES HERE?
-
 ## Solutions - Big Tech
 - Description: TODO
 - Proposals:
 	- [[{an open grid computing platform}]]
 	- [[{an open decentralized digital identity and access management system}]]
-	- [[{an open digital authorization system}]]
 	- [[{a digital incentives platform}]]
 
 ### {an open grid computing platform}
 - Overview: An open grid computing platform for digital public infrastructure.
 - Details:
-	- Uses [[{an open decentralized digital identity and access management system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital identity and access management system}]] for access control.
 	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
 	- Any entity in society may offer compute, network, or storage nodes to participate in this distributed system. Nodes may be heterogeneous.
 	- Mechanisms of this system continuously monitor the security and performance characteristics of nodes. Noncompliant nodes are not allowed to participate.
@@ -57,7 +54,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA DIGITAL INCENTIVES HERE?
 - Overview: TODO
 - Details:
 	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity and access management system}]] and [[{an open digital authorization system}]] for access control.
+	- Uses [[{an open decentralized digital identity and access management system}]] for access control.
 	- Uses itself to incentivize contributions to itself.
 	- Any entity in society may post work items for which they will grant rewards upon completion.
 - Addresses:

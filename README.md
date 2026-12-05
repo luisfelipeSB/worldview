@@ -9,5 +9,5 @@ A worldview open to anyone who would like to contribute to a collective understa
   - Markdown files in `pages/problems` and `pages/solutions` are topic bundles and can contain multiple records. In `pages/problems`, use `##` headings for problem records. In `pages/solutions`, use `##` headings for solutions and `###` headings for their components. Record types are inferred from the folder and heading hierarchy; no type field or marker is needed. The remaining Markdown uses the same relationship sections and `[[Note title]]` links as individual notes.
   - Solution bundles group related solutions and include each solution's component records alongside it. Define each component once; links can connect it to records in other bundles.
   - The `problems` and `solutions` folders indicate record type, but bundle filenames and grouping do not assign problem domains. Graph placement continues to be inferred from distance to the configured roots.
-- `scripts` : Contains the script that parses the markdown notes, and generates the data structure used by the site to render the problem graph. Runs automatically on pushes to main.
-- `site` : Contains the site files. Served by GitHub Pages.
+- `scripts` : Contains the scripts that parse the markdown notes and generate separate problem and solution graph data. Both run automatically on pushes to main.
+- `site` : Contains the site files. The solution relationship graph is the default view; use the view toggle to switch to the problem influence graph. Links in notes navigate between the views.

@@ -201,11 +201,28 @@ def _extract_links(markdown: str) -> list[str]:
 
 
 def _extract_section_links(markdown: str, section_name: str) -> list[str]:
-    return [
-        link
-        for _, item in _section_bullets(markdown, section_name)
-        for link in _extract_links(item)
-    ]
+    lines = markdown.splitlines()
+    for index, line in enumerate(lines):
+        section = BULLET_RE.match(line)
+        if not section or not section.group(2).strip().startswith(section_name):
+            continue
+
+        base_indent = len(section.group(1).expandtabs())
+        links = _extract_links(section.group(2))
+        for child in lines[index + 1:]:
+            if not child.strip():
+                continue
+            bullet = BULLET_RE.match(child)
+            indent = (
+                len(bullet.group(1).expandtabs())
+                if bullet
+                else len(child) - len(child.lstrip())
+            )
+            if indent <= base_indent:
+                break
+            links.extend(_extract_links(child))
+        return links
+    return []
 
 
 def _ancestor_paths(root_ids: list[str], node_ids: list[str], outbound: dict[str, list[str]]) -> dict[str, list[str]]:
@@ -285,8 +302,8 @@ def build_graph(
     )
     entity_names = set(entity_parents)
     nodes_by_id: dict[str, dict[str, Any]] = {}
-    Proposals: dict[str, dict[str, str]] = {}
-    Proposals: dict[str, dict[str, str]] = {}
+    solutions: dict[str, dict[str, str]] = {}
+    components: dict[str, dict[str, str]] = {}
     seen_ids = set()
 
     for file_path in _iter_markdown_files(notes_dir):
@@ -361,13 +378,23 @@ def build_graph(
         raise ValueError("Missing linked notes:\n" + "\n".join(details))
 
     solution_ids = sorted(solutions)
-    solution_metadata = {
-        solution_id: {
-            "addresses": _extract_section_links(solutions[solution_id]["content"], "Addresses"),
-            "components": _extract_section_links(solutions[solution_id]["content"], "Components"),
+    solution_metadata = {}
+    for solution_id in solution_ids:
+        component_ids = _extract_section_links(
+            solutions[solution_id]["content"], "Proposals"
+        )
+        addresses = [
+            address
+            for component_id in component_ids
+            if component_id in components
+            for address in _extract_section_links(
+                components[component_id]["content"], "Addresses"
+            )
+        ]
+        solution_metadata[solution_id] = {
+            "components": component_ids,
+            "addresses": list(dict.fromkeys(addresses)),
         }
-        for solution_id in solution_ids
-    }
     component_links = {
         component_id: _extract_links(component["content"])
         for component_id, component in components.items()

@@ -8,7 +8,7 @@
 ### {an open education platform}
 - Overview: An education system based on an open decentralized digital platform that provides learners and educators with extensive flexibility without compromising education quality.
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Verified Educators contribute interactive educational content and assessments of any level, grouped into modules.
 	- Educational modules are tagged based on several of aspects, including knowledge domains, difficulty level, and methodologies. Modules are easily searchable.
 	- Educational modules are grouped into courses and may award educational credits, which may be mapped to any credentialing system.

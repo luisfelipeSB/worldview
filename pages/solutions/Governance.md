@@ -9,7 +9,7 @@
 ### {a public discourse platform}
 - Overview: TODO
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Citizens discuss public issues in a structured manner.
 	- Mechanisms of this platform help citizens identify problems and solutions in society.
 	- Mechanisms of this platform help citizens prioritize issues.
@@ -26,7 +26,7 @@
 ### {an open decentralized legislative platform}
 - Overview: TODO
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Citizens propose and vote on popular initiatives.
 	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
 	- Integrates with [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
@@ -34,7 +34,7 @@
 	- Mechanisms of this platform measure implementation details against budgeting constraints and Executive capacity, so unviable initiatives are blocked.
 	- Integrates with [[{an open decentralized social media platform}]] so that policy changes are communicated to affected entities, and affected entities can share feedback on the effects of policy changes, be they positive/negative and expected/unespected.
 	- The legislative process is itself modifiable via this platform.
-Addresses:
+- Addresses:
 	- [[Problems of government integrity and legitimacy]]
 	- [[Low degree of clarity or High degree of interpretative subjectivity of legislation]]
 	- [[Low quality of structural organization of law codes]]
@@ -59,7 +59,7 @@ Addresses:
 ### {an open executive platform}
 - Overview: TODO
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Executive officials create regulations and public projects as a function of passed popular initiatives.
 	- Executive Agencies and Private Enterprises attest to compliance with regulations.
 	- Executive Agencies record progress on the implementation of public projects, which citizens can track.
@@ -82,15 +82,12 @@ Addresses:
 ## Solutions - The Judiciary
 - Description: TODO
 - Proposals:
-	- [[{a public discourse platform}]]
-	- [[{an open decentralized legislative platform}]]
-	- [[{an open executive platform}]]
 	- [[{an decentralized judiciary platform}]]
 
 ### {an decentralized judiciary platform}
 - Overview: TODO
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
 	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
 	- Integrates with [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
@@ -117,7 +114,7 @@ Addresses:
 ### {a records management platform}
 - Overview: A government records management system based on an open decentralized digital platform.
 - Details:
-	- Uses [[Technological Foundation]] solutions. 
+	- Uses [[Solutions - Big Tech]] solutions.
 	- Citizens record their vital, academic, professional, property, and any other kinds of records  that might be necessary or useful for public and private services.
 	- Authorities attest to the records claimed by citizens.
 - Addresses:

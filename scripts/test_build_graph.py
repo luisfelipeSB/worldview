@@ -38,12 +38,13 @@ class TopicMarkdownTests(unittest.TestCase):
                 """# Pilot solutions
 
 ## Solutions - Pilot
-- Addresses:
-  - [[Child]]
 - Proposals:
   - [[{pilot component}]]
 
 ### {pilot component}
+- Addresses:
+  - [[Child]]
+    [[Root]]
 - Uses:
   - [[Child]]
 """,
@@ -69,9 +70,10 @@ class TopicMarkdownTests(unittest.TestCase):
         )
         self.assertNotIn("- Type:", node_by_id["Child"]["content"])
         self.assertNotIn("domains", node_by_id["Child"])
-        self.assertEqual(graph["solutions"][0]["addresses"], ["Child"])
+        self.assertEqual(graph["solutions"][0]["addresses"], ["Child", "Root"])
         self.assertEqual(graph["solutions"][0]["components"], ["{pilot component}"])
-        self.assertEqual(graph["components"][0]["links"], ["Child"])
+        self.assertEqual(node_by_id["Child"]["addressingSolutionIds"], ["Solutions - Pilot"])
+        self.assertEqual(graph["components"][0]["links"], ["Child", "Root", "Child"])
         self.assertTrue(node_by_id["Child"]["color"])
         self.assertTrue(node_by_id["Child"]["rootColor"])
 
