@@ -538,6 +538,7 @@ async function main() {
 
   function addToHistory(id) {
     if (isNavigating) return;
+    if (navigationHistory[currentHistoryIndex] === id) return;
 
     if (currentHistoryIndex < navigationHistory.length - 1) {
       navigationHistory.splice(currentHistoryIndex + 1);

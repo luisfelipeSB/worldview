@@ -28,11 +28,11 @@
 - Details:
 	- Uses [[Solutions - Big Tech]] solutions.
 	- Citizens propose and vote on popular initiatives.
-	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
-	- Integrates with [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
+	- Uses [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
+	- Uses [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
 	- Mechanisms of this platform enforce writing standards and analyze the text so that contradictions with existing policies are prevented and implementation details are thoroughly specified.
 	- Mechanisms of this platform measure implementation details against budgeting constraints and Executive capacity, so unviable initiatives are blocked.
-	- Integrates with [[{an open decentralized social media platform}]] so that policy changes are communicated to affected entities, and affected entities can share feedback on the effects of policy changes, be they positive/negative and expected/unespected.
+	- Uses [[{an open decentralized social media platform}]] so that policy changes are communicated to affected entities, and affected entities can share feedback on the effects of policy changes, be they positive/negative and expected/unespected.
 	- The legislative process is itself modifiable via this platform.
 - Addresses:
 	- [[Problems of government integrity and legitimacy]]
@@ -63,8 +63,8 @@
 	- Executive officials create regulations and public projects as a function of passed popular initiatives.
 	- Executive Agencies and Private Enterprises attest to compliance with regulations.
 	- Executive Agencies record progress on the implementation of public projects, which citizens can track.
-	- Integrates with [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to contribute to public projects in different areas of societies.
-	- Integrates with [[{an open decentralized social media platform}]] so that regulatory changes are communicated to affected entities, and affected entities can share feedback on the effects of regulatory changes, be they positive/negative and expected/unespected.
+	- Uses [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to contribute to public projects in different areas of societies.
+	- Uses [[{an open decentralized social media platform}]] so that regulatory changes are communicated to affected entities, and affected entities can share feedback on the effects of regulatory changes, be they positive/negative and expected/unespected.
 - Addresses:
 	- [[Problems of government integrity and legitimacy]]
 	- [[Low quality of structural organization of executive bodies]]
@@ -90,7 +90,7 @@
 	- Uses [[Solutions - Big Tech]] solutions.
 	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
 	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
-	- Integrates with [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
+	- Uses [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
 - Addresses:
 	- [[Low efficacy of legal case management systems]]
 	- [[Low efficacy of resource allocation for judicial processes]]

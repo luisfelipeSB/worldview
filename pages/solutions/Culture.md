@@ -37,8 +37,8 @@
 	- Uses [[{an open grid computing platform}]] for Web hosting.
 	- Uses [[{an open decentralized digital identity and access management system}]] for access control.
 	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Integrates with [[{a records management platform}]] to build community member profiles, with adjustable privacy settings.
-	- Integrates with [[{an open decentralized social media platform}]] to enable several features that enhance community affinity and cohesion, and stimulate community development.
+	- Uses [[{a records management platform}]] to build community member profiles, with adjustable privacy settings.
+	- Uses [[{an open decentralized social media platform}]] to enable several features that enhance community affinity and cohesion, and stimulate community development.
 	- Mechanisms of this platform facilitate the formation of relationships between community members, whether by connecting like-minded citizens, or citizens that would ordinarily not come together. It may achieve this by, for example,
 		- Connecting community members that practice or are interested in similar activities.
 		- Connecting community members that are in need of, or may provide goods and services to each other.

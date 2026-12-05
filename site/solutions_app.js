@@ -28,7 +28,7 @@ async function mainSolutions() {
   const root = solutionSvg.append("g").attr("class", "solution-graph");
   const zoom = d3
     .zoom()
-    .scaleExtent([0.15, 4])
+    .scaleExtent([0.05, 4])
     .filter((event) => {
       if (event.type === "wheel") return true;
       return !event.target.closest?.(".solution-node");
@@ -99,6 +99,14 @@ async function mainSolutions() {
     .attr("rx", 12);
 
   nodeSelection
+    .append("rect")
+    .attr("class", "solution-hit-area")
+    .attr("x", -70)
+    .attr("y", -74)
+    .attr("width", 140)
+    .attr("height", 156);
+
+  nodeSelection
     .append("image")
     .attr("class", "solution-art")
     .attr("href", (set) => set.asset)
@@ -139,6 +147,7 @@ async function mainSolutions() {
 
   function addToHistory(id) {
     if (isNavigating) return;
+    if (history[historyIndex] === id) return;
     history.splice(historyIndex + 1);
     history.push(id);
     historyIndex = history.length - 1;
@@ -191,7 +200,7 @@ async function mainSolutions() {
     const graphWidth = Math.max(1, bounds.maxX - bounds.minX);
     const graphHeight = Math.max(1, bounds.maxY - bounds.minY);
     const scale = Math.max(
-      0.15,
+      0.05,
       Math.min(1.15, (width - 56) / graphWidth, (height - 72) / graphHeight)
     );
     const centerX = (bounds.minX + bounds.maxX) / 2;

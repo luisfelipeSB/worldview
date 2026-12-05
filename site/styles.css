@@ -82,6 +82,7 @@ body {
   display: block;
   background: var(--graph-background);
   cursor: grab;
+  touch-action: none;
 }
 
 #app[data-view="solutions"] #graph,
@@ -290,22 +291,26 @@ body {
   border-color: var(--border-color);
 }
 
-#search {
+#toolbar {
   position: absolute;
   top: 12px;
   right: 16px;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
-  width: 590px;
-  max-width: calc(100vw - 32px);
+  width: min(380px, calc(100vw - 32px));
   z-index: 5;
+}
+
+#search {
+  position: relative;
+  width: 100%;
 }
 
 .search-container {
   position: relative;
-  flex: 1;
-  min-width: 0;
+  width: 100%;
 }
 
 #searchInput {
@@ -605,9 +610,15 @@ body {
 }
 
 .solution-card {
+  display: none;
   fill: var(--panel-background);
   stroke: var(--border-color);
   stroke-width: 1.5;
+}
+
+.solution-hit-area {
+  fill: transparent;
+  pointer-events: all;
 }
 
 .solution-node:hover .solution-card,
@@ -635,7 +646,8 @@ body {
 .theme-button:focus-visible,
 #searchInput:focus-visible,
 .clear-button:focus-visible,
-.nav-button:focus-visible {
+.nav-button:focus-visible,
+.view-button:focus-visible {
   outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }

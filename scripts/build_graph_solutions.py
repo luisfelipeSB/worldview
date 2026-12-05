@@ -34,10 +34,9 @@ ASSET_BY_SOLUTION_SET = {
 }
 RELATION_TYPES = {
     "uses": "uses",
-    "integrates with": "integrates_with",
     "is informed by": "is_informed_by",
 }
-RELATION_PREFIX_RE = re.compile(r"^(Uses|Integrates with|Is informed by)\b(.*)$", re.IGNORECASE)
+RELATION_PREFIX_RE = re.compile(r"^(Uses|Is informed by)\b(.*)$", re.IGNORECASE)
 
 
 def build_solution_graph(

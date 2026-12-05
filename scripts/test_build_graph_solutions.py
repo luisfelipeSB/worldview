@@ -64,8 +64,7 @@ class SolutionGraphTests(unittest.TestCase):
     def test_builds_sets_proposals_and_typed_cross_set_links(self) -> None:
         self.write_solution_sets(
             """  - Uses [[Solutions - Economics]].
-  - Integrates with [[{currency platform}]].
-  - Is informed by [[{grid platform}]].
+  - Is informed by [[Solutions - Economics]].
 """,
             """  - Uses [[Solutions - Big Tech]].
 """,
@@ -99,9 +98,13 @@ class SolutionGraphTests(unittest.TestCase):
             },
             {
                 ("Solutions - Big Tech", "Solutions - Economics", "uses"),
-                ("Solutions - Big Tech", "Solutions - Economics", "integrates_with"),
+                ("Solutions - Big Tech", "Solutions - Economics", "is_informed_by"),
                 ("Solutions - Economics", "Solutions - Big Tech", "uses"),
             },
+        )
+        self.assertEqual(
+            {link["type"] for link in graph["links"]},
+            {"uses", "is_informed_by"},
         )
 
     def test_extracts_continued_addresses_and_validates_every_problem(self) -> None:

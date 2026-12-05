@@ -14,11 +14,11 @@ function createSolutionGraphSimulation(nodes, links, width, height) {
       d3
         .forceLink(links)
         .id((node) => node.id)
-        .distance(150)
+        .distance(300)
         .strength(0.28)
     )
-    .force("charge", d3.forceManyBody().strength(-35))
-    .force("collide", d3.forceCollide(80).strength(0.9).iterations(2))
+    .force("charge", d3.forceManyBody().strength(-60))
+    .force("collide", d3.forceCollide(155).strength(1).iterations(4))
     .force("center", d3.forceCenter(width / 2, height / 2))
     .alpha(0.9)
     .alphaDecay(0.035);
