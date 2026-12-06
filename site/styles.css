@@ -1,7 +1,15 @@
 @font-face {
   font-family: "Adwaita Sans";
-  src: url("fonts/adwaita-sans-regular.ttf") format("truetype");
+  src: url("fonts/Adwaita-Sans-Regular.ttf") format("truetype");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-Medium.ttf") format("truetype");
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -722,13 +730,23 @@ body {
 
 .splash-screen h1 {
   margin: 0 0 16px;
-  font-size: clamp(3rem, 10vw, 6rem);
-  font-weight: 700;
+  font-size: clamp(6rem, 10vw, 6rem);
+  font-weight: 600;
 }
 
 .splash-screen p {
   margin: 0 0 32px;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+}
+
+#splashIntro > h1 {
+  -webkit-text-stroke: 1px currentColor;
+}
+
+#splashIntro > p,
+#forewordContent {
+  font-family: "EB Garamond", serif;
+  font-weight: 550;
 }
 
 .splash-actions {
@@ -770,36 +788,95 @@ body {
 }
 
 .splash-start {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 10px 20px;
   border: 1px solid var(--primary-text);
   border-radius: 10px;
   font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.splash-start {
+.splash-start::before,
+.splash-start::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 180%;
+  height: 220%;
+  top: -60%;
+  left: -40%;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.splash-start::before {
+  background: radial-gradient(circle, #1bc835 0%, #25eb8f 25%, transparent 65%);
+  animation: splash-drift-one 9s ease-in-out infinite alternate;
+}
+
+.splash-start::after {
+  background: radial-gradient(circle, #0674d4 0%, #63f1b8 30%, transparent 65%);
+  animation: splash-drift-two 13s ease-in-out infinite alternate;
+}
+
+.splash-start span {
   position: relative;
-  background-size: 300% 100%;
-  background-image: linear-gradient(90deg, #ff4d4d, #ffa64d, #ffe14d, #4dff88, #4dc3ff, #8a4dff, #ff4de1, #ff4d4d);
-  background-clip: padding-box;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: 0 0;
+  z-index: 1;
 }
 
-.splash-start:not(:hover):not(:focus-visible) {
-  background-image: none;
+.splash-start .splash-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
 }
 
 .splash-start:hover,
 .splash-start:focus-visible {
-  border-color: transparent;
-  color: black;
-  animation: rainbow-shift 3s linear infinite;
+  background: #950cf7;
+  color: white;
+  border-color: rgba(255, 255, 255, .5);
 }
 
-@keyframes rainbow-shift {
-  to {
-    background-position: 300% 0;
+.splash-start:hover::before,
+.splash-start:hover::after,
+.splash-start:focus-visible::before,
+.splash-start:focus-visible::after {
+  opacity: .8;
+}
+
+.splash-start:hover .splash-noise,
+.splash-start:focus-visible .splash-noise {
+  opacity: .5;
+}
+
+@keyframes splash-drift-one {
+  0% { transform: translate(-15%, -10%) scale(1); }
+  35% { transform: translate(35%, 15%) scale(1.2); }
+  70% { transform: translate(5%, 35%) scale(.9); }
+  100% { transform: translate(-25%, 5%) scale(1.15); }
+}
+
+@keyframes splash-drift-two {
+  0% { transform: translate(30%, 25%) scale(1.1); }
+  30% { transform: translate(-20%, 5%) scale(.85); }
+  65% { transform: translate(20%, -25%) scale(1.2); }
+  100% { transform: translate(-10%, 30%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-start::before,
+  .splash-start::after {
+    animation: none;
   }
 }
 
@@ -823,6 +900,10 @@ body {
   width: 100%;
   max-width: 800px;
   text-align: left;
+}
+
+#forewordContent h1 {
+  font-size: 5rem;
 }
 
 #infoButton {

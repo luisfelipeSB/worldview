@@ -1,6 +1,6 @@
 # Governance
 
-## Solutions for problems in Legislative Government Systems
+## Solutions for problems in Legislative Systems
 - Description: TODO
 - Proposals:
 	- [[{a public discourse platform}]]
@@ -51,7 +51,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## Solutions for problems in Executive Government Systems
+## Solutions for problems in Executive Systems
 - Description: TODO
 - Proposals:
 	- [[{an open executive platform}]]
@@ -79,7 +79,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## Solutions for problems in Judiciary Government Systems
+## Solutions for problems in Judiciary Systems
 - Description: TODO
 - Proposals:
 	- [[{an decentralized judiciary platform}]]
