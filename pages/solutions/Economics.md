@@ -2,8 +2,6 @@
 
 ## Solutions for problems in Economic Systems
 - Description: TODO
-- Proposals:
-	- [[{an open semicentralized cryptocurrency system}]]
 
 ### {an open semicentralized cryptocurrency system}
 - Overview: A nationally adopted open semicentralized cryptocurrency system that leverages the benefits of centralized and decentralized financial systems while avoiding their drawbacks.

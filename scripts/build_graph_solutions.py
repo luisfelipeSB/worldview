@@ -9,6 +9,7 @@ from build_graph import (
     _extract_links,
     _extract_section_links,
     _parse_topic_markdown,
+    _register_option_group,
     _section_bullets,
 )
 
@@ -35,9 +36,8 @@ ASSET_BY_SOCIETAL_AREA = {
 }
 RELATION_TYPES = {
     "uses": "uses",
-    "is informed by": "is_informed_by",
 }
-RELATION_PREFIX_RE = re.compile(r"^(Uses|Is informed by)\b(.*)$", re.IGNORECASE)
+RELATION_PREFIX_RE = re.compile(r"^(" + "|".join(map(re.escape, RELATION_TYPES)) + r")\b(.*)$", re.IGNORECASE)
 
 
 def build_solution_graph(
@@ -48,12 +48,15 @@ def build_solution_graph(
     sets_by_id: dict[str, dict[str, Any]] = {}
     proposals_by_id: dict[str, dict[str, Any]] = {}
     proposal_set_by_id: dict[str, str] = {}
+    option_groups: dict[str, dict[str, Any]] = {}
+    option_group_owners: dict[str, str] = {}
 
     for file_path in sorted(solutions_dir.rglob("*.md")):
         records = _parse_topic_markdown(
             file_path.read_text(encoding="utf-8", errors="replace"),
             file_path,
             "solutions",
+            group_options=True,
         )
         current_set_id = None
 
@@ -79,6 +82,7 @@ def build_solution_graph(
                 proposal_id = record["id"]
                 if proposal_id in proposals_by_id:
                     raise ValueError(f"Duplicate proposal: {proposal_id}")
+                _register_option_group(record, current_set_id, option_group_owners)
                 proposal = {
                     "id": proposal_id,
                     "title": proposal_id,
@@ -86,6 +90,11 @@ def build_solution_graph(
                     "content": record["content"],
                     "addresses": _extract_section_links(record["content"], "Addresses"),
                 }
+                if group := record.get("optionGroup"):
+                    proposal["optionGroup"] = group
+                    option_groups.setdefault(group, {
+                        "id": group, "solutionSetId": current_set_id, "proposals": []
+                    })["proposals"].append(proposal_id)
                 proposals_by_id[proposal_id] = proposal
                 proposal_set_by_id[proposal_id] = current_set_id
                 sets_by_id[current_set_id]["proposals"].append(proposal_id)
@@ -115,15 +124,29 @@ def build_solution_graph(
                 f"Unknown problems addressed by {proposal['id']}: {', '.join(invalid_addresses)}"
             )
 
-    edges: dict[tuple[str, str, str], set[str]] = {}
+    edges: dict[tuple[str, str, str], set[tuple[str, tuple[str, ...]]]] = {}
     for proposal in proposals_by_id.values():
         details = _section_bullets(proposal["content"], "Details:")
-        for _, bullet_text in details:
+        ancestors: list[tuple[int, set[str]]] = []
+        for indent, bullet_text in details:
+            while ancestors and ancestors[-1][0] >= indent:
+                ancestors.pop()
+            own_options = {
+                target for target in _extract_links(bullet_text)
+                if target in proposals_by_id and "optionGroup" in proposals_by_id[target]
+            }
+            required = tuple(sorted(
+                own_options
+                | {option for _, options in ancestors for option in options}
+                | ({proposal["id"]} if "optionGroup" in proposal else set())
+            ))
+            ancestors.append((indent, own_options))
             relation = RELATION_PREFIX_RE.match(bullet_text)
             if not relation:
                 continue
             relation_type = RELATION_TYPES[relation.group(1).lower()]
-            for target_id in _extract_links(relation.group(2)):
+            targets = _extract_links(relation.group(2))
+            for target_id in targets:
                 if target_id in proposals_by_id:
                     target_set_id = proposal_set_by_id[target_id]
                 elif target_id in sets_by_id:
@@ -137,7 +160,7 @@ def build_solution_graph(
                 if source_set_id != target_set_id:
                     edges.setdefault(
                         (source_set_id, target_set_id, relation_type), set()
-                    ).add(proposal["id"])
+                    ).add((proposal["id"], required))
 
     return {
         "solutionSets": [
@@ -156,14 +179,19 @@ def build_solution_graph(
             proposals_by_id[proposal_id]
             for proposal_id in sorted(proposals_by_id)
         ],
+        "optionGroups": list(option_groups.values()),
         "links": [
             {
                 "source": source_id,
                 "target": target_id,
                 "type": relation_type,
-                "proposals": sorted(source_proposals),
+                "proposals": sorted({proposal_id for proposal_id, _ in references}),
+                "references": [
+                    {"proposal": proposal_id, "requires": list(required)}
+                    for proposal_id, required in sorted(references)
+                ],
             }
-            for (source_id, target_id, relation_type), source_proposals
+            for (source_id, target_id, relation_type), references
             in sorted(edges.items())
         ],
     }

@@ -2,8 +2,6 @@
 
 ## Solutions for problems in Social Media
 - Description: TODO
-- Proposals:
-	- [[{an open decentralized social media platform}]]
 
 ### {an open decentralized social media platform}
 - Overview: A social media platform that adopts an open governance model.
@@ -28,8 +26,6 @@
 
 ## Solutions for problems in Civic Engagement Systems
 - Description: TODO
-- Proposals:
-	- [[{a community engagement platform}]]
 
 ### {a community engagement platform}
 - Overview: TODO

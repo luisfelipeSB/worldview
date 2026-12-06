@@ -2,9 +2,6 @@
 
 ## Solutions for problems in Legislative Systems
 - Description: TODO
-- Proposals:
-	- [[{a public discourse platform}]]
-	- [[{an open decentralized legislative platform}]]
 
 ### {a public discourse platform}
 - Overview: TODO
@@ -53,8 +50,6 @@
 
 ## Solutions for problems in Executive Systems
 - Description: TODO
-- Proposals:
-	- [[{an open executive platform}]]
 
 ### {an open executive platform}
 - Overview: TODO
@@ -81,8 +76,6 @@
 
 ## Solutions for problems in Judiciary Systems
 - Description: TODO
-- Proposals:
-	- [[{an decentralized judiciary platform}]]
 
 ### {an decentralized judiciary platform}
 - Overview: TODO
@@ -108,8 +101,6 @@
 	
 ## Solutions for problems in Records Management Systems
 - Description: TODO
-- Proposals:
-	- [[{a records management platform}]]
 
 ### {a records management platform}
 - Overview: A government records management system based on an open decentralized digital platform.

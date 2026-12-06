@@ -610,11 +610,6 @@ body {
   stroke-dasharray: 9 5;
 }
 
-.solution-link.is_informed_by,
-#solutionLegend .is_informed_by {
-  stroke-dasharray: 12 4 2 4;
-}
-
 .solution-link.active {
   stroke: var(--graph-edge-active);
   stroke-width: 2.5;
@@ -728,18 +723,15 @@ body {
   display: none;
 }
 
-.splash-screen h1 {
-  margin: 0 0 16px;
-  font-size: clamp(6rem, 10vw, 6rem);
-  font-weight: 600;
-}
-
 .splash-screen p {
   margin: 0 0 32px;
   font-size: clamp(1.2rem, 2.8vw, 1.8rem);
 }
 
 #splashIntro > h1 {
+  margin: 0 0 16px;
+  font-size: clamp(3rem, 12.5vw, 6.5rem);
+  font-weight: 600;
   -webkit-text-stroke: 1px currentColor;
 }
 
@@ -903,7 +895,8 @@ body {
 }
 
 #forewordContent h1 {
-  font-size: 5rem;
+  margin: 0 0 16px;
+  font-size: clamp(2.8rem, 9vw, 5rem);
 }
 
 #infoButton {

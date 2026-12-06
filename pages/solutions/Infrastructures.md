@@ -2,8 +2,6 @@
 
 ## Solutions for problems in Energy Infrastructure Systems
 - Description: TODO
-- Proposals:
-	- [[{a program for highly distributed electrical utility infrastructure development}]]
 
 ### {a program for highly distributed electrical utility infrastructure development}
 - Overview: A model for electrical utility development focused on highly distributed infrastructures.
@@ -31,8 +29,6 @@
 	
 ## Solutions for problems in Water Infrastructure Systems
 - Description: TODO
-- Proposals:
-	- [[{a program for highly distributed water utility infrastructure development}]]
 
 ### {a program for highly distributed water utility infrastructure development}
 - Overview: A model for water utility development focused on highly distributed infrastructures.
@@ -62,8 +58,6 @@
 
 ## Solutions for problems in Waste Management Systems
 - Description: TODO
-- Proposals:
-	- [[{a program for highly distributed waste management infrastructure development}]]
 
 ### {a program for highly distributed waste management infrastructure development}
 - Overview: A model for waste management focused on highly distributed infrastructures.
@@ -91,8 +85,6 @@
 
 ## Solutions for problems in Transport Systems
 - Description:
-- Proposals:
-	- [[{a dynamic ride-sharing public transport platform integrated with a smart road network}]]
 
 ### {a dynamic ride-sharing public transport platform integrated with a smart road network}
 - Overview: A public transport system based on a dynamic ride-sharing platform, integrated with with a smart road network.
@@ -127,8 +119,6 @@
 
 ## Solutions for problems in Urban Development Systems
 - Description: TODO
-- Proposals:
-	- [[{a spatial planning platform}]]
 
 ### {a spatial planning platform}
 - Overview: An urban development approach based on a spatial planning platform that seeks to balance several quality of life metrics.

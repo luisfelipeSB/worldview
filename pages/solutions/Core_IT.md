@@ -1,11 +1,7 @@
-# Core Tech
+# Core IT Systems
 
 ## Solutions for problems in Core IT Systems
 - Description: TODO
-- Proposals:
-	- [[{an open grid computing platform}]]
-	- [[{an open decentralized digital identity and access management system}]]
-	- [[{a digital incentives platform}]]
 
 ### {an open grid computing platform}
 - Overview: An open grid computing platform for digital public infrastructure.

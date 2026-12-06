@@ -27,8 +27,6 @@ class SolutionGraphTests(unittest.TestCase):
 
 ## Solutions for problems in Core IT Systems
 - Description: Shared technology
-- Proposals:
-  - [[{{grid platform}}]]
 
 ### {{grid platform}}
 - Overview: Grid services
@@ -46,8 +44,6 @@ class SolutionGraphTests(unittest.TestCase):
 
 ## Solutions for problems in Economic Systems
 - Description: Economic services
-- Proposals:
-  - [[{{currency platform}}]]
 
 ### {{currency platform}}
 - Overview: Currency services
@@ -65,6 +61,7 @@ class SolutionGraphTests(unittest.TestCase):
         self.write_solution_sets(
             """  - Uses [[Solutions for problems in Economic Systems]].
   - Is informed by [[Solutions for problems in Economic Systems]].
+  - Is informed by [[Missing proposal]].
 """,
             """  - Uses [[Solutions for problems in Core IT Systems]].
 """,
@@ -79,11 +76,15 @@ class SolutionGraphTests(unittest.TestCase):
         self.assertEqual(
             [(item["id"], item["title"]) for item in graph["solutionSets"]],
             [
-                ("Solutions for problems in Core IT Systems", "Core Tech"),
+                ("Solutions for problems in Core IT Systems", "Core IT Systems"),
                 ("Solutions for problems in Economic Systems", "Economic Systems"),
             ],
         )
         self.assertEqual(len(graph["proposals"]), 2)
+        self.assertEqual(
+            graph["solutionSets"][0]["content"],
+            "- Description: Shared technology\n- Proposals:\n\t- [[{grid platform}]]",
+        )
         self.assertEqual(
             {proposal["id"]: proposal["addresses"] for proposal in graph["proposals"]},
             {
@@ -98,14 +99,12 @@ class SolutionGraphTests(unittest.TestCase):
             },
             {
                 ("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems", "uses"),
-                ("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems", "is_informed_by"),
                 ("Solutions for problems in Economic Systems", "Solutions for problems in Core IT Systems", "uses"),
             },
         )
-        self.assertEqual(
-            {link["type"] for link in graph["links"]},
-            {"uses", "is_informed_by"},
-        )
+        self.assertIn("Is informed by [[Missing proposal]]", next(
+            proposal["content"] for proposal in graph["proposals"] if proposal["id"] == "{grid platform}"
+        ))
 
     def test_extracts_continued_addresses_and_validates_every_problem(self) -> None:
         self.write_solution_sets("", "")
@@ -139,6 +138,63 @@ class SolutionGraphTests(unittest.TestCase):
         )
 
         self.assertEqual(graph["links"], [])
+
+    def test_option_groups_and_conditional_link_contributions(self) -> None:
+        self.write_solution_sets(
+            "  - Uses [[Solutions for problems in Economic Systems]].\n",
+            "  - Uses [[{grid platform}]].\n"
+            "  - Uses [[{alternative}]].\n"
+            "  - Uses [[{grid platform}]] and [[{alternative}]].\n",
+        )
+        path = self.solutions_dir / "Core Tech.md"
+        content = path.read_text(encoding="utf-8").replace(
+            "### {grid platform}\n", "### {grid platform}\n- OPTIONGROUP: 1\n"
+        )
+        path.write_text(content + "\n### {alternative}\n- OPTIONGROUP: 1\n- Addresses:\n  - [[A problem]]\n", encoding="utf-8")
+        graph = build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
+        self.assertEqual(graph["optionGroups"], [{
+            "id": "1", "solutionSetId": "Solutions for problems in Core IT Systems",
+            "proposals": ["{grid platform}", "{alternative}"],
+        }])
+        self.assertIn("[[{grid platform}]] (selected), or", graph["solutionSets"][0]["content"])
+        self.assertNotIn("OPTIONGROUP", next(p["content"] for p in graph["proposals"] if p["id"] == "{grid platform}"))
+        links = {(link["source"], link["target"]): link for link in graph["links"]}
+        self.assertEqual(
+            links[("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems")]["references"],
+            [{"proposal": "{grid platform}", "requires": ["{grid platform}"]}],
+        )
+        self.assertEqual(
+            links[("Solutions for problems in Economic Systems", "Solutions for problems in Core IT Systems")]["references"],
+            [
+                {"proposal": "{currency platform}", "requires": ["{alternative}"]},
+                {"proposal": "{currency platform}", "requires": ["{alternative}", "{grid platform}"]},
+                {"proposal": "{currency platform}", "requires": ["{grid platform}"]},
+            ],
+        )
+
+    def test_option_group_cannot_span_solution_sets(self) -> None:
+        self.write_solution_sets("", "")
+        for path in self.solutions_dir.glob("*.md"):
+            content = path.read_text(encoding="utf-8")
+            path.write_text(content.replace("- Overview:", "- OPTIONGROUP: shared\n- Overview:"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "OPTIONGROUP shared belongs to multiple"):
+            build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
+
+    def test_nested_relations_inherit_option_conditions_from_parent_lines(self) -> None:
+        self.write_solution_sets(
+            "",
+            "  - Conditional on [[{grid platform}]]:\n"
+            "    - Uses [[Solutions for problems in Core IT Systems]].\n",
+        )
+        path = self.solutions_dir / "Core Tech.md"
+        content = path.read_text(encoding="utf-8").replace(
+            "### {grid platform}\n", "### {grid platform}\n- OPTIONGROUP: 1\n"
+        )
+        path.write_text(content, encoding="utf-8")
+        graph = build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
+        self.assertEqual(graph["links"][0]["references"], [
+            {"proposal": "{currency platform}", "requires": ["{grid platform}"]}
+        ])
 
     def test_unknown_problem_reference_fails(self) -> None:
         self.write_solution_sets("", "")

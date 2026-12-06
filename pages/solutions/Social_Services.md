@@ -2,8 +2,6 @@
 
 ## Solutions for problems in Education Systems
 - Description: TODO
-- Proposals:
-	- [[{an open education platform}]]
 
 ### {an open education platform}
 - Overview: An education system based on an open decentralized digital platform that provides learners and educators with extensive flexibility without compromising education quality.

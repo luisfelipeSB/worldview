@@ -43,7 +43,7 @@ def _iter_markdown_files(notes_dir: Path) -> list[Path]:
 
 
 def _parse_topic_markdown(
-    markdown: str, source: Path, category: str
+    markdown: str, source: Path, category: str, *, group_options: bool = False
 ) -> list[dict[str, str]]:
     if category not in {"problems", "solutions"}:
         raise ValueError(f"Topic file must be inside a problems or solutions folder: {source}")
@@ -97,16 +97,85 @@ def _parse_topic_markdown(
         else:
             raise ValueError(f"Component has no parent solution in {source}: {title}")
 
-        records.append({
+        record = {
             "id": title,
             "type": record_type,
             "content": "\n".join(lines[start + 1:end]).strip(),
-        })
+        }
+        if record_type == "component":
+            content_lines = record["content"].splitlines()
+            option_group = None
+            fence = None
+            kept = []
+            for line in content_lines:
+                marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+                if marker:
+                    token = marker.group(1)
+                    if fence is None:
+                        fence = token
+                    elif token[0] == fence[0] and len(token) >= len(fence):
+                        fence = None
+                    kept.append(line)
+                    continue
+                attribute = re.match(r"^ {0,3}[-*+]\s+OPTIONGROUP\s*:\s*(.*?)\s*$", line)
+                if fence is None and attribute:
+                    if option_group is not None or not attribute.group(1):
+                        raise ValueError(f"Invalid OPTIONGROUP in {title} ({source})")
+                    option_group = attribute.group(1)
+                else:
+                    kept.append(line)
+            if option_group is not None:
+                record["optionGroup"] = option_group
+                record["content"] = "\n".join(kept).strip()
+        records.append(record)
 
     record_ids = [record["id"] for record in records]
     if len(record_ids) != len(set(record_ids)):
         raise ValueError(f"Duplicate record title in {source}")
+
+    if category == "solutions":
+        solution_proposals: list[tuple[dict[str, str], list[dict[str, str]]]] = []
+        for record in records:
+            if record["type"] == "solution":
+                solution_proposals.append((record, []))
+            else:
+                solution_proposals[-1][1].append(record)
+        for solution, proposals in solution_proposals:
+            if proposals:
+                groups: dict[str, list[str]] = {}
+                if group_options:
+                    for proposal in proposals:
+                        if group := proposal.get("optionGroup"):
+                            groups.setdefault(group, []).append(proposal["id"])
+                listed_groups = set()
+                lines = ["- Proposals:"]
+                for proposal in proposals:
+                    group = proposal.get("optionGroup") if group_options else None
+                    if not group:
+                        lines.append(f"\t- [[{proposal['id']}]]")
+                    elif group not in listed_groups:
+                        listed_groups.add(group)
+                        lines.append("\t- Either,")
+                        for index, proposal_id in enumerate(groups[group]):
+                            selected = " (selected)" if index == 0 else ""
+                            suffix = ", or" if index < len(groups[group]) - 1 else ""
+                            lines.append(f"\t\t- [[{proposal_id}]]{selected}{suffix}")
+                section = "\n".join(lines)
+                solution["content"] = "\n".join(filter(None, (solution["content"], section)))
+
     return records
+
+
+def _register_option_group(
+    record: dict[str, str], solution_id: str, owners: dict[str, str]
+) -> None:
+    group = record.get("optionGroup")
+    if group:
+        owner = owners.setdefault(group, solution_id)
+        if owner != solution_id:
+            raise ValueError(
+                f"OPTIONGROUP {group} belongs to multiple solution sets: {owner}, {solution_id}"
+            )
 
 
 def _parse_entities_md(markdown: str) -> tuple[list[dict[str, Any]], dict[str, str | None]]:
@@ -305,6 +374,7 @@ def build_graph(
     solutions: dict[str, dict[str, str]] = {}
     components: dict[str, dict[str, str]] = {}
     seen_ids = set()
+    option_group_owners: dict[str, str] = {}
 
     for file_path in _iter_markdown_files(notes_dir):
         source = file_path.read_text(encoding="utf-8", errors="replace")
@@ -315,6 +385,7 @@ def build_graph(
             note_id = file_path.stem
             records = [{"id": note_id, "type": "problem", "content": source}]
 
+        current_solution_id = ""
         for record in records:
             note_id = record["id"]
             if note_id in seen_ids:
@@ -323,8 +394,10 @@ def build_graph(
 
             content = record["content"]
             if record["type"] == "solution":
+                current_solution_id = note_id
                 solutions[note_id] = {"id": note_id, "content": content}
             elif record["type"] == "component":
+                _register_option_group(record, current_solution_id, option_group_owners)
                 components[note_id] = {"id": note_id, "content": content}
             else:
                 content = content.strip()

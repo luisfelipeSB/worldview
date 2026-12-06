@@ -17,6 +17,89 @@ async function mainSolutions() {
   const setById = new Map(solutionSets.map((set) => [set.id, set]));
   const proposalById = new Map(graph.proposals.map((proposal) => [proposal.id, proposal]));
   const recordById = new Map([...setById, ...proposalById]);
+  const selectedOptions = new Map(
+    graph.optionGroups.map((group) => [group.id, group.proposals[0]])
+  );
+
+  function isSelectedOption(id) {
+    const group = proposalById.get(id)?.optionGroup;
+    return !group || selectedOptions.get(group) === id;
+  }
+
+  function activeLinks() {
+    const visible = links.filter((link) => {
+      const references = link.references.filter((reference) =>
+        reference.requires.every(isSelectedOption)
+      );
+      link.activeProposals = [...new Set(references.map((reference) => reference.proposal))].sort();
+      return references.length > 0;
+    });
+    const linksByPair = new Map();
+    for (const link of visible) {
+      const source = link.source.id || link.source;
+      const target = link.target.id || link.target;
+      const first = source < target ? source : target;
+      const second = source < target ? target : source;
+      const key = `${first}\0${second}`;
+      if (!linksByPair.has(key)) linksByPair.set(key, []);
+      linksByPair.get(key).push(link);
+    }
+    for (const pairLinks of linksByPair.values()) {
+      pairLinks.sort((a, b) => a.type.localeCompare(b.type));
+      pairLinks.forEach((link, index) => {
+        const source = link.source.id || link.source;
+        const target = link.target.id || link.target;
+        const direction = source < target ? 1 : -1;
+        link.curveOffset = (index - (pairLinks.length - 1) / 2) * 34 * direction;
+      });
+    }
+    return visible;
+  }
+
+  function visibleContent(record) {
+    let content = record.content;
+    let proposalList = "";
+    if (record.proposals?.length) {
+      const index = content.lastIndexOf("- Proposals:\n");
+      if (index < 0) throw new Error(`Missing proposal list for ${record.id}`);
+      proposalList = content.slice(index);
+      content = content.slice(0, index);
+      proposalList = proposalList.replace(
+        /^([ \t]*[-*+]\s+\[\[([^\]]+)\]\])(?: \(selected\))?(.*)$/gm,
+        (line, prefix, id, suffix) => {
+          if (!proposalById.get(id)?.optionGroup) return line;
+          return `${prefix}${isSelectedOption(id) ? " (selected)" : ""}${suffix}`;
+        }
+      );
+    }
+
+    let skipIndent = null;
+    let fence = null;
+    const visibleLines = [];
+    for (const line of content.split("\n")) {
+      const indent = (line.match(/^[ \t]*/)[0]).replaceAll("\t", "    ").length;
+      if (skipIndent !== null) {
+        if (!line.trim() || indent > skipIndent) continue;
+        skipIndent = null;
+      }
+      const marker = line.match(/^\s*(`{3,}|~{3,})/);
+      if (marker) {
+        if (!fence) fence = marker[1];
+        else if (marker[1][0] === fence[0] && marker[1].length >= fence.length) fence = null;
+      }
+      const references = fence || marker ? [] : [...line.matchAll(/\[\[([^\[\]]+?)\]\]/g)];
+      const inactive = references.some((match) => {
+        const id = match[1].trim().replace(/\.md$/i, "");
+        return !isSelectedOption(id);
+      });
+      if (inactive) {
+        if (/^[ \t]*[-*+]\s+/.test(line)) skipIndent = indent;
+      } else {
+        visibleLines.push(line);
+      }
+    }
+    return visibleLines.join("\n") + proposalList;
+  }
 
   let width = solutionGraphPane.clientWidth;
   let height = solutionGraphPane.clientHeight;
@@ -47,23 +130,6 @@ async function mainSolutions() {
     .attr("d", "M0,-5L10,0L0,5")
     .attr("fill", "context-stroke")
     .attr("stroke", "none");
-
-  const linksByPair = new Map();
-  for (const link of links) {
-    const first = link.source < link.target ? link.source : link.target;
-    const second = link.source < link.target ? link.target : link.source;
-    const key = `${first}\0${second}`;
-    if (!linksByPair.has(key)) linksByPair.set(key, []);
-    linksByPair.get(key).push(link);
-  }
-  for (const pairLinks of linksByPair.values()) {
-    pairLinks.sort((a, b) => a.type.localeCompare(b.type));
-    pairLinks.forEach((link, index) => {
-      const direction = link.source < link.target ? 1 : -1;
-      link.curveOffset =
-        (index - (pairLinks.length - 1) / 2) * 34 * direction;
-    });
-  }
 
   root
     .append("g")
@@ -125,7 +191,7 @@ async function mainSolutions() {
 
   const simulation = createSolutionGraphSimulation(
     solutionSets,
-    links,
+    activeLinks(),
     width,
     height
   );
@@ -202,6 +268,13 @@ async function mainSolutions() {
   function selectRecord(id) {
     const record = recordById.get(id);
     if (!record) return;
+    if (record.optionGroup && !isSelectedOption(id)) {
+      selectedOptions.set(record.optionGroup, id);
+      simulation.force("link").links(activeLinks());
+      updateLinkVisibility();
+      updateGraph();
+      simulation.alpha(0.25).restart();
+    }
     selectedId = id;
     selectedSetId = record.solutionSetId || record.id;
 
@@ -223,7 +296,7 @@ async function mainSolutions() {
     solutionNoteTitleEl.textContent = record.title;
     solutionParentReferencesEl.innerHTML = "";
     solutionParentReferencesEl.classList.remove("visible");
-    solutionNoteContentEl.innerHTML = renderMarkdown(record.content);
+    solutionNoteContentEl.innerHTML = renderMarkdown(visibleContent(record));
     linkifyReferences(solutionNoteContentEl);
     solutionAppEl.classList.add("pane-open");
     zoomToSet(selectedSetId);
@@ -252,10 +325,17 @@ async function mainSolutions() {
     );
 
   function updateGraph() {
-    linkPaths.attr("d", curvePath);
+    linkPaths.filter((link) => link.activeProposals.length).attr("d", curvePath);
     nodeSelection.attr("transform", (node) => `translate(${node.x},${node.y})`);
   }
 
+  function updateLinkVisibility() {
+    linkPaths.style("display", (link) => link.activeProposals.length ? null : "none");
+    linkPaths.select("title")
+      .text((link) => `${link.type.replaceAll("_", " ")}: ${link.activeProposals.join(", ")}`);
+  }
+
+  updateLinkVisibility();
   simulation.on("tick", updateGraph);
   simulation.stop().tick(200);
   updateGraph();
