@@ -1,11 +1,31 @@
 const appElement = document.getElementById("app");
 const viewToggle = document.getElementById("viewToggle");
+const navigationControls = document.getElementById("navigationControls");
+const backButton = document.getElementById("backButton");
+const forwardButton = document.getElementById("forwardButton");
 let currentNavigation = { view: "solutions", id: null };
+const navigationHistory = [];
+let historyIndex = -1;
 viewToggle.setAttribute("aria-label", "Switch to problem view");
 
-function navigateToView(view, id = null) {
+function updateNavigationControls() {
+  backButton.disabled = historyIndex <= 0;
+  forwardButton.disabled = historyIndex >= navigationHistory.length - 1;
+  navigationControls.classList.toggle("visible", navigationHistory.length > 0);
+}
+
+function navigateToView(view, id = null, { recordHistory = true } = {}) {
   if (view !== "solutions" && view !== "problems") {
     throw new Error(`Unknown graph view: ${view}`);
+  }
+
+  if (recordHistory && id !== null) {
+    const currentEntry = navigationHistory[historyIndex];
+    if (currentEntry?.view !== view || currentEntry.id !== id) {
+      navigationHistory.splice(historyIndex + 1);
+      navigationHistory.push({ view, id });
+      historyIndex = navigationHistory.length - 1;
+    }
   }
 
   appElement.dataset.view = view;
@@ -17,6 +37,23 @@ function navigateToView(view, id = null) {
   window.dispatchEvent(
     new CustomEvent("worldview:navigate", { detail: { view, id } })
   );
+  updateNavigationControls();
+}
+
+function clearNavigationHistory() {
+  navigationHistory.length = 0;
+  historyIndex = -1;
+  currentNavigation = { view: appElement.dataset.view, id: null };
+  updateNavigationControls();
+}
+
+function navigateHistory(direction) {
+  const nextIndex = historyIndex + direction;
+  if (nextIndex < 0 || nextIndex >= navigationHistory.length) return;
+
+  historyIndex = nextIndex;
+  const entry = navigationHistory[historyIndex];
+  navigateToView(entry.view, entry.id, { recordHistory: false });
 }
 
 viewToggle.addEventListener("click", () => {
@@ -25,8 +62,12 @@ viewToggle.addEventListener("click", () => {
   );
 });
 
+backButton.addEventListener("click", () => navigateHistory(-1));
+forwardButton.addEventListener("click", () => navigateHistory(1));
+
 window.WorldviewView = Object.freeze({
   navigate: navigateToView,
+  clearHistory: clearNavigationHistory,
   get currentNavigation() {
     return currentNavigation;
   },

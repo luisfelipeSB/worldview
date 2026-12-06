@@ -13,24 +13,25 @@ from build_graph import (
 )
 
 
-ASSET_BY_SOLUTION_SET = {
-    "Solutions - Big Tech": "big_tech.svg",
-    "Solutions - Social Media": "culture_social_media.svg",
-    "Solutions - Civic Engagement": "culture_civic_engagement.svg",
-    "Solutions - Economics": "econ_economics.svg",
-    "Solutions - Education": "edu_education.svg",
-    "Solutions - Health": "health_health.svg",
-    "Solutions - The Legislative": "gov_legislative.svg",
-    "Solutions - The Executive": "gov_executive.svg",
-    "Solutions - The Judiciary": "gov_judiciary.svg",
-    "Solutions - Records Management": "gov_records_mgmt.svg",
-    "Solutions - National Defense": "gov_defense.svg",
-    "Solutions - Public Security": "gov_security.svg",
-    "Solutions - Energy Infrastructures": "infra_energy.svg",
-    "Solutions - Water Infrastructures": "infra_water.svg",
-    "Solutions - Waste Management": "infra_waste_mgmt.svg",
-    "Solutions - Transport": "infra_transport.svg",
-    "Solutions - Urban Development": "infra_urban_dev.svg",
+SOLUTION_SET_PREFIX = "Solutions for problems in "
+ASSET_BY_SOCIETAL_AREA = {
+    "Core IT Systems": "core_it.svg",
+    "Social Media": "culture_social_media.svg",
+    "Civic Engagement Systems": "culture_civic_engagement.svg",
+    "Economic Systems": "econ_economics.svg",
+    "Education Systems": "edu_education.svg",
+    "Healthcare Systems": "health_health.svg",
+    "Legislative Government Systems": "gov_legislative.svg",
+    "Executive Government Systems": "gov_executive.svg",
+    "Judiciary Government Systems": "gov_judiciary.svg",
+    "Records Management Systems": "gov_records_mgmt.svg",
+    "National Defense Systems": "gov_defense.svg",
+    "Public Security Systems": "gov_security.svg",
+    "Energy Infrastructure Systems": "infra_energy.svg",
+    "Water Infrastructure Systems": "infra_water.svg",
+    "Waste Management Systems": "infra_waste_mgmt.svg",
+    "Transport Systems": "infra_transport.svg",
+    "Urban Development Systems": "infra_urban_dev.svg",
 }
 RELATION_TYPES = {
     "uses": "uses",
@@ -59,14 +60,16 @@ def build_solution_graph(
         for record in records:
             if record["type"] == "solution":
                 set_id = record["id"]
-                if not set_id.startswith("Solutions - "):
-                    raise ValueError(f"Solution set title must start with 'Solutions - ': {set_id}")
+                if not set_id.startswith(SOLUTION_SET_PREFIX):
+                    raise ValueError(
+                        f"Solution set title must start with '{SOLUTION_SET_PREFIX}': {set_id}"
+                    )
                 if set_id in sets_by_id:
                     raise ValueError(f"Duplicate solution set: {set_id}")
                 current_set_id = set_id
                 sets_by_id[set_id] = {
                     "id": set_id,
-                    "title": set_id.removeprefix("Solutions - "),
+                    "title": set_id.removeprefix(SOLUTION_SET_PREFIX),
                     "content": record["content"],
                     "proposals": [],
                 }
@@ -90,12 +93,17 @@ def build_solution_graph(
     if not sets_by_id:
         raise ValueError(f"No solution sets found in {solutions_dir}")
 
-    for set_id, asset_name in ASSET_BY_SOLUTION_SET.items():
+    for area, asset_name in ASSET_BY_SOCIETAL_AREA.items():
+        set_id = f"{SOLUTION_SET_PREFIX}{area}"
         if set_id in sets_by_id and not (assets_dir / asset_name).is_file():
             raise ValueError(f"Missing SVG asset for {set_id}: {assets_dir / asset_name}")
-    unknown_sets = set(sets_by_id) - ASSET_BY_SOLUTION_SET.keys()
-    if unknown_sets:
-        raise ValueError(f"Missing SVG mappings for solution sets: {', '.join(sorted(unknown_sets))}")
+    unknown_areas = {
+        set_id.removeprefix(SOLUTION_SET_PREFIX) for set_id in sets_by_id
+    } - ASSET_BY_SOCIETAL_AREA.keys()
+    if unknown_areas:
+        raise ValueError(
+            f"Missing SVG mappings for solution set areas: {', '.join(sorted(unknown_areas))}"
+        )
 
     for proposal in proposals_by_id.values():
         invalid_addresses = [
@@ -135,7 +143,12 @@ def build_solution_graph(
         "solutionSets": [
             {
                 **sets_by_id[set_id],
-                "asset": f"assets/{ASSET_BY_SOLUTION_SET[set_id]}",
+                "asset": (
+                    "assets/"
+                    + ASSET_BY_SOCIETAL_AREA[
+                        set_id.removeprefix(SOLUTION_SET_PREFIX)
+                    ]
+                ),
             }
             for set_id in sorted(sets_by_id)
         ],

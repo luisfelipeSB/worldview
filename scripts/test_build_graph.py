@@ -37,7 +37,7 @@ class TopicMarkdownTests(unittest.TestCase):
             (solutions_dir / "Pilot.md").write_text(
                 """# Pilot solutions
 
-## Solutions - Pilot
+## Solutions for problems in Pilot
 - Proposals:
   - [[{pilot component}]]
 
@@ -50,7 +50,7 @@ class TopicMarkdownTests(unittest.TestCase):
 """,
                 encoding="utf-8",
             )
-            entities_path = root / "Entities.md"
+            entities_path = root / "entities.md"
             entities_path.write_text(
                 "- Governance Entities\n"
                 "  - Governance Bodies\n"
@@ -72,7 +72,7 @@ class TopicMarkdownTests(unittest.TestCase):
         self.assertNotIn("domains", node_by_id["Child"])
         self.assertEqual(graph["solutions"][0]["addresses"], ["Child", "Root"])
         self.assertEqual(graph["solutions"][0]["components"], ["{pilot component}"])
-        self.assertEqual(node_by_id["Child"]["addressingSolutionIds"], ["Solutions - Pilot"])
+        self.assertEqual(node_by_id["Child"]["addressingSolutionIds"], ["Solutions for problems in Pilot"])
         self.assertEqual(graph["components"][0]["links"], ["Child", "Root", "Child"])
         self.assertTrue(node_by_id["Child"]["color"])
         self.assertTrue(node_by_id["Child"]["rootColor"])
@@ -114,7 +114,7 @@ class TopicMarkdownTests(unittest.TestCase):
 """,
                 encoding="utf-8",
             )
-            entities_path = root / "Entities.md"
+            entities_path = root / "entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
 
             graph = build_graph(notes_dir, ["Second", "First"], entities_path)
@@ -140,7 +140,7 @@ class TopicMarkdownTests(unittest.TestCase):
 """,
                 encoding="utf-8",
             )
-            entities_path = root / "Entities.md"
+            entities_path = root / "entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
 
             graph = build_graph(notes_dir, ["Root"], entities_path)
@@ -156,7 +156,7 @@ class TopicMarkdownTests(unittest.TestCase):
             note_path.write_text("Text without a leading bullet.\n", encoding="utf-8")
             roots_path = notes_dir / "contents.md"
             roots_path.write_text("[[Root]]", encoding="utf-8")
-            entities_path = notes_dir / "Entities.md"
+            entities_path = notes_dir / "entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
             output_path = root / "graph.json"
             with patch(

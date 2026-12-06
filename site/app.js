@@ -11,9 +11,6 @@ const themeToggleEl = document.getElementById("themeToggle");
 const noteTitleEl = document.getElementById("noteTitle");
 const noteContentEl = document.getElementById("noteContent");
 const parentReferencesEl = document.getElementById("parentReferences");
-const navigationControlsEl = document.getElementById("navigationControls");
-const backButtonEl = document.getElementById("backButton");
-const forwardButtonEl = document.getElementById("forwardButton");
 
 const entityFilterEl = document.getElementById("entityFilter");
 const entityFilterBodyEl = document.getElementById("entityFilterBody");
@@ -24,9 +21,11 @@ const searchResultsEl = document.getElementById("searchResults");
 function applyTheme(theme) {
   const isDark = theme === "dark";
   document.documentElement.dataset.theme = theme;
-  themeToggleEl.textContent = isDark ? "☀️" : "🌙";
-  themeToggleEl.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
-  themeToggleEl.setAttribute("aria-pressed", String(isDark));
+  for (const el of document.querySelectorAll("#themeToggle, #splashThemeToggle")) {
+    el.textContent = isDark ? "☀️" : "🌙";
+    el.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+    el.setAttribute("aria-pressed", String(isDark));
+  }
 }
 
 function initThemeToggle() {
@@ -40,11 +39,13 @@ function initThemeToggle() {
 
   applyTheme(initialTheme);
 
-  themeToggleEl.addEventListener("click", () => {
-    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(nextTheme);
-    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-  });
+  for (const el of document.querySelectorAll("#themeToggle, #splashThemeToggle")) {
+    el.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    });
+  }
 }
 
 function getSidePaneWidthLimits() {
@@ -517,60 +518,6 @@ async function main() {
 
   let selectedId = null;
 
-  const navigationHistory = [];
-  let currentHistoryIndex = -1;
-  let isNavigating = false;
-
-  function updateNavigationButtons() {
-    const canGoBack = currentHistoryIndex > 0;
-    const canGoForward = currentHistoryIndex < navigationHistory.length - 1;
-    const hasHistory = navigationHistory.length > 0;
-
-    backButtonEl.disabled = !canGoBack;
-    forwardButtonEl.disabled = !canGoForward;
-
-    if (hasHistory) {
-      navigationControlsEl.classList.add("visible");
-    } else {
-      navigationControlsEl.classList.remove("visible");
-    }
-  }
-
-  function addToHistory(id) {
-    if (isNavigating) return;
-    if (navigationHistory[currentHistoryIndex] === id) return;
-
-    if (currentHistoryIndex < navigationHistory.length - 1) {
-      navigationHistory.splice(currentHistoryIndex + 1);
-    }
-
-    navigationHistory.push(id);
-    currentHistoryIndex = navigationHistory.length - 1;
-    updateNavigationButtons();
-  }
-
-  function navigateBack() {
-    if (window.WorldviewView.activeView !== "problems") return;
-    if (currentHistoryIndex > 0) {
-      currentHistoryIndex--;
-      isNavigating = true;
-      selectNode(navigationHistory[currentHistoryIndex], { zoomTo: true });
-      isNavigating = false;
-      updateNavigationButtons();
-    }
-  }
-
-  function navigateForward() {
-    if (window.WorldviewView.activeView !== "problems") return;
-    if (currentHistoryIndex < navigationHistory.length - 1) {
-      currentHistoryIndex++;
-      isNavigating = true;
-      selectNode(navigationHistory[currentHistoryIndex], { zoomTo: true });
-      isNavigating = false;
-      updateNavigationButtons();
-    }
-  }
-
   function clearSelection() {
     selectedId = null;
     selectedNeighborhoodIds = null;
@@ -583,10 +530,6 @@ async function main() {
     parentReferencesEl.classList.remove("visible");
     noteContentEl.innerHTML = "";
     appEl.classList.remove("pane-open");
-
-    navigationHistory.length = 0;
-    currentHistoryIndex = -1;
-    updateNavigationButtons();
 
     updateFilterEffects();
   }
@@ -672,8 +615,6 @@ async function main() {
 
     updateFilterEffects();
 
-    addToHistory(id);
-
     if (zoomTo && isGraphNode) {
       const node = nodeById.get(id);
       const rect = graphPane.getBoundingClientRect();
@@ -717,11 +658,8 @@ async function main() {
 
   nodeSel.on("click", (event, d) => {
     event.stopPropagation();
-    selectNode(d.id);
+    window.WorldviewView.navigate("problems", d.id);
   });
-
-  backButtonEl.addEventListener("click", navigateBack);
-  forwardButtonEl.addEventListener("click", navigateForward);
 
   const handleWikilinkClick = (event) => {
     const a = event.target && event.target.closest ? event.target.closest("a.wikilink") : null;
@@ -741,6 +679,7 @@ async function main() {
   noteContentEl.addEventListener("click", handleWikilinkClick);
 
   svg.on("click", () => {
+    window.WorldviewView.clearHistory();
     clearSelection();
   });
 

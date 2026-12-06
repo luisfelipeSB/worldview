@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Adwaita Sans";
+  src: url("fonts/adwaita-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --page-background: whitesmoke;
@@ -46,8 +54,7 @@ html,
 body {
   height: 100%;
   margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
-    "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: "Adwaita Sans", sans-serif;
   background: var(--page-background);
   color: var(--primary-text);
 }
@@ -682,3 +689,142 @@ body {
   }
 }
 
+
+/* Splash screen */
+#splash {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--page-background);
+  color: var(--primary-text);
+  overflow-y: auto;
+}
+
+.splash-open #splash {
+  display: block;
+}
+
+.splash-screen {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 24px;
+}
+
+.splash-screen[hidden] {
+  display: none;
+}
+
+.splash-screen h1 {
+  margin: 0 0 16px;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+}
+
+.splash-screen p {
+  margin: 0 0 32px;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.splash-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.splash-actions a {
+  color: var(--link-color);
+  font-size: 1.1rem;
+}
+
+.splash-close,
+.splash-start {
+  background: transparent;
+  color: var(--primary-text);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.splash-close {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 101;
+  display: flex;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+}
+
+.splash-close:hover,
+.splash-close:focus-visible {
+  background: red;
+  color: white;
+}
+
+.splash-start {
+  padding: 10px 20px;
+  border: 1px solid var(--primary-text);
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.splash-start {
+  position: relative;
+  background-size: 300% 100%;
+  background-image: linear-gradient(90deg, #ff4d4d, #ffa64d, #ffe14d, #4dff88, #4dc3ff, #8a4dff, #ff4de1, #ff4d4d);
+  background-clip: padding-box;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+.splash-start:not(:hover):not(:focus-visible) {
+  background-image: none;
+}
+
+.splash-start:hover,
+.splash-start:focus-visible {
+  border-color: transparent;
+  color: black;
+  animation: rainbow-shift 3s linear infinite;
+}
+
+@keyframes rainbow-shift {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+.splash-theme {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 101;
+}
+
+#splashForeword {
+  justify-content: flex-start;
+}
+
+#forewordContent {
+  width: 100%;
+  max-width: 800px;
+  text-align: left;
+}
+
+#infoButton {
+  align-self: flex-end;
+}

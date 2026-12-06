@@ -1,6 +1,6 @@
 # Culture
 
-## Solutions - Social Media
+## Solutions for problems in Social Media
 - Description: TODO
 - Proposals:
 	- [[{an open decentralized social media platform}]]
@@ -8,7 +8,7 @@
 ### {an open decentralized social media platform}
 - Overview: A social media platform that adopts an open governance model.
 - Details:
-	- Uses [[Solutions - Big Tech]] solutions.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Users of this platform may participate in collaborative decision-making thanks to its open governance model.
 	- Users of this platform determine the behavior of its recommender system, so that it balances socially responsible and attention-grabbing content to an acceptable degree.
 	- Mechanisms of this platform ensure algorithmic transparency.
@@ -26,7 +26,7 @@
 	- Incorruptibility:
 	- Efficiency:
 
-## Solutions - Civic Engagement
+## Solutions for problems in Civic Engagement Systems
 - Description: TODO
 - Proposals:
 	- [[{a community engagement platform}]]
@@ -34,10 +34,7 @@
 ### {a community engagement platform}
 - Overview: TODO
 - Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity and access management system}]] for access control.
-	- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
-	- Uses [[{a records management platform}]] to build community member profiles, with adjustable privacy settings.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Uses [[{an open decentralized social media platform}]] to enable several features that enhance community affinity and cohesion, and stimulate community development.
 	- Mechanisms of this platform facilitate the formation of relationships between community members, whether by connecting like-minded citizens, or citizens that would ordinarily not come together. It may achieve this by, for example,
 		- Connecting community members that practice or are interested in similar activities.

@@ -1,6 +1,6 @@
 # Infrastructures
 
-## Solutions - Energy Infrastructures
+## Solutions for problems in Energy Infrastructure Systems
 - Description: TODO
 - Proposals:
 	- [[{a program for highly distributed electrical utility infrastructure development}]]
@@ -29,7 +29,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 	
-## Solutions - Water Infrastructures
+## Solutions for problems in Water Infrastructure Systems
 - Description: TODO
 - Proposals:
 	- [[{a program for highly distributed water utility infrastructure development}]]
@@ -60,7 +60,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## Solutions - Waste Management
+## Solutions for problems in Waste Management Systems
 - Description: TODO
 - Proposals:
 	- [[{a program for highly distributed waste management infrastructure development}]]
@@ -89,7 +89,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## Solutions - Transport
+## Solutions for problems in Transport Systems
 - Description:
 - Proposals:
 	- [[{a dynamic ride-sharing public transport platform integrated with a smart road network}]]
@@ -125,7 +125,7 @@
 	- Incorruptibility: High
 	- Efficiency: Medium
 
-## Solutions - Urban Development
+## Solutions for problems in Urban Development Systems
 - Description: TODO
 - Proposals:
 	- [[{a spatial planning platform}]]

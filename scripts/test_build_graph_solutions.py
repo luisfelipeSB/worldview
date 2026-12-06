@@ -15,17 +15,17 @@ class SolutionGraphTests(unittest.TestCase):
         self.assets_dir = self.root / "site" / "assets"
         self.solutions_dir.mkdir(parents=True)
         self.assets_dir.mkdir(parents=True)
-        (self.assets_dir / "big_tech.svg").write_text("<svg/>", encoding="utf-8")
+        (self.assets_dir / "core_it.svg").write_text("<svg/>", encoding="utf-8")
         (self.assets_dir / "econ_economics.svg").write_text("<svg/>", encoding="utf-8")
 
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
 
-    def write_solution_sets(self, big_tech_details: str, economics_details: str) -> None:
-        (self.solutions_dir / "Big Tech.md").write_text(
-            f"""# Big Tech
+    def write_solution_sets(self, core_it_details: str, economics_details: str) -> None:
+        (self.solutions_dir / "Core Tech.md").write_text(
+            f"""# Core Tech
 
-## Solutions - Big Tech
+## Solutions for problems in Core IT Systems
 - Description: Shared technology
 - Proposals:
   - [[{{grid platform}}]]
@@ -33,7 +33,7 @@ class SolutionGraphTests(unittest.TestCase):
 ### {{grid platform}}
 - Overview: Grid services
 - Details:
-{big_tech_details}
+{core_it_details}
 - Addresses:
   - [[A problem]]
 - Fitness:
@@ -41,10 +41,10 @@ class SolutionGraphTests(unittest.TestCase):
 """,
             encoding="utf-8",
         )
-        (self.solutions_dir / "Economics.md").write_text(
-            f"""# Economics
+        (self.solutions_dir / "Economic Systems.md").write_text(
+            f"""# Economic Systems
 
-## Solutions - Economics
+## Solutions for problems in Economic Systems
 - Description: Economic services
 - Proposals:
   - [[{{currency platform}}]]
@@ -63,10 +63,10 @@ class SolutionGraphTests(unittest.TestCase):
 
     def test_builds_sets_proposals_and_typed_cross_set_links(self) -> None:
         self.write_solution_sets(
-            """  - Uses [[Solutions - Economics]].
-  - Is informed by [[Solutions - Economics]].
+            """  - Uses [[Solutions for problems in Economic Systems]].
+  - Is informed by [[Solutions for problems in Economic Systems]].
 """,
-            """  - Uses [[Solutions - Big Tech]].
+            """  - Uses [[Solutions for problems in Core IT Systems]].
 """,
         )
 
@@ -79,8 +79,8 @@ class SolutionGraphTests(unittest.TestCase):
         self.assertEqual(
             [(item["id"], item["title"]) for item in graph["solutionSets"]],
             [
-                ("Solutions - Big Tech", "Big Tech"),
-                ("Solutions - Economics", "Economics"),
+                ("Solutions for problems in Core IT Systems", "Core Tech"),
+                ("Solutions for problems in Economic Systems", "Economic Systems"),
             ],
         )
         self.assertEqual(len(graph["proposals"]), 2)
@@ -97,9 +97,9 @@ class SolutionGraphTests(unittest.TestCase):
                 for link in graph["links"]
             },
             {
-                ("Solutions - Big Tech", "Solutions - Economics", "uses"),
-                ("Solutions - Big Tech", "Solutions - Economics", "is_informed_by"),
-                ("Solutions - Economics", "Solutions - Big Tech", "uses"),
+                ("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems", "uses"),
+                ("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems", "is_informed_by"),
+                ("Solutions for problems in Economic Systems", "Solutions for problems in Core IT Systems", "uses"),
             },
         )
         self.assertEqual(
@@ -109,7 +109,7 @@ class SolutionGraphTests(unittest.TestCase):
 
     def test_extracts_continued_addresses_and_validates_every_problem(self) -> None:
         self.write_solution_sets("", "")
-        path = self.solutions_dir / "Big Tech.md"
+        path = self.solutions_dir / "Core Tech.md"
         content = path.read_text(encoding="utf-8").replace(
             "- Addresses:\n  - [[A problem]]",
             "- Addresses:\n  - [[A problem]]\n    [[A second problem]]",
@@ -142,7 +142,7 @@ class SolutionGraphTests(unittest.TestCase):
 
     def test_unknown_problem_reference_fails(self) -> None:
         self.write_solution_sets("", "")
-        path = self.solutions_dir / "Big Tech.md"
+        path = self.solutions_dir / "Core Tech.md"
         content = path.read_text(encoding="utf-8").replace(
             "[[A problem]]", "[[Missing problem]]"
         )

@@ -11,7 +11,7 @@ from typing import Any
 LINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
 BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
 TOPIC_HEADING_RE = re.compile(r"^ {0,3}(#{2,3})\s+(.+?)\s*$")
-EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("Entities.md")}
+EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("entities.md")}
 COLOR_PALETTE = [
     "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
     "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
@@ -492,7 +492,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build the Worldview problem graph")
     parser.add_argument("--notes-dir", default=project_root / "pages")
     parser.add_argument("--roots", default=project_root / "pages" / "contents.md")
-    parser.add_argument("--entities", default=project_root / "pages" / "Entities.md")
+    parser.add_argument("--entities", default=project_root / "pages" / "entities.md")
     parser.add_argument("--out", default=project_root / "site" / "data" / "graph.json")
     args = parser.parse_args()
 
@@ -508,6 +508,12 @@ def main() -> int:
     output_path = Path(args.out)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+
+    foreword_path = Path(args.notes_dir) / "foreword.md"
+    if foreword_path.exists():
+        (output_path.parent / "foreword.md").write_text(
+            foreword_path.read_text(encoding="utf-8", errors="replace"), encoding="utf-8"
+        )
     return 0
 
 

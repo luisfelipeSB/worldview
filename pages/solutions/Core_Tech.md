@@ -1,6 +1,6 @@
-# Big Tech
+# Core Tech
 
-## Solutions - Big Tech
+## Solutions for problems in Core IT Systems
 - Description: TODO
 - Proposals:
 	- [[{an open grid computing platform}]]

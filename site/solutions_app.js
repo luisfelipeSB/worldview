@@ -6,9 +6,6 @@ const solutionAppEl = document.getElementById("app");
 const solutionNoteTitleEl = document.getElementById("noteTitle");
 const solutionNoteContentEl = document.getElementById("noteContent");
 const solutionParentReferencesEl = document.getElementById("parentReferences");
-const solutionNavigationControlsEl = document.getElementById("navigationControls");
-const solutionBackButtonEl = document.getElementById("backButton");
-const solutionForwardButtonEl = document.getElementById("forwardButton");
 
 async function mainSolutions() {
   const response = await fetch(SOLUTIONS_GRAPH_URL, { cache: "no-store" });
@@ -135,30 +132,10 @@ async function mainSolutions() {
 
   let selectedId = null;
   let selectedSetId = null;
-  const history = [];
-  let historyIndex = -1;
-  let isNavigating = false;
-
-  function updateNavigationControls() {
-    solutionBackButtonEl.disabled = historyIndex <= 0;
-    solutionForwardButtonEl.disabled = historyIndex >= history.length - 1;
-    solutionNavigationControlsEl.classList.toggle("visible", history.length > 0);
-  }
-
-  function addToHistory(id) {
-    if (isNavigating) return;
-    if (history[historyIndex] === id) return;
-    history.splice(historyIndex + 1);
-    history.push(id);
-    historyIndex = history.length - 1;
-    updateNavigationControls();
-  }
 
   function clearSelection() {
     selectedId = null;
     selectedSetId = null;
-    history.length = 0;
-    historyIndex = -1;
     nodeSelection.classed("selected", false).classed("dim", false);
     linkPaths.classed("active", false).classed("dim", false);
     solutionNoteTitleEl.textContent = "Select a node";
@@ -166,7 +143,6 @@ async function mainSolutions() {
     solutionParentReferencesEl.innerHTML = "";
     solutionParentReferencesEl.classList.remove("visible");
     solutionAppEl.classList.remove("pane-open");
-    updateNavigationControls();
     fitGraph();
   }
 
@@ -223,7 +199,7 @@ async function mainSolutions() {
     solutionSvg.transition().duration(550).call(zoom.transform, transform);
   }
 
-  function selectRecord(id, { addHistoryEntry = true } = {}) {
+  function selectRecord(id) {
     const record = recordById.get(id);
     if (!record) return;
     selectedId = id;
@@ -250,14 +226,13 @@ async function mainSolutions() {
     solutionNoteContentEl.innerHTML = renderMarkdown(record.content);
     linkifyReferences(solutionNoteContentEl);
     solutionAppEl.classList.add("pane-open");
-    if (addHistoryEntry) addToHistory(id);
     zoomToSet(selectedSetId);
   }
 
   nodeSelection
     .on("click", (event, set) => {
       event.stopPropagation();
-      selectRecord(set.id);
+      window.WorldviewView.navigate("solutions", set.id);
     })
     .call(
       d3
@@ -273,8 +248,6 @@ async function mainSolutions() {
         })
         .on("end", (event, node) => {
           if (!event.active) simulation.alphaTarget(0);
-          node.fx = null;
-          node.fy = null;
         })
     );
 
@@ -288,32 +261,11 @@ async function mainSolutions() {
   updateGraph();
   fitGraph();
 
-  function navigateBack() {
-    if (historyIndex <= 0) return;
-    historyIndex--;
-    isNavigating = true;
-    selectRecord(history[historyIndex], { addHistoryEntry: false });
-    isNavigating = false;
-    updateNavigationControls();
-  }
-
-  function navigateForward() {
-    if (historyIndex >= history.length - 1) return;
-    historyIndex++;
-    isNavigating = true;
-    selectRecord(history[historyIndex], { addHistoryEntry: false });
-    isNavigating = false;
-    updateNavigationControls();
-  }
-
-  solutionBackButtonEl.addEventListener("click", () => {
-    if (window.WorldviewView.activeView === "solutions") navigateBack();
-  });
-  solutionForwardButtonEl.addEventListener("click", () => {
-    if (window.WorldviewView.activeView === "solutions") navigateForward();
-  });
   solutionSvg.on("click", (event) => {
-    if (event.target === solutionSvg.node()) clearSelection();
+    if (event.target === solutionSvg.node()) {
+      window.WorldviewView.clearHistory();
+      clearSelection();
+    }
   });
 
   const handleSolutionLinkClick = (event) => {

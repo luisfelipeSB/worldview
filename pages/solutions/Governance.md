@@ -1,6 +1,6 @@
 # Governance
 
-## Solutions - The Legislative
+## Solutions for problems in Legislative Government Systems
 - Description: TODO
 - Proposals:
 	- [[{a public discourse platform}]]
@@ -9,7 +9,7 @@
 ### {a public discourse platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions - Big Tech]] solutions.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Citizens discuss public issues in a structured manner.
 	- Mechanisms of this platform help citizens identify problems and solutions in society.
 	- Mechanisms of this platform help citizens prioritize issues.
@@ -26,7 +26,7 @@
 ### {an open decentralized legislative platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions - Big Tech]] solutions.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Citizens propose and vote on popular initiatives.
 	- Uses [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
 	- Uses [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
@@ -51,7 +51,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## Solutions - The Executive
+## Solutions for problems in Executive Government Systems
 - Description: TODO
 - Proposals:
 	- [[{an open executive platform}]]
@@ -59,7 +59,7 @@
 ### {an open executive platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions - Big Tech]] solutions.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Executive officials create regulations and public projects as a function of passed popular initiatives.
 	- Executive Agencies and Private Enterprises attest to compliance with regulations.
 	- Executive Agencies record progress on the implementation of public projects, which citizens can track.
@@ -79,7 +79,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## Solutions - The Judiciary
+## Solutions for problems in Judiciary Government Systems
 - Description: TODO
 - Proposals:
 	- [[{an decentralized judiciary platform}]]
@@ -87,7 +87,7 @@
 ### {an decentralized judiciary platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions - Big Tech]] solutions.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
 	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
 	- Uses [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
@@ -106,7 +106,7 @@
 	- Incorruptibility: High
 	- Efficiency: High
 	
-## Solutions - Records Management
+## Solutions for problems in Records Management Systems
 - Description: TODO
 - Proposals:
 	- [[{a records management platform}]]
@@ -114,7 +114,7 @@
 ### {a records management platform}
 - Overview: A government records management system based on an open decentralized digital platform.
 - Details:
-	- Uses [[Solutions - Big Tech]] solutions.
+	- Uses [[Solutions for problems in Core IT Systems]] solutions.
 	- Citizens record their vital, academic, professional, property, and any other kinds of records  that might be necessary or useful for public and private services.
 	- Authorities attest to the records claimed by citizens.
 - Addresses:
@@ -136,10 +136,10 @@
 	- Incorruptibility: Medium
 	- Efficiency: High
 
-## Solutions - National Defense
+## Solutions for problems in National Defense Systems
 
 ### {stub3}
 
-## Solutions - Public Security
+## Solutions for problems in Public Security Systems
 
 ### {stub2}

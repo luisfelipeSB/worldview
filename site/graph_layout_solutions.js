@@ -20,6 +20,6 @@ function createSolutionGraphSimulation(nodes, links, width, height) {
     .force("charge", d3.forceManyBody().strength(-60))
     .force("collide", d3.forceCollide(155).strength(1).iterations(4))
     .force("center", d3.forceCenter(width / 2, height / 2))
-    .alpha(0.9)
-    .alphaDecay(0.035);
+    .alpha(0.7)
+    .alphaDecay(0.045);
 }
