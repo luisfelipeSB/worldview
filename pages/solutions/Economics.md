@@ -1,6 +1,6 @@
 # Economic Systems
 
-## Solutions for problems in Economic Systems
+## Economic Systems
 - Description: TODO
 
 ### {an open semicentralized cryptocurrency system}

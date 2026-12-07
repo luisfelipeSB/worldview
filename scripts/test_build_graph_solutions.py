@@ -21,11 +21,11 @@ class SolutionGraphTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
 
-    def write_solution_sets(self, core_it_details: str, economics_details: str) -> None:
+    def write_systems(self, core_it_details: str, economics_details: str) -> None:
         (self.solutions_dir / "Core Tech.md").write_text(
             f"""# Core Tech
 
-## Solutions for problems in Core IT Systems
+## Core IT Systems
 - Description: Shared technology
 
 ### {{grid platform}}
@@ -42,7 +42,7 @@ class SolutionGraphTests(unittest.TestCase):
         (self.solutions_dir / "Economic Systems.md").write_text(
             f"""# Economic Systems
 
-## Solutions for problems in Economic Systems
+## Economic Systems
 - Description: Economic services
 
 ### {{currency platform}}
@@ -57,13 +57,13 @@ class SolutionGraphTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def test_builds_sets_proposals_and_typed_cross_set_links(self) -> None:
-        self.write_solution_sets(
-            """  - Uses [[Solutions for problems in Economic Systems]].
-  - Is informed by [[Solutions for problems in Economic Systems]].
+    def test_builds_systems_proposals_and_typed_cross_system_links(self) -> None:
+        self.write_systems(
+            """  - Uses [[Economic Systems]].
+  - Is informed by [[Economic Systems]].
   - Is informed by [[Missing proposal]].
 """,
-            """  - Uses [[Solutions for problems in Core IT Systems]].
+            """  - Uses [[Core IT Systems]].
 """,
         )
 
@@ -74,16 +74,16 @@ class SolutionGraphTests(unittest.TestCase):
         )
 
         self.assertEqual(
-            [(item["id"], item["title"]) for item in graph["solutionSets"]],
+            [(item["id"], item["title"], item["asset"]) for item in graph["systems"]],
             [
-                ("Solutions for problems in Core IT Systems", "Core IT Systems"),
-                ("Solutions for problems in Economic Systems", "Economic Systems"),
+                ("Core IT Systems", "Core IT Systems", "assets/core_it.svg"),
+                ("Economic Systems", "Economic Systems", "assets/econ_economics.svg"),
             ],
         )
         self.assertEqual(len(graph["proposals"]), 2)
         self.assertEqual(
-            graph["solutionSets"][0]["content"],
-            "- Description: Shared technology\n- Proposals:\n\t- [[{grid platform}]]",
+            graph["systems"][0]["content"],
+            "- Description: Shared technology\n- Proposals:\n\t- Establish [[{grid platform}]]",
         )
         self.assertEqual(
             {proposal["id"]: proposal["addresses"] for proposal in graph["proposals"]},
@@ -98,8 +98,8 @@ class SolutionGraphTests(unittest.TestCase):
                 for link in graph["links"]
             },
             {
-                ("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems", "uses"),
-                ("Solutions for problems in Economic Systems", "Solutions for problems in Core IT Systems", "uses"),
+                ("Core IT Systems", "Economic Systems", "uses"),
+                ("Economic Systems", "Core IT Systems", "uses"),
             },
         )
         self.assertIn("Is informed by [[Missing proposal]]", next(
@@ -107,7 +107,7 @@ class SolutionGraphTests(unittest.TestCase):
         ))
 
     def test_extracts_continued_addresses_and_validates_every_problem(self) -> None:
-        self.write_solution_sets("", "")
+        self.write_systems("", "")
         path = self.solutions_dir / "Core Tech.md"
         content = path.read_text(encoding="utf-8").replace(
             "- Addresses:\n  - [[A problem]]",
@@ -123,9 +123,11 @@ class SolutionGraphTests(unittest.TestCase):
 
         grid = next(item for item in graph["proposals"] if item["id"] == "{grid platform}")
         self.assertEqual(grid["addresses"], ["A problem", "A second problem"])
+        with self.assertRaisesRegex(ValueError, "A second problem"):
+            build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
 
-    def test_same_set_proposal_references_do_not_create_graph_edges(self) -> None:
-        self.write_solution_sets(
+    def test_same_system_proposal_references_do_not_create_graph_edges(self) -> None:
+        self.write_systems(
             """  - Uses [[{grid platform}]].
 """,
             "",
@@ -140,8 +142,8 @@ class SolutionGraphTests(unittest.TestCase):
         self.assertEqual(graph["links"], [])
 
     def test_option_groups_and_conditional_link_contributions(self) -> None:
-        self.write_solution_sets(
-            "  - Uses [[Solutions for problems in Economic Systems]].\n",
+        self.write_systems(
+            "  - Uses [[Economic Systems]].\n",
             "  - Uses [[{grid platform}]].\n"
             "  - Uses [[{alternative}]].\n"
             "  - Uses [[{grid platform}]] and [[{alternative}]].\n",
@@ -153,18 +155,18 @@ class SolutionGraphTests(unittest.TestCase):
         path.write_text(content + "\n### {alternative}\n- OPTIONGROUP: 1\n- Addresses:\n  - [[A problem]]\n", encoding="utf-8")
         graph = build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
         self.assertEqual(graph["optionGroups"], [{
-            "id": "1", "solutionSetId": "Solutions for problems in Core IT Systems",
+            "id": "1", "systemId": "Core IT Systems",
             "proposals": ["{grid platform}", "{alternative}"],
         }])
-        self.assertIn("[[{grid platform}]] (selected), or", graph["solutionSets"][0]["content"])
+        self.assertIn("[[{grid platform}]] (selected), or", graph["systems"][0]["content"])
         self.assertNotIn("OPTIONGROUP", next(p["content"] for p in graph["proposals"] if p["id"] == "{grid platform}"))
         links = {(link["source"], link["target"]): link for link in graph["links"]}
         self.assertEqual(
-            links[("Solutions for problems in Core IT Systems", "Solutions for problems in Economic Systems")]["references"],
+            links[("Core IT Systems", "Economic Systems")]["references"],
             [{"proposal": "{grid platform}", "requires": ["{grid platform}"]}],
         )
         self.assertEqual(
-            links[("Solutions for problems in Economic Systems", "Solutions for problems in Core IT Systems")]["references"],
+            links[("Economic Systems", "Core IT Systems")]["references"],
             [
                 {"proposal": "{currency platform}", "requires": ["{alternative}"]},
                 {"proposal": "{currency platform}", "requires": ["{alternative}", "{grid platform}"]},
@@ -172,8 +174,8 @@ class SolutionGraphTests(unittest.TestCase):
             ],
         )
 
-    def test_option_group_cannot_span_solution_sets(self) -> None:
-        self.write_solution_sets("", "")
+    def test_option_group_cannot_span_systems(self) -> None:
+        self.write_systems("", "")
         for path in self.solutions_dir.glob("*.md"):
             content = path.read_text(encoding="utf-8")
             path.write_text(content.replace("- Overview:", "- OPTIONGROUP: shared\n- Overview:"), encoding="utf-8")
@@ -181,10 +183,10 @@ class SolutionGraphTests(unittest.TestCase):
             build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
 
     def test_nested_relations_inherit_option_conditions_from_parent_lines(self) -> None:
-        self.write_solution_sets(
+        self.write_systems(
             "",
             "  - Conditional on [[{grid platform}]]:\n"
-            "    - Uses [[Solutions for problems in Core IT Systems]].\n",
+            "    - Uses [[Core IT Systems]].\n",
         )
         path = self.solutions_dir / "Core Tech.md"
         content = path.read_text(encoding="utf-8").replace(
@@ -197,7 +199,7 @@ class SolutionGraphTests(unittest.TestCase):
         ])
 
     def test_unknown_problem_reference_fails(self) -> None:
-        self.write_solution_sets("", "")
+        self.write_systems("", "")
         path = self.solutions_dir / "Core Tech.md"
         content = path.read_text(encoding="utf-8").replace(
             "[[A problem]]", "[[Missing problem]]"
@@ -208,7 +210,7 @@ class SolutionGraphTests(unittest.TestCase):
             build_solution_graph(self.solutions_dir, self.assets_dir, {"A problem"})
 
     def test_unknown_typed_solution_reference_fails(self) -> None:
-        self.write_solution_sets(
+        self.write_systems(
             """  - Uses [[Missing proposal]].
 """,
             "",
@@ -222,7 +224,7 @@ class SolutionGraphTests(unittest.TestCase):
             )
 
     def test_main_loads_problem_graph_and_writes_solution_graph(self) -> None:
-        self.write_solution_sets("", "")
+        self.write_systems("", "")
         problem_graph = self.root / "problem_graph.json"
         problem_graph.write_text(
             json.dumps({"nodes": [{"id": "A problem"}]}),
@@ -242,7 +244,7 @@ class SolutionGraphTests(unittest.TestCase):
             self.assertEqual(main(), 0)
 
         graph = json.loads(output.read_text(encoding="utf-8"))
-        self.assertEqual(len(graph["solutionSets"]), 2)
+        self.assertEqual(len(graph["systems"]), 2)
         self.assertEqual(len(graph["proposals"]), 2)
 
 

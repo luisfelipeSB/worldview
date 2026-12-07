@@ -1,6 +1,6 @@
 # Core IT Systems
 
-## Solutions for problems in Core IT Systems
+## Core IT Systems
 - Description: TODO
 
 ### {an open grid computing platform}

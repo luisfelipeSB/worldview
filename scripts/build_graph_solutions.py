@@ -12,10 +12,10 @@ from build_graph import (
     _register_option_group,
     _section_bullets,
 )
+from solution_layout import solution_layout
 
 
-SOLUTION_SET_PREFIX = "Solutions for problems in "
-ASSET_BY_SOCIETAL_AREA = {
+ASSET_BY_SYSTEM = {
     "Core IT Systems": "core_it.svg",
     "Social Media": "culture_social_media.svg",
     "Civic Engagement Systems": "culture_civic_engagement.svg",
@@ -45,9 +45,9 @@ def build_solution_graph(
     assets_dir: Path,
     problem_ids: set[str],
 ) -> dict[str, Any]:
-    sets_by_id: dict[str, dict[str, Any]] = {}
+    systems_by_id: dict[str, dict[str, Any]] = {}
     proposals_by_id: dict[str, dict[str, Any]] = {}
-    proposal_set_by_id: dict[str, str] = {}
+    proposal_system_by_id: dict[str, str] = {}
     option_groups: dict[str, dict[str, Any]] = {}
     option_group_owners: dict[str, str] = {}
 
@@ -58,60 +58,53 @@ def build_solution_graph(
             "solutions",
             group_options=True,
         )
-        current_set_id = None
+        current_system_id = None
 
         for record in records:
-            if record["type"] == "solution":
-                set_id = record["id"]
-                if not set_id.startswith(SOLUTION_SET_PREFIX):
-                    raise ValueError(
-                        f"Solution set title must start with '{SOLUTION_SET_PREFIX}': {set_id}"
-                    )
-                if set_id in sets_by_id:
-                    raise ValueError(f"Duplicate solution set: {set_id}")
-                current_set_id = set_id
-                sets_by_id[set_id] = {
-                    "id": set_id,
-                    "title": set_id.removeprefix(SOLUTION_SET_PREFIX),
+            if record["type"] == "system":
+                system_id = record["id"]
+                if system_id in systems_by_id:
+                    raise ValueError(f"Duplicate system: {system_id}")
+                current_system_id = system_id
+                systems_by_id[system_id] = {
+                    "id": system_id,
+                    "title": system_id,
                     "content": record["content"],
                     "proposals": [],
                 }
             else:
-                if current_set_id is None:
-                    raise ValueError(f"Proposal has no solution set in {file_path}: {record['id']}")
+                if current_system_id is None:
+                    raise ValueError(f"Proposal has no system in {file_path}: {record['id']}")
                 proposal_id = record["id"]
                 if proposal_id in proposals_by_id:
                     raise ValueError(f"Duplicate proposal: {proposal_id}")
-                _register_option_group(record, current_set_id, option_group_owners)
+                _register_option_group(record, current_system_id, option_group_owners)
                 proposal = {
                     "id": proposal_id,
                     "title": proposal_id,
-                    "solutionSetId": current_set_id,
+                    "systemId": current_system_id,
                     "content": record["content"],
                     "addresses": _extract_section_links(record["content"], "Addresses"),
                 }
                 if group := record.get("optionGroup"):
                     proposal["optionGroup"] = group
                     option_groups.setdefault(group, {
-                        "id": group, "solutionSetId": current_set_id, "proposals": []
+                        "id": group, "systemId": current_system_id, "proposals": []
                     })["proposals"].append(proposal_id)
                 proposals_by_id[proposal_id] = proposal
-                proposal_set_by_id[proposal_id] = current_set_id
-                sets_by_id[current_set_id]["proposals"].append(proposal_id)
+                proposal_system_by_id[proposal_id] = current_system_id
+                systems_by_id[current_system_id]["proposals"].append(proposal_id)
 
-    if not sets_by_id:
-        raise ValueError(f"No solution sets found in {solutions_dir}")
+    if not systems_by_id:
+        raise ValueError(f"No systems found in {solutions_dir}")
 
-    for area, asset_name in ASSET_BY_SOCIETAL_AREA.items():
-        set_id = f"{SOLUTION_SET_PREFIX}{area}"
-        if set_id in sets_by_id and not (assets_dir / asset_name).is_file():
-            raise ValueError(f"Missing SVG asset for {set_id}: {assets_dir / asset_name}")
-    unknown_areas = {
-        set_id.removeprefix(SOLUTION_SET_PREFIX) for set_id in sets_by_id
-    } - ASSET_BY_SOCIETAL_AREA.keys()
-    if unknown_areas:
+    for system_id, asset_name in ASSET_BY_SYSTEM.items():
+        if system_id in systems_by_id and not (assets_dir / asset_name).is_file():
+            raise ValueError(f"Missing SVG asset for {system_id}: {assets_dir / asset_name}")
+    unknown_systems = systems_by_id.keys() - ASSET_BY_SYSTEM.keys()
+    if unknown_systems:
         raise ValueError(
-            f"Missing SVG mappings for solution set areas: {', '.join(sorted(unknown_areas))}"
+            f"Missing SVG mappings for systems: {', '.join(sorted(unknown_systems))}"
         )
 
     for proposal in proposals_by_id.values():
@@ -148,32 +141,27 @@ def build_solution_graph(
             targets = _extract_links(relation.group(2))
             for target_id in targets:
                 if target_id in proposals_by_id:
-                    target_set_id = proposal_set_by_id[target_id]
-                elif target_id in sets_by_id:
-                    target_set_id = target_id
+                    target_system_id = proposal_system_by_id[target_id]
+                elif target_id in systems_by_id:
+                    target_system_id = target_id
                 else:
                     raise ValueError(
                         f"Unknown solution reference in {proposal['id']}: [[{target_id}]]"
                     )
 
-                source_set_id = proposal["solutionSetId"]
-                if source_set_id != target_set_id:
+                source_system_id = proposal["systemId"]
+                if source_system_id != target_system_id:
                     edges.setdefault(
-                        (source_set_id, target_set_id, relation_type), set()
+                        (source_system_id, target_system_id, relation_type), set()
                     ).add((proposal["id"], required))
 
-    return {
-        "solutionSets": [
+    graph = {
+        "systems": [
             {
-                **sets_by_id[set_id],
-                "asset": (
-                    "assets/"
-                    + ASSET_BY_SOCIETAL_AREA[
-                        set_id.removeprefix(SOLUTION_SET_PREFIX)
-                    ]
-                ),
+                **systems_by_id[system_id],
+                "asset": "assets/" + ASSET_BY_SYSTEM[system_id],
             }
-            for set_id in sorted(sets_by_id)
+            for system_id in sorted(systems_by_id)
         ],
         "proposals": [
             proposals_by_id[proposal_id]
@@ -195,6 +183,10 @@ def build_solution_graph(
             in sorted(edges.items())
         ],
     }
+    positions = solution_layout(list(systems_by_id), graph["links"], graph["optionGroups"])
+    for system in graph["systems"]:
+        system["position"] = positions[system["id"]]
+    return graph
 
 
 def main() -> int:

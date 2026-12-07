@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from collections import deque
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -11,12 +12,12 @@ from typing import Any
 LINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
 BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
 TOPIC_HEADING_RE = re.compile(r"^ {0,3}(#{2,3})\s+(.+?)\s*$")
-EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("entities.md")}
+EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("entities.md"), Path("README.md")}
 COLOR_PALETTE = [
     "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
     "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
 ]
-SOLUTION_COLORS = {
+SYSTEM_COLORS = {
     "#FF6B6B": "Red",
     "#4ECDC4": "Teal",
     "#45B7D1": "Blue",
@@ -82,7 +83,7 @@ def _parse_topic_markdown(
         raise ValueError(f"No node records found in {source}")
 
     records = []
-    has_solution_heading = False
+    has_system_heading = False
     for position, (start, level, title) in enumerate(headings):
         end = headings[position + 1][0] if position + 1 < len(headings) else len(lines)
         if category == "problems":
@@ -90,12 +91,12 @@ def _parse_topic_markdown(
                 raise ValueError(f"Problem records must use level-two headings in {source}: {title}")
             record_type = "problem"
         elif level == 2:
-            has_solution_heading = True
-            record_type = "solution"
-        elif has_solution_heading:
+            has_system_heading = True
+            record_type = "system"
+        elif has_system_heading:
             record_type = "component"
         else:
-            raise ValueError(f"Component has no parent solution in {source}: {title}")
+            raise ValueError(f"Component has no parent system in {source}: {title}")
 
         record = {
             "id": title,
@@ -134,13 +135,13 @@ def _parse_topic_markdown(
         raise ValueError(f"Duplicate record title in {source}")
 
     if category == "solutions":
-        solution_proposals: list[tuple[dict[str, str], list[dict[str, str]]]] = []
+        system_proposals: list[tuple[dict[str, str], list[dict[str, str]]]] = []
         for record in records:
-            if record["type"] == "solution":
-                solution_proposals.append((record, []))
+            if record["type"] == "system":
+                system_proposals.append((record, []))
             else:
-                solution_proposals[-1][1].append(record)
-        for solution, proposals in solution_proposals:
+                system_proposals[-1][1].append(record)
+        for system, proposals in system_proposals:
             if proposals:
                 groups: dict[str, list[str]] = {}
                 if group_options:
@@ -152,7 +153,7 @@ def _parse_topic_markdown(
                 for proposal in proposals:
                     group = proposal.get("optionGroup") if group_options else None
                     if not group:
-                        lines.append(f"\t- [[{proposal['id']}]]")
+                        lines.append(f"\t- Establish [[{proposal['id']}]]")
                     elif group not in listed_groups:
                         listed_groups.add(group)
                         lines.append("\t- Either,")
@@ -161,20 +162,20 @@ def _parse_topic_markdown(
                             suffix = ", or" if index < len(groups[group]) - 1 else ""
                             lines.append(f"\t\t- [[{proposal_id}]]{selected}{suffix}")
                 section = "\n".join(lines)
-                solution["content"] = "\n".join(filter(None, (solution["content"], section)))
+                system["content"] = "\n".join(filter(None, (system["content"], section)))
 
     return records
 
 
 def _register_option_group(
-    record: dict[str, str], solution_id: str, owners: dict[str, str]
+    record: dict[str, str], system_id: str, owners: dict[str, str]
 ) -> None:
     group = record.get("optionGroup")
     if group:
-        owner = owners.setdefault(group, solution_id)
-        if owner != solution_id:
+        owner = owners.setdefault(group, system_id)
+        if owner != system_id:
             raise ValueError(
-                f"OPTIONGROUP {group} belongs to multiple solution sets: {owner}, {solution_id}"
+                f"OPTIONGROUP {group} belongs to multiple systems: {owner}, {system_id}"
             )
 
 
@@ -221,7 +222,7 @@ def _expand_entities_with_ancestors(
     return expanded
 
 
-def _section_bullets(markdown: str, section_name: str) -> list[tuple[int, str]]:
+def _section_lines(markdown: str, section_name: str) -> list[str]:
     lines = markdown.splitlines()
     for index, line in enumerate(lines):
         section = BULLET_RE.match(line)
@@ -229,7 +230,7 @@ def _section_bullets(markdown: str, section_name: str) -> list[tuple[int, str]]:
             continue
 
         base_indent = len(section.group(1).expandtabs())
-        items = []
+        section_lines = [section.group(2)]
         for child in lines[index + 1:]:
             if not child.strip():
                 continue
@@ -241,10 +242,17 @@ def _section_bullets(markdown: str, section_name: str) -> list[tuple[int, str]]:
             )
             if indent <= base_indent:
                 break
-            if bullet:
-                items.append((indent, bullet.group(2).strip()))
-        return items
+            section_lines.append(child)
+        return section_lines
     return []
+
+
+def _section_bullets(markdown: str, section_name: str) -> list[tuple[int, str]]:
+    return [
+        (len(bullet.group(1).expandtabs()), bullet.group(2).strip())
+        for line in _section_lines(markdown, section_name)[1:]
+        if (bullet := BULLET_RE.match(line))
+    ]
 
 
 def _extract_affected_entities(markdown: str) -> list[str]:
@@ -270,28 +278,7 @@ def _extract_links(markdown: str) -> list[str]:
 
 
 def _extract_section_links(markdown: str, section_name: str) -> list[str]:
-    lines = markdown.splitlines()
-    for index, line in enumerate(lines):
-        section = BULLET_RE.match(line)
-        if not section or not section.group(2).strip().startswith(section_name):
-            continue
-
-        base_indent = len(section.group(1).expandtabs())
-        links = _extract_links(section.group(2))
-        for child in lines[index + 1:]:
-            if not child.strip():
-                continue
-            bullet = BULLET_RE.match(child)
-            indent = (
-                len(bullet.group(1).expandtabs())
-                if bullet
-                else len(child) - len(child.lstrip())
-            )
-            if indent <= base_indent:
-                break
-            links.extend(_extract_links(child))
-        return links
-    return []
+    return [link for line in _section_lines(markdown, section_name) for link in _extract_links(line)]
 
 
 def _ancestor_paths(root_ids: list[str], node_ids: list[str], outbound: dict[str, list[str]]) -> dict[str, list[str]]:
@@ -371,7 +358,7 @@ def build_graph(
     )
     entity_names = set(entity_parents)
     nodes_by_id: dict[str, dict[str, Any]] = {}
-    solutions: dict[str, dict[str, str]] = {}
+    systems: dict[str, dict[str, str]] = {}
     components: dict[str, dict[str, str]] = {}
     seen_ids = set()
     option_group_owners: dict[str, str] = {}
@@ -385,7 +372,7 @@ def build_graph(
             note_id = file_path.stem
             records = [{"id": note_id, "type": "problem", "content": source}]
 
-        current_solution_id = ""
+        current_system_id = ""
         for record in records:
             note_id = record["id"]
             if note_id in seen_ids:
@@ -393,11 +380,11 @@ def build_graph(
             seen_ids.add(note_id)
 
             content = record["content"]
-            if record["type"] == "solution":
-                current_solution_id = note_id
-                solutions[note_id] = {"id": note_id, "content": content}
+            if record["type"] == "system":
+                current_system_id = note_id
+                systems[note_id] = {"id": note_id, "content": content}
             elif record["type"] == "component":
-                _register_option_group(record, current_solution_id, option_group_owners)
+                _register_option_group(record, current_system_id, option_group_owners)
                 components[note_id] = {"id": note_id, "content": content}
             else:
                 content = content.strip()
@@ -417,7 +404,12 @@ def build_graph(
                     ),
                 }
 
-    all_ids = set(nodes_by_id) | set(solutions) | set(components)
+    if "Solutions Index" in seen_ids:
+        raise ValueError("Duplicate note id: Solutions Index")
+    nodes_by_id["Solutions Index"] = {
+        "id": "Solutions Index", "title": "Solutions Index", "content": "", "affectedEntities": [],
+    }
+    all_ids = set(nodes_by_id) | set(systems) | set(components)
     missing_roots = [root for root in root_ids if root not in all_ids]
     if missing_roots:
         raise ValueError(f"Root ids not found: {', '.join(missing_roots)}")
@@ -437,7 +429,7 @@ def build_graph(
                 outbound[source_id].append(target)
                 inbound[target].append(source_id)
 
-    for source_id, record in (*solutions.items(), *components.items()):
+    for source_id, record in (*systems.items(), *components.items()):
         for target in _extract_links(record["content"]):
             if target not in all_ids:
                 missing_links.setdefault(source_id, set()).add(target)
@@ -450,11 +442,11 @@ def build_graph(
         ]
         raise ValueError("Missing linked notes:\n" + "\n".join(details))
 
-    solution_ids = sorted(solutions)
-    solution_metadata = {}
-    for solution_id in solution_ids:
+    system_ids = sorted(systems)
+    system_metadata = {}
+    for system_id in system_ids:
         component_ids = _extract_section_links(
-            solutions[solution_id]["content"], "Proposals"
+            systems[system_id]["content"], "Proposals"
         )
         addresses = [
             address
@@ -464,26 +456,35 @@ def build_graph(
                 components[component_id]["content"], "Addresses"
             )
         ]
-        solution_metadata[solution_id] = {
+        system_metadata[system_id] = {
             "components": component_ids,
             "addresses": list(dict.fromkeys(addresses)),
         }
+    by_address_count = sorted(
+        system_ids, key=lambda system_id: len(system_metadata[system_id]["addresses"]), reverse=True
+    )
+    nodes_by_id["Solutions Index"]["content"] = "\n".join(
+        f"<h3>{escape(system_id)}</h3>\n<ul>"
+        + "".join(f"<li>Establish [[{escape(proposal_id)}]]</li>" for proposal_id in system_metadata[system_id]["components"])
+        + "</ul>"
+        for system_id in by_address_count
+    )
     component_links = {
         component_id: _extract_links(component["content"])
         for component_id, component in components.items()
     }
     ancestor_paths = _ancestor_paths(root_ids, node_ids, outbound)
-    solution_color_list = list(SOLUTION_COLORS)
-    solution_colors = {
-        solution_id: solution_color_list[index % len(solution_color_list)]
-        for index, solution_id in enumerate(solution_ids)
+    system_color_list = list(SYSTEM_COLORS)
+    system_colors = {
+        system_id: system_color_list[index % len(system_color_list)]
+        for index, system_id in enumerate(system_ids)
     }
 
     nodes = []
     for record in sorted(nodes_by_id.values(), key=lambda item: item["id"].lower()):
         node_id = record["id"]
         addressing = [
-            solution_id for solution_id, metadata in solution_metadata.items()
+            system_id for system_id, metadata in system_metadata.items()
             if node_id in metadata["addresses"]
         ]
         parents = inbound[node_id]
@@ -493,10 +494,10 @@ def build_graph(
             "content": record["content"],
             "affectedEntities": record["affectedEntities"],
             "ancestorPath": ancestor_paths[node_id],
-            "addressingSolutionIds": addressing,
+            "addressingSystemIds": addressing,
             "addressedByHtml": (
                 "<ul><li>Addressed by:<ul>"
-                + "".join(f"<li>[[{solution_id}]]</li>" for solution_id in addressing)
+                + "".join(f"<li>[[{system_id}]]</li>" for system_id in addressing)
                 + "</ul></li></ul>"
                 if addressing else ""
             ),
@@ -508,17 +509,6 @@ def build_graph(
             ),
         }
         nodes.append(node)
-
-    readme = next((node for node in nodes if node["id"] == "README"), None)
-    if readme:
-        readme["content"] += "\n<br><br>\n---\n<br>\n"
-        by_address_count = sorted(
-            solution_ids,
-            key=lambda solution_id: len(solution_metadata[solution_id]["addresses"]),
-            reverse=True,
-        )
-        index_rows = "\n".join(f"| [[{solution_id}]] |" for solution_id in by_address_count)
-        readme["content"] += f"\n\n| <h3>Solutions index</h3> |\n|---|\n{index_rows}"
 
     inbound = {
         node_id: sorted(set(parents), key=str.lower)
@@ -535,16 +525,16 @@ def build_graph(
         "inbound": inbound,
         "outbound": outbound,
         "entityTree": entity_tree,
-        "solutions": [
+        "systems": [
             {
-                "id": solution_id,
-                "title": solution_id,
-                "content": solutions[solution_id]["content"],
-                "color": solution_colors[solution_id],
-                "components": solution_metadata[solution_id]["components"],
-                "addresses": solution_metadata[solution_id]["addresses"],
+                "id": system_id,
+                "title": system_id,
+                "content": systems[system_id]["content"],
+                "color": system_colors[system_id],
+                "components": system_metadata[system_id]["components"],
+                "addresses": system_metadata[system_id]["addresses"],
             }
-            for solution_id in solution_ids
+            for system_id in system_ids
         ],
         "components": [
             {

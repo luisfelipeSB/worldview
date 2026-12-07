@@ -44,24 +44,13 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
     ancestorPathByNode.set(n.id, path);
   }
 
-  // Group nodes by their ancestor path (for sectorization at all levels)
-  const groupsByPath = new Map();
-  for (const n of nodes) {
-    const path = ancestorPathByNode.get(n.id);
-    if (!path) continue;
-    
-    const pathKey = path.join("::");
-    if (!groupsByPath.has(pathKey)) {
-      groupsByPath.set(pathKey, { path, nodes: [] });
-    }
-    groupsByPath.get(pathKey).nodes.push(n);
-  }
+  const paths = new Set(Array.from(ancestorPathByNode.values(), (path) => path.join("::")));
 
   // Compute hierarchical sector assignments based on ancestor paths
   const sectorByPath = new Map();
 
   function assignSectors(parentPathStr, parentDepth, parentSector, parentWidth) {
-    const childPaths = Array.from(groupsByPath.keys()).filter(pathKey => {
+    const childPaths = Array.from(paths).filter(pathKey => {
       const pathParts = pathKey.split("::");
       return pathParts.length === parentDepth + 2 &&
              pathParts.slice(0, parentDepth + 1).join("::") === parentPathStr;
@@ -98,8 +87,8 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
   const groups = new Map(), orphans = [], centerNodes = [];
 
   for (const n of nodes) {
-    // Special handling for README node
-    if (n.id === "README") {
+    // Special handling for the solutions index
+    if (n.id === "Solutions Index") {
       centerNodes.push(n);
       continue;
     }
@@ -154,7 +143,7 @@ function computeLayout(nodes, links, roots, width, height, outbound) {
     }
   });
 
-  // Position README at center
+  // Position the solutions index at center
   centerNodes.forEach((n) => {
     n.tx = centerX;
     n.ty = centerY;

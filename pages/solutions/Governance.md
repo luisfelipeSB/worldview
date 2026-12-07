@@ -1,12 +1,12 @@
 # Governance
 
-## Solutions for problems in Legislative Systems
+## Legislative Systems
 - Description: TODO
 
 ### {a public discourse platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions for problems in Core IT Systems]] solutions.
+	- Uses [[Core IT Systems]].
 	- Citizens discuss public issues in a structured manner.
 	- Mechanisms of this platform help citizens identify problems and solutions in society.
 	- Mechanisms of this platform help citizens prioritize issues.
@@ -23,9 +23,9 @@
 ### {an open decentralized legislative platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions for problems in Core IT Systems]] solutions.
+	- Uses [[Core IT Systems]].
 	- Citizens propose and vote on popular initiatives.
-	- Uses [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
+	- Uses [[{a unified records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to propose, support or oppose popular initiatives in different areas of societies.
 	- Uses [[{a public discourse platform}]] to enable citizens to more quickly arrive at consensus on proposals.
 	- Mechanisms of this platform enforce writing standards and analyze the text so that contradictions with existing policies are prevented and implementation details are thoroughly specified.
 	- Mechanisms of this platform measure implementation details against budgeting constraints and Executive capacity, so unviable initiatives are blocked.
@@ -48,17 +48,17 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## Solutions for problems in Executive Systems
+## Executive Systems
 - Description: TODO
 
 ### {an open executive platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions for problems in Core IT Systems]] solutions.
+	- Uses [[Core IT Systems]].
 	- Executive officials create regulations and public projects as a function of passed popular initiatives.
 	- Executive Agencies and Private Enterprises attest to compliance with regulations.
 	- Executive Agencies record progress on the implementation of public projects, which citizens can track.
-	- Uses [[{a records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to contribute to public projects in different areas of societies.
+	- Uses [[{a unified records management platform}]] to enforce life experience requirements (for example, education and work experience) for citizens to be able to contribute to public projects in different areas of societies.
 	- Uses [[{an open decentralized social media platform}]] so that regulatory changes are communicated to affected entities, and affected entities can share feedback on the effects of regulatory changes, be they positive/negative and expected/unespected.
 - Addresses:
 	- [[Problems of government integrity and legitimacy]]
@@ -74,16 +74,16 @@
 	- Incorruptibility: High
 	- Efficiency: High
 
-## Solutions for problems in Judiciary Systems
+## Judiciary Systems
 - Description: TODO
 
 ### {an decentralized judiciary platform}
 - Overview: TODO
 - Details:
-	- Uses [[Solutions for problems in Core IT Systems]] solutions.
+	- Uses [[Core IT Systems]].
 	- Citizens submit legal cases, and judiciary officers process them. All case developments and rulings are recorded.
 	- Mechanisms of this platform calculate the optimal number of judges at each level in the court hierarchy to deal with the caseload.
-	- Uses [[{a records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
+	- Uses [[{a unified records management platform}]] to enforce academic credential requirements for citizens to be able to apply to judge positions.
 - Addresses:
 	- [[Low efficacy of legal case management systems]]
 	- [[Low efficacy of resource allocation for judicial processes]]
@@ -99,13 +99,13 @@
 	- Incorruptibility: High
 	- Efficiency: High
 	
-## Solutions for problems in Records Management Systems
+## Records Management Systems
 - Description: TODO
 
-### {a records management platform}
+### {a unified records management platform}
 - Overview: A government records management system based on an open decentralized digital platform.
 - Details:
-	- Uses [[Solutions for problems in Core IT Systems]] solutions.
+	- Uses [[Core IT Systems]].
 	- Citizens record their vital, academic, professional, property, and any other kinds of records  that might be necessary or useful for public and private services.
 	- Authorities attest to the records claimed by citizens.
 - Addresses:
@@ -127,10 +127,10 @@
 	- Incorruptibility: Medium
 	- Efficiency: High
 
-## Solutions for problems in National Defense Systems
+## National Defense Systems
 
 ### {stub3}
 
-## Solutions for problems in Public Security Systems
+## Public Security Systems
 
 ### {stub2}

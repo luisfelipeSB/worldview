@@ -4,10 +4,20 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from build_graph import _parse_topic_markdown, build_graph, main
+from build_graph import _extract_section_links, _parse_topic_markdown, _section_bullets, build_graph, main
 
 
 class TopicMarkdownTests(unittest.TestCase):
+    def test_section_parsing_keeps_inline_links_and_indented_lines(self) -> None:
+        markdown = ("- Details: [[Inline]]\n\t- First [[One]]\n"
+                    "\t  continuation [[Two]]\n\n\t\t- Nested [[Three]]\n"
+                    "- Other: [[Outside]]\n")
+        self.assertEqual(_extract_section_links(markdown, "Details:"),
+                         ["Inline", "One", "Two", "Three"])
+        self.assertEqual(_section_bullets(markdown, "Details:"),
+                         [(8, "First [[One]]"), (16, "Nested [[Three]]")])
+        self.assertEqual(_extract_section_links(markdown, "Missing:"), [])
+
     def test_build_graph_infers_record_types_and_keeps_cycles(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -29,15 +39,13 @@ class TopicMarkdownTests(unittest.TestCase):
 - Influences:
   - [[Root]]
 
-## README
-- Introduction
 """,
                 encoding="utf-8",
             )
             (solutions_dir / "Pilot.md").write_text(
                 """# Pilot solutions
 
-## Solutions for problems in Pilot
+## Pilot
 - Description: Pilot
 
 ### {pilot component}
@@ -67,38 +75,36 @@ class TopicMarkdownTests(unittest.TestCase):
             node_by_id["Child"]["affectedEntities"],
             ["Governance Bodies", "Governance Entities", "The Judiciary"],
         )
-        self.assertNotIn("- Type:", node_by_id["Child"]["content"])
-        self.assertNotIn("domains", node_by_id["Child"])
-        self.assertEqual(graph["solutions"][0]["addresses"], ["Child", "Root"])
-        self.assertEqual(graph["solutions"][0]["components"], ["{pilot component}"])
+        self.assertEqual(graph["systems"][0]["addresses"], ["Child", "Root"])
+        self.assertEqual(graph["systems"][0]["components"], ["{pilot component}"])
         self.assertEqual(
-            graph["solutions"][0]["content"],
-            "- Description: Pilot\n- Proposals:\n\t- [[{pilot component}]]",
+            graph["systems"][0]["content"],
+            "- Description: Pilot\n- Proposals:\n\t- Establish [[{pilot component}]]",
         )
-        self.assertEqual(node_by_id["Child"]["addressingSolutionIds"], ["Solutions for problems in Pilot"])
+        self.assertEqual(node_by_id["Child"]["addressingSystemIds"], ["Pilot"])
         self.assertEqual(graph["components"][0]["links"], ["Child", "Root", "Child"])
         self.assertTrue(node_by_id["Child"]["color"])
         self.assertTrue(node_by_id["Child"]["rootColor"])
 
-    def test_solution_parser_generates_proposals_for_each_set(self) -> None:
-        markdown = """## First set
+    def test_solution_parser_generates_proposals_for_each_system(self) -> None:
+        markdown = """## First system
 - Description: First
 ### {first}
 ### {second}
-## Empty set
-## Second set
+## Empty system
+## Second system
 ### {third}
 """
         records = _parse_topic_markdown(markdown, Path("solutions.md"), "solutions")
         self.assertEqual(
             records[0]["content"],
-            "- Description: First\n- Proposals:\n\t- [[{first}]]\n\t- [[{second}]]",
+            "- Description: First\n- Proposals:\n\t- Establish [[{first}]]\n\t- Establish [[{second}]]",
         )
         self.assertEqual(records[3]["content"], "")
-        self.assertEqual(records[4]["content"], "- Proposals:\n\t- [[{third}]]")
+        self.assertEqual(records[4]["content"], "- Proposals:\n\t- Establish [[{third}]]")
 
     def test_option_groups_are_removed_from_problem_view_content(self) -> None:
-        markdown = """## Set
+        markdown = """## System
 - Description: Options
 ### {first}
 - OPTIONGROUP: 1
@@ -118,12 +124,12 @@ class TopicMarkdownTests(unittest.TestCase):
         records = _parse_topic_markdown(markdown, Path("solutions.md"), "solutions")
         self.assertNotIn("OPTIONGROUP", records[1]["content"])
         self.assertIn(
-            "\t- [[{first}]]\n\t- [[{ordinary}]]\n\t- [[{third}]]\n\t- [[{second}]]\n\t- [[{fourth}]]",
+            "\t- Establish [[{first}]]\n\t- Establish [[{ordinary}]]\n\t- Establish [[{third}]]\n\t- Establish [[{second}]]\n\t- Establish [[{fourth}]]",
             records[0]["content"],
         )
         grouped = _parse_topic_markdown(markdown, Path("solutions.md"), "solutions", group_options=True)
         self.assertIn(
-            "\t- Either,\n\t\t- [[{first}]] (selected), or\n\t\t- [[{second}]]\n\t- [[{ordinary}]]",
+            "\t- Either,\n\t\t- [[{first}]] (selected), or\n\t\t- [[{second}]]\n\t- Establish [[{ordinary}]]",
             grouped[0]["content"],
         )
         self.assertIn("\t\t- [[{third}]] (selected), or\n\t\t- [[{fourth}]]", grouped[0]["content"])
@@ -131,15 +137,15 @@ class TopicMarkdownTests(unittest.TestCase):
     def test_option_group_attribute_must_be_nonempty_and_unique(self) -> None:
         for attributes in ("- OPTIONGROUP:\n", "- OPTIONGROUP: 1\n- OPTIONGROUP: 2\n"):
             with self.subTest(attributes=attributes), self.assertRaisesRegex(ValueError, "Invalid OPTIONGROUP"):
-                _parse_topic_markdown(f"## Set\n### Proposal\n{attributes}", Path("solutions.md"), "solutions")
+                _parse_topic_markdown(f"## System\n### Proposal\n{attributes}", Path("solutions.md"), "solutions")
 
-    def test_problem_graph_rejects_option_groups_spanning_sets(self) -> None:
+    def test_problem_graph_rejects_option_groups_spanning_systems(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             notes = root / "pages"
             (notes / "solutions").mkdir(parents=True)
             (notes / "Root.md").write_text("Root", encoding="utf-8")
-            (notes / "solutions" / "sets.md").write_text(
+            (notes / "solutions" / "systems.md").write_text(
                 "## First\n### One\n- OPTIONGROUP: 1\n## Second\n### Two\n- OPTIONGROUP: 1\n",
                 encoding="utf-8",
             )
@@ -155,27 +161,35 @@ class TopicMarkdownTests(unittest.TestCase):
             (notes / "solutions").mkdir(parents=True)
             (notes / "Root.md").write_text("[[Second]]", encoding="utf-8")
             (notes / "Second.md").write_text("Second problem", encoding="utf-8")
-            (notes / "solutions" / "sets.md").write_text(
-                "## Set\n### One\n- OPTIONGROUP: 1\n- Addresses:\n  - [[Root]]\n"
-                "### Two\n- OPTIONGROUP: 1\n- Addresses:\n  - [[Second]]\n",
+            (notes / "solutions" / "systems.md").write_text(
+                "## System\n### One\n- OPTIONGROUP: 1\n- Addresses:\n  - [[Root]]\n"
+                "### Two\n- OPTIONGROUP: 1\n- Addresses:\n  - [[Second]]\n"
+                "## Z system\n### Three & <test>\n- Addresses:\n  - [[Root]]\n## ZZ Empty system\n",
                 encoding="utf-8",
             )
             entities = root / "entities.md"
             entities.write_text("- Public\n", encoding="utf-8")
             graph = build_graph(notes, ["Root"], entities)
+            (notes / "Solutions Index.md").write_text("Duplicate", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate note id: Solutions Index"):
+                build_graph(notes, ["Root"], entities)
         nodes = {node["id"]: node for node in graph["nodes"]}
-        self.assertEqual(nodes["Root"]["addressingSolutionIds"], ["Set"])
-        self.assertEqual(nodes["Second"]["addressingSolutionIds"], ["Set"])
-        self.assertEqual(graph["solutions"][0]["addresses"], ["Root", "Second"])
-        self.assertNotIn("(selected)", graph["solutions"][0]["content"])
+        self.assertEqual(nodes["Root"]["addressingSystemIds"], ["System", "Z system"])
+        self.assertEqual(nodes["Second"]["addressingSystemIds"], ["System"])
+        self.assertEqual(graph["systems"][0]["addresses"], ["Root", "Second"])
+        self.assertNotIn("(selected)", graph["systems"][0]["content"])
         self.assertTrue(all("OPTIONGROUP" not in item["content"] for item in graph["components"]))
+        self.assertEqual(nodes["Solutions Index"]["content"],
+                         "<h3>System</h3>\n<ul><li>Establish [[One]]</li><li>Establish [[Two]]</li></ul>\n"
+                         "<h3>Z system</h3>\n<ul><li>Establish [[Three &amp; &lt;test&gt;]]</li></ul>\n<h3>ZZ Empty system</h3>\n<ul></ul>")
+        self.assertEqual(graph["outbound"]["Solutions Index"], [])
 
-    def test_topic_parser_rejects_component_without_parent_solution(self) -> None:
+    def test_topic_parser_rejects_component_without_parent_system(self) -> None:
         markdown = (
             "### {orphan component}\n"
             "- Body\n"
         )
-        with self.assertRaisesRegex(ValueError, "no parent solution"):
+        with self.assertRaisesRegex(ValueError, "no parent system"):
             _parse_topic_markdown(markdown, Path("pages/solutions/Pilot.md"), "solutions")
 
     def test_problem_topic_records_must_use_level_two_headings(self) -> None:
@@ -247,6 +261,7 @@ class TopicMarkdownTests(unittest.TestCase):
             notes_dir.mkdir()
             note_path = notes_dir / "Root.md"
             note_path.write_text("Text without a leading bullet.\n", encoding="utf-8")
+            (notes_dir / "README.md").write_text("[[Missing]]", encoding="utf-8")
             roots_path = notes_dir / "contents.md"
             roots_path.write_text("[[Root]]", encoding="utf-8")
             entities_path = notes_dir / "entities.md"
@@ -265,7 +280,7 @@ class TopicMarkdownTests(unittest.TestCase):
                 self.assertEqual(main(), 0)
             self.assertEqual(note_path.read_text(encoding="utf-8"), "Text without a leading bullet.\n")
             graph = json.loads(output_path.read_text(encoding="utf-8"))
-            self.assertEqual([node["id"] for node in graph["nodes"]], ["Root"])
+            self.assertEqual([node["id"] for node in graph["nodes"]], ["Root", "Solutions Index"])
 
 
 if __name__ == "__main__":

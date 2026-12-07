@@ -12,11 +12,11 @@ async function mainSolutions() {
   if (!response.ok) throw new Error(`Failed to load ${SOLUTIONS_GRAPH_URL}`);
   const graph = await response.json();
 
-  const solutionSets = graph.solutionSets.map((set) => ({ ...set }));
+  const systems = graph.systems.map((system) => ({ ...system }));
   const links = graph.links.map((link) => ({ ...link }));
-  const setById = new Map(solutionSets.map((set) => [set.id, set]));
+  const systemById = new Map(systems.map((system) => [system.id, system]));
   const proposalById = new Map(graph.proposals.map((proposal) => [proposal.id, proposal]));
-  const recordById = new Map([...setById, ...proposalById]);
+  const recordById = new Map([...systemById, ...proposalById]);
   const selectedOptions = new Map(
     graph.optionGroups.map((group) => [group.id, group.proposals[0]])
   );
@@ -148,7 +148,7 @@ async function mainSolutions() {
     .append("g")
     .attr("class", "solution-nodes")
     .selectAll("g")
-    .data(solutionSets)
+    .data(systems)
     .join("g")
     .attr("class", "solution-node");
 
@@ -172,7 +172,7 @@ async function mainSolutions() {
   nodeSelection
     .append("image")
     .attr("class", "solution-art")
-    .attr("href", (set) => set.asset)
+    .attr("href", (system) => system.asset)
     .attr("x", -58)
     .attr("y", -65)
     .attr("width", 116)
@@ -185,23 +185,23 @@ async function mainSolutions() {
     .attr("text-anchor", "middle")
     .attr("x", 0)
     .attr("y", 57)
-    .text((set) => set.title);
+    .text((system) => system.title);
   wrapText(nodeLabels, 124);
-  nodeSelection.append("title").text((set) => set.title);
+  nodeSelection.append("title").text((system) => system.title);
 
   const simulation = createSolutionGraphSimulation(
-    solutionSets,
+    systems,
     activeLinks(),
     width,
     height
   );
 
   let selectedId = null;
-  let selectedSetId = null;
+  let selectedSystemId = null;
 
   function clearSelection() {
     selectedId = null;
-    selectedSetId = null;
+    selectedSystemId = null;
     nodeSelection.classed("selected", false).classed("dim", false);
     linkPaths.classed("active", false).classed("dim", false);
     solutionNoteTitleEl.textContent = "Select a node";
@@ -234,10 +234,10 @@ async function mainSolutions() {
   function fitGraph() {
     if (selectedId) return;
     const bounds = {
-      minX: d3.min(solutionSets, (node) => node.x - 80),
-      maxX: d3.max(solutionSets, (node) => node.x + 80),
-      minY: d3.min(solutionSets, (node) => node.y - 90),
-      maxY: d3.max(solutionSets, (node) => node.y + 90),
+      minX: d3.min(systems, (node) => node.x - 80),
+      maxX: d3.max(systems, (node) => node.x + 80),
+      minY: d3.min(systems, (node) => node.y - 90),
+      maxY: d3.max(systems, (node) => node.y + 90),
     };
     const graphWidth = Math.max(1, bounds.maxX - bounds.minX);
     const graphHeight = Math.max(1, bounds.maxY - bounds.minY);
@@ -253,8 +253,8 @@ async function mainSolutions() {
     solutionSvg.transition().duration(450).call(zoom.transform, transform);
   }
 
-  function zoomToSet(setId) {
-    const node = setById.get(setId);
+  function zoomToSystem(systemId) {
+    const node = systemById.get(systemId);
     if (!node) return;
     const k = 1.65;
     const centerX = width * (window.matchMedia("(orientation: portrait)").matches ? 0.5 : 0.75);
@@ -276,21 +276,21 @@ async function mainSolutions() {
       simulation.alpha(0.25).restart();
     }
     selectedId = id;
-    selectedSetId = record.solutionSetId || record.id;
+    selectedSystemId = record.systemId || record.id;
 
     nodeSelection
-      .classed("selected", (set) => set.id === selectedSetId)
-      .classed("dim", (set) => set.id !== selectedSetId);
+      .classed("selected", (system) => system.id === selectedSystemId)
+      .classed("dim", (system) => system.id !== selectedSystemId);
     linkPaths
       .classed("active", (link) => {
         const sourceId = link.source.id || link.source;
         const targetId = link.target.id || link.target;
-        return sourceId === selectedSetId || targetId === selectedSetId;
+        return sourceId === selectedSystemId || targetId === selectedSystemId;
       })
       .classed("dim", (link) => {
         const sourceId = link.source.id || link.source;
         const targetId = link.target.id || link.target;
-        return sourceId !== selectedSetId && targetId !== selectedSetId;
+        return sourceId !== selectedSystemId && targetId !== selectedSystemId;
       });
 
     solutionNoteTitleEl.textContent = record.title;
@@ -299,30 +299,15 @@ async function mainSolutions() {
     solutionNoteContentEl.innerHTML = renderMarkdown(visibleContent(record));
     linkifyReferences(solutionNoteContentEl);
     solutionAppEl.classList.add("pane-open");
-    zoomToSet(selectedSetId);
+    zoomToSystem(selectedSystemId);
   }
 
   nodeSelection
-    .on("click", (event, set) => {
+    .on("click", (event, system) => {
       event.stopPropagation();
-      window.WorldviewView.navigate("solutions", set.id);
+      window.WorldviewView.navigate("solutions", system.id);
     })
-    .call(
-      d3
-        .drag()
-        .on("start", (event, node) => {
-          if (!event.active) simulation.alphaTarget(0.2).restart();
-          node.fx = node.x;
-          node.fy = node.y;
-        })
-        .on("drag", (event, node) => {
-          node.fx = event.x;
-          node.fy = event.y;
-        })
-        .on("end", (event, node) => {
-          if (!event.active) simulation.alphaTarget(0);
-        })
-    );
+    .call(createNodeDrag(simulation));
 
   function updateGraph() {
     linkPaths.filter((link) => link.activeProposals.length).attr("d", curvePath);
@@ -337,7 +322,7 @@ async function mainSolutions() {
 
   updateLinkVisibility();
   simulation.on("tick", updateGraph);
-  simulation.stop().tick(200);
+  simulation.stop().alpha(0);
   updateGraph();
   fitGraph();
 
@@ -381,9 +366,8 @@ async function mainSolutions() {
       height = solutionGraphPane.clientHeight;
       solutionSvg.attr("viewBox", `0 0 ${width} ${height}`);
       simulation.force("center", d3.forceCenter(width / 2, height / 2));
-      simulation.stop().alpha(0.25).tick(160);
       updateGraph();
-      if (selectedSetId) zoomToSet(selectedSetId);
+      if (selectedSystemId) zoomToSystem(selectedSystemId);
       else fitGraph();
     }, 150)
   );

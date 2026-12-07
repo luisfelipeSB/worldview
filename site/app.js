@@ -6,7 +6,6 @@ const appEl = document.getElementById("app");
 const graphPane = document.getElementById("graphPane");
 const sidePaneEl = document.getElementById("sidePane");
 const sidePaneResizerEl = document.getElementById("sidePaneResizer");
-const themeToggleEl = document.getElementById("themeToggle");
 
 const noteTitleEl = document.getElementById("noteTitle");
 const noteContentEl = document.getElementById("noteContent");
@@ -126,7 +125,7 @@ async function main() {
   const nodes = graph.nodes.map((n) => ({ ...n }));
   const links = graph.links.map((l) => ({ ...l }));
   const roots = graph.roots || [];
-  const solutions = graph.solutions || [];
+  const systems = graph.systems || [];
   const components = graph.components || [];
 
   const entityTree = graph.entityTree || [];
@@ -135,11 +134,11 @@ async function main() {
   const outbound = graph.outbound || {};
 
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
-  const solutionById = new Map(solutions.map((s) => [s.id, s]));
+  const systemById = new Map(systems.map((s) => [s.id, s]));
   const componentById = new Map(components.map((c) => [c.id, c]));
 
-  // Map for looking up any node/solution/component by ID
-  const allById = new Map([...nodeById, ...solutionById, ...componentById]);
+  // Map for looking up any node/system/component by ID
+  const allById = new Map([...nodeById, ...systemById, ...componentById]);
 
   function setSvgSize() {
     const rect = graphPane.getBoundingClientRect();
@@ -154,8 +153,8 @@ async function main() {
   for (const n of nodes) {
     n.x = n.tx;
     n.y = n.ty;
-    // Pin README node to the center
-    if (n.id === "README") {
+    // Pin the solutions index to the center
+    if (n.id === "Solutions Index") {
       n.fx = n.tx;
       n.fy = n.ty;
     }
@@ -223,7 +222,7 @@ async function main() {
   const childrenByEntity = new Map();
 
   let selectedNeighborhoodIds = null;
-  let isFilteringBySolutionOrComponent = false;
+  let isFilteringBySystemOrComponent = false;
 
   function nodeMatchesSelectedEntities(nodeId) {
     const set = affectedEntitiesById.get(nodeId);
@@ -235,11 +234,11 @@ async function main() {
   }
 
   function updateFilterEffects() {
-    // Handle solution/component filtering
-    if (isFilteringBySolutionOrComponent) {
+    // Handle system/component filtering
+    if (isFilteringBySystemOrComponent) {
       nodeSel.classed("filter-dim", (d) => {
         if (!selectedNeighborhoodIds) return true; // Dim all if no neighborhood (component case)
-        return !selectedNeighborhoodIds.has(d.id); // Dim if not in the addressed set (solution case)
+        return !selectedNeighborhoodIds.has(d.id); // Dim if not in the addressed set (system case)
       });
 
       linkSel.classed("filter-dim", (l) => {
@@ -365,7 +364,7 @@ async function main() {
   }
 
   const getSizeMultiplier = (d) => {
-    if (d.id === "README") return 1.5;
+    if (d.id === "Solutions Index") return 1.5;
     const pathLen = d.ancestorPath?.length || 0;
     if (pathLen === 1) return 1.125;
     if (pathLen === 2) return 1.35;
@@ -382,8 +381,8 @@ async function main() {
     const baseSize = roots.includes(d.id) ? 14 : 9;
     const size = baseSize * multiplier;
 
-    if (d.id === "README") {
-      // Diamond shape for README
+    if (d.id === "Solutions Index") {
+      // Diamond shape for the solutions index
       d3.select(this)
         .append("path")
         .attr("d", diamondPath(size))
@@ -398,17 +397,17 @@ async function main() {
         .attr("fill", (node) => node.color);
     }
 
-    // Add outer circles for each addressing solution
-    if (d.addressingSolutionIds && d.addressingSolutionIds.length > 0) {
+    // Add outer circles for each addressing system
+    if (d.addressingSystemIds && d.addressingSystemIds.length > 0) {
       const addressingRadius = size + 5;
-      d.addressingSolutionIds.forEach((solId, index) => {
-        const solution = solutionById.get(solId);
-        if (solution) {
+      d.addressingSystemIds.forEach((systemId) => {
+        const system = systemById.get(systemId);
+        if (system) {
           d3.select(this)
             .append("circle")
             .attr("r", addressingRadius)
             .attr("fill", "none")
-            .style("stroke", solution.color)
+            .style("stroke", system.color)
             .style("stroke-width", 3);
         }
       });
@@ -425,31 +424,12 @@ async function main() {
     })
     .attr("font-weight", (d) => {
       const pathLen = d.ancestorPath?.length || 0;
-      return (pathLen >= 1 && pathLen <= 3) || d.id === "README" ? "bold" : "normal";
+      return (pathLen >= 1 && pathLen <= 3) || d.id === "Solutions Index" ? "bold" : "normal";
     })
     .text((d) => d.title);
 
-  wrapText(label, 105);
+  let labelsWrapped = false;
   nodeSel.append("title").text((d) => d.title);
-
-  const getNodeEl = (e) => e.sourceEvent?.target?.closest?.(".node");
-  const drag = d3.drag()
-    .on("start", (event, d) => {
-      if (!event.active) sim.alphaTarget(0.2).restart();
-      d.fx = d.x;
-      d.fy = d.y;
-      getNodeEl(event)?.classList.add("dragging");
-    })
-    .on("drag", (event, d) => {
-      d.fx = event.x;
-      d.fy = event.y;
-    })
-    .on("end", (event, d) => {
-      if (!event.active) sim.alphaTarget(0);
-      getNodeEl(event)?.classList.remove("dragging");
-    });
-
-  nodeSel.call(drag);
 
   const rootSet = new Set(roots);
   for (const n of nodes) {
@@ -487,8 +467,10 @@ async function main() {
     .alphaDecay(0.045)
     .on("tick", ticked);
 
+  nodeSel.call(createNodeDrag(sim));
+
   // Stop the simulation after 4 seconds to improve performance
-  setTimeout(() => sim.alphaDecay(0.99), 4000);
+  setTimeout(() => sim.alphaDecay(0.125), 4000);
   
   function ticked() {
     const getLineCoords = (d, isStart) => {
@@ -521,7 +503,7 @@ async function main() {
   function clearSelection() {
     selectedId = null;
     selectedNeighborhoodIds = null;
-    isFilteringBySolutionOrComponent = false;
+    isFilteringBySystemOrComponent = false;
     nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
     linkSel.classed("active", false).classed("dim", false);
     linkSel.attr("marker-end", "url(#arrow)");
@@ -574,15 +556,15 @@ async function main() {
       nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
       linkSel.classed("active", false).classed("dim", false);
 
-      // Handle filtering for solutions and components
-      const solution = solutionById.get(id);
-      if (solution && solution.addresses) {
-        selectedNeighborhoodIds = new Set(solution.addresses);
-        isFilteringBySolutionOrComponent = true;
-        zoomTo = true; // Will zoom out for solutions
+      // Handle filtering for systems and components
+      const system = systemById.get(id);
+      if (system && system.addresses) {
+        selectedNeighborhoodIds = new Set(system.addresses);
+        isFilteringBySystemOrComponent = true;
+        zoomTo = true; // Will zoom out for systems
       } else {
         selectedNeighborhoodIds = new Set();
-        isFilteringBySolutionOrComponent = true;
+        isFilteringBySystemOrComponent = true;
         zoomTo = false; // Don't zoom for components
       }
     }
@@ -643,8 +625,8 @@ async function main() {
         .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
     }
 
-    // Zoom out for solutions to show the whole graph
-    if (zoomTo && !isGraphNode && solutionById.has(id)) {
+    // Zoom out for systems to show the whole graph
+    if (zoomTo && !isGraphNode && systemById.has(id)) {
       const rect = graphPane.getBoundingClientRect();
       const k = 0.25;
       const tx = rect.width / 2;
@@ -668,7 +650,7 @@ async function main() {
     event.stopPropagation();
     const targetId = a.getAttribute("data-note-id");
     if (!targetId) return;
-    if (solutionById.has(targetId) || componentById.has(targetId)) {
+    if (systemById.has(targetId) || componentById.has(targetId)) {
       window.WorldviewView.navigate("solutions", targetId);
     } else {
       window.WorldviewView.navigate("problems", targetId);
@@ -732,12 +714,18 @@ async function main() {
 
   window.addEventListener("worldview:navigate", (event) => {
     if (event.detail.view !== "problems") return;
+    if (!labelsWrapped) {
+      wrapText(label, 105);
+      labelsWrapped = true;
+    }
     if (event.detail.id) selectNode(event.detail.id);
     else clearSelection();
   });
   const currentNavigation = window.WorldviewView.currentNavigation;
-  if (currentNavigation.view === "problems" && currentNavigation.id) {
-    selectNode(currentNavigation.id);
+  if (currentNavigation.view === "problems") {
+    wrapText(label, 105);
+    labelsWrapped = true;
+    if (currentNavigation.id) selectNode(currentNavigation.id);
   }
 
   window.addEventListener("resize", debounce(() => {
