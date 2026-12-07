@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from build_graph import (
+from build_graph_problems import (
     _extract_links,
     _extract_section_links,
     _parse_topic_markdown,

@@ -353,7 +353,7 @@ async function main() {
   function initEntityFilterUI() {
     if (!entityFilterEl || !entityFilterBodyEl) return;
     if (!entityTree?.length) {
-      entityFilterBodyEl.textContent = "No entities loaded (missing entityTree in data/graph.json). Re-run scripts/build_graph.py.";
+      entityFilterBodyEl.textContent = "No entities loaded (missing entityTree in data/graph.json). Re-run scripts/build_graph_problems.py.";
       return;
     }
     entityFilterBodyEl.innerHTML = "";

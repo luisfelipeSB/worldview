@@ -26,7 +26,7 @@ jobs:
           python-version: "3.11"
 
       - name: Build graph.json
-        run: python scripts/build_graph.py --notes-dir pages --out site/data/graph.json
+        run: python scripts/build_graph_problems.py
 
       - name: Build solutions_graph.json
         run: python scripts/build_graph_solutions.py

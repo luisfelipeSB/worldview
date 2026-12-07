@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from build_graph import _extract_section_links, _parse_topic_markdown, _section_bullets, build_graph, main
+from build_graph_problems import _extract_section_links, _parse_topic_markdown, _section_bullets, build_graph_problems, main
 
 
 class TopicMarkdownTests(unittest.TestCase):
@@ -65,7 +65,7 @@ class TopicMarkdownTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            graph = build_graph(notes_dir, ["Root"], entities_path)
+            graph = build_graph_problems(notes_dir, ["Root"], entities_path)
 
         node_by_id = {node["id"]: node for node in graph["nodes"]}
         self.assertEqual(graph["outbound"]["Root"], ["Child"])
@@ -152,7 +152,7 @@ class TopicMarkdownTests(unittest.TestCase):
             entities = root / "entities.md"
             entities.write_text("- Public\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "OPTIONGROUP 1 belongs to multiple"):
-                build_graph(notes, ["Root"], entities)
+                build_graph_problems(notes, ["Root"], entities)
 
     def test_problem_graph_keeps_problems_addressed_by_both_options(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -169,10 +169,10 @@ class TopicMarkdownTests(unittest.TestCase):
             )
             entities = root / "entities.md"
             entities.write_text("- Public\n", encoding="utf-8")
-            graph = build_graph(notes, ["Root"], entities)
+            graph = build_graph_problems(notes, ["Root"], entities)
             (notes / "Solutions Index.md").write_text("Duplicate", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Duplicate note id: Solutions Index"):
-                build_graph(notes, ["Root"], entities)
+                build_graph_problems(notes, ["Root"], entities)
         nodes = {node["id"]: node for node in graph["nodes"]}
         self.assertEqual(nodes["Root"]["addressingSystemIds"], ["System", "Z system"])
         self.assertEqual(nodes["Second"]["addressingSystemIds"], ["System"])
@@ -224,7 +224,7 @@ class TopicMarkdownTests(unittest.TestCase):
             entities_path = root / "entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
 
-            graph = build_graph(notes_dir, ["Second", "First"], entities_path)
+            graph = build_graph_problems(notes_dir, ["Second", "First"], entities_path)
 
         node = next(node for node in graph["nodes"] if node["id"] == "Shared")
         self.assertEqual(node["ancestorPath"], ["Second", "Shared"])
@@ -250,7 +250,7 @@ class TopicMarkdownTests(unittest.TestCase):
             entities_path = root / "entities.md"
             entities_path.write_text("- Public\n", encoding="utf-8")
 
-            graph = build_graph(notes_dir, ["Root"], entities_path)
+            graph = build_graph_problems(notes_dir, ["Root"], entities_path)
 
         self.assertEqual(graph["outbound"]["Root"], [title])
 
@@ -270,7 +270,7 @@ class TopicMarkdownTests(unittest.TestCase):
             with patch(
                 "sys.argv",
                 [
-                    "build_graph.py",
+                    "build_graph_problems.py",
                     "--notes-dir", str(notes_dir),
                     "--roots", str(roots_path),
                     "--entities", str(entities_path),

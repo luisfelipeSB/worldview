@@ -345,7 +345,7 @@ def _compute_colors(graph: dict[str, Any]) -> None:
         node["rootColor"] = colors.get(root, "#888888") if root in root_ids else "#888888"
 
 
-def build_graph(
+def build_graph_problems(
     notes_dir: Path,
     root_ids: list[str],
     entities_path: Path,
@@ -562,7 +562,7 @@ def main() -> int:
     roots_path = Path(args.roots)
     root_ids = _extract_links(roots_path.read_text(encoding="utf-8", errors="replace"))
 
-    graph = build_graph(
+    graph = build_graph_problems(
         Path(args.notes_dir),
         root_ids,
         Path(args.entities),
