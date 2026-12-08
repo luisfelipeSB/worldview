@@ -16,7 +16,7 @@ class SolutionGraphTests(unittest.TestCase):
         self.solutions_dir.mkdir(parents=True)
         self.assets_dir.mkdir(parents=True)
         (self.assets_dir / "core_it.svg").write_text("<svg/>", encoding="utf-8")
-        (self.assets_dir / "econ_economics.svg").write_text("<svg/>", encoding="utf-8")
+        (self.assets_dir / "econ_econ.svg").write_text("<svg/>", encoding="utf-8")
 
     def tearDown(self) -> None:
         self.temp_dir.cleanup()

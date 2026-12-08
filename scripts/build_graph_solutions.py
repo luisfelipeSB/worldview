@@ -17,10 +17,10 @@ from solution_layout import solution_layout
 
 ASSET_BY_SYSTEM = {
     "Core IT Systems": "core_it.svg",
-    "Social Media": "culture_social_media.svg",
-    "Civic Engagement Systems": "culture_civic_engagement.svg",
-    "Economic Systems": "econ_economics.svg",
-    "Education Systems": "edu_education.svg",
+    "Social Media": "cult_social_media.svg",
+    "Civic Engagement Systems": "cult_civic_engagement.svg",
+    "Economic Systems": "econ_econ.svg",
+    "Education Systems": "edu_edu.svg",
     "Healthcare Systems": "health_health.svg",
     "Legislative Systems": "gov_legislative.svg",
     "Executive Systems": "gov_executive.svg",

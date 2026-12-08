@@ -773,12 +773,12 @@ body {
 }
 
 .splash-start::before {
-  background: radial-gradient(circle, #1bc835 0%, #25eb8f 25%, transparent 65%);
+  background: radial-gradient(circle, #950CF7 0%, #407BFF 25%, transparent 65%);
   animation: splash-drift-one 9s ease-in-out infinite alternate;
 }
 
 .splash-start::after {
-  background: radial-gradient(circle, #0674d4 0%, #63f1b8 30%, transparent 65%);
+  background: radial-gradient(circle, #ff00a2 0%, #FFC100 30%, transparent 65%);
   animation: splash-drift-two 13s ease-in-out infinite alternate;
 }
 
@@ -800,7 +800,7 @@ body {
 
 .splash-start:hover,
 .splash-start:focus-visible {
-  background: #950cf7;
+  background: #92E3A9;
   color: white;
   border-color: rgba(255, 255, 255, .5);
 }
@@ -863,6 +863,10 @@ body {
 #forewordContent h1 {
   margin: 0 0 16px;
   font-size: clamp(2.8rem, 9vw, 5rem);
+}
+
+#forewordContent p {
+  font-size: 1.3rem;
 }
 
 #infoButton {

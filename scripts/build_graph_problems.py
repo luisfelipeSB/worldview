@@ -14,8 +14,8 @@ BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
 TOPIC_HEADING_RE = re.compile(r"^ {0,3}(#{2,3})\s+(.+?)\s*$")
 EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("entities.md"), Path("README.md")}
 COLOR_PALETTE = [
-    "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-    "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
+    "#407BFF", "#FFC100", "#92E3A9", "#C53F3F", "#9467BD",
+    "#8C564B", "#E377C2", "#7F7F7F", "#BCBD22", "#17BECF",
 ]
 SYSTEM_COLORS = {
     "#FF6B6B": "Red",
