@@ -674,8 +674,7 @@ async function main() {
   noteContentEl.addEventListener("click", handleWikilinkClick);
 
   svg.on("click", () => {
-    window.WorldviewView.clearHistory();
-    clearSelection();
+    window.WorldviewView.navigate("problems");
   });
 
   const searchItems = [
@@ -739,12 +738,7 @@ async function main() {
     if (event.detail.id) selectNode(event.detail.id);
     else clearSelection();
   });
-  const currentNavigation = window.WorldviewView.currentNavigation;
-  if (currentNavigation.view === "problems") {
-    wrapText(label, 105);
-    labelsWrapped = true;
-    if (currentNavigation.id) selectNode(currentNavigation.id);
-  }
+  window.WorldviewView.registerRecords(searchItems);
 
   window.addEventListener("resize", debounce(() => {
     ({ width, height } = setSvgSize());

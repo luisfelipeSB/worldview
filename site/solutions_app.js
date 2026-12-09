@@ -328,8 +328,7 @@ async function mainSolutions() {
 
   solutionSvg.on("click", (event) => {
     if (event.target === solutionSvg.node()) {
-      window.WorldviewView.clearHistory();
-      clearSelection();
+      window.WorldviewView.navigate("solutions");
     }
   });
 
