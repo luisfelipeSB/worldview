@@ -60,7 +60,7 @@ async function mainSolutions() {
     let content = record.content;
     let proposalList = "";
     if (record.proposals?.length) {
-      const index = content.lastIndexOf("- Proposals:\n");
+      const index = content.lastIndexOf("\nProposals:\n");
       if (index < 0) throw new Error(`Missing proposal list for ${record.id}`);
       proposalList = content.slice(index);
       content = content.slice(0, index);

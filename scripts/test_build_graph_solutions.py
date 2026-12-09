@@ -77,13 +77,13 @@ class SolutionGraphTests(unittest.TestCase):
             [(item["id"], item["title"], item["asset"]) for item in graph["systems"]],
             [
                 ("Core IT Systems", "Core IT Systems", "assets/core_it.svg"),
-                ("Economic Systems", "Economic Systems", "assets/econ_economics.svg"),
+                ("Economic Systems", "Economic Systems", "assets/econ_econ.svg"),
             ],
         )
         self.assertEqual(len(graph["proposals"]), 2)
         self.assertEqual(
             graph["systems"][0]["content"],
-            "- Description: Shared technology\n- Proposals:\n\t- Establish [[{grid platform}]]",
+            "- Description: Shared technology\n\nProposals:\n\n- Establish [[{grid platform}]]",
         )
         self.assertEqual(
             {proposal["id"]: proposal["addresses"] for proposal in graph["proposals"]},

@@ -11,6 +11,7 @@ from typing import Any
 
 LINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
 BULLET_RE = re.compile(r"^([ \t]*)[-*+]\s+(.*?)\s*$")
+PLAIN_LINE_RE = re.compile(r"^([ \t]*)(\S.*?)\s*$")
 TOPIC_HEADING_RE = re.compile(r"^ {0,3}(#{2,3})\s+(.+?)\s*$")
 EXCLUDED_NOTE_FILES = {Path("contents.md"), Path("entities.md"), Path("README.md")}
 COLOR_PALETTE = [
@@ -118,7 +119,7 @@ def _parse_topic_markdown(
                         fence = None
                     kept.append(line)
                     continue
-                attribute = re.match(r"^ {0,3}[-*+]\s+OPTIONGROUP\s*:\s*(.*?)\s*$", line)
+                attribute = re.match(r"^ {0,3}(?:[-*+]\s+)?OPTIONGROUP\s*:\s*(.*?)\s*$", line)
                 if fence is None and attribute:
                     if option_group is not None or not attribute.group(1):
                         raise ValueError(f"Invalid OPTIONGROUP in {title} ({source})")
@@ -149,18 +150,18 @@ def _parse_topic_markdown(
                         if group := proposal.get("optionGroup"):
                             groups.setdefault(group, []).append(proposal["id"])
                 listed_groups = set()
-                lines = ["- Proposals:"]
+                lines = ["\nProposals:\n"]
                 for proposal in proposals:
                     group = proposal.get("optionGroup") if group_options else None
                     if not group:
-                        lines.append(f"\t- Establish [[{proposal['id']}]]")
+                        lines.append(f"- Establish [[{proposal['id']}]]")
                     elif group not in listed_groups:
                         listed_groups.add(group)
-                        lines.append("\t- Either,")
+                        lines.append("- Either,")
                         for index, proposal_id in enumerate(groups[group]):
                             selected = " (selected)" if index == 0 else ""
                             suffix = ", or" if index < len(groups[group]) - 1 else ""
-                            lines.append(f"\t\t- [[{proposal_id}]]{selected}{suffix}")
+                            lines.append(f"\t- [[{proposal_id}]]{selected}{suffix}")
                 section = "\n".join(lines)
                 system["content"] = "\n".join(filter(None, (system["content"], section)))
 
@@ -225,10 +226,11 @@ def _expand_entities_with_ancestors(
 def _section_lines(markdown: str, section_name: str) -> list[str]:
     lines = markdown.splitlines()
     for index, line in enumerate(lines):
-        section = BULLET_RE.match(line)
+        section = BULLET_RE.match(line) or PLAIN_LINE_RE.match(line)
         if not section or not section.group(2).strip().startswith(section_name):
             continue
 
+        plain = not BULLET_RE.match(line)  # header without a bullet; its bullets are not indented
         base_indent = len(section.group(1).expandtabs())
         section_lines = [section.group(2)]
         for child in lines[index + 1:]:
@@ -240,7 +242,7 @@ def _section_lines(markdown: str, section_name: str) -> list[str]:
                 if bullet
                 else len(child) - len(child.lstrip())
             )
-            if indent <= base_indent:
+            if indent <= base_indent and not (plain and bullet):
                 break
             section_lines.append(child)
         return section_lines

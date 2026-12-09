@@ -18,6 +18,11 @@ class TopicMarkdownTests(unittest.TestCase):
                          [(8, "First [[One]]"), (16, "Nested [[Three]]")])
         self.assertEqual(_extract_section_links(markdown, "Missing:"), [])
 
+    def test_section_parsing_accepts_plain_headers_with_blank_lines(self) -> None:
+        markdown = "Details:\n- Uses [[A]].\n  - Nested [[B]]\nAddresses:\n- [[C]]\n\nFitness:\n- [[D]]\n"
+        self.assertEqual(_extract_section_links(markdown, "Details:"), ["A", "B"])
+        self.assertEqual(_extract_section_links(markdown, "Addresses"), ["C"])
+
     def test_build_graph_infers_record_types_and_keeps_cycles(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -79,7 +84,7 @@ class TopicMarkdownTests(unittest.TestCase):
         self.assertEqual(graph["systems"][0]["components"], ["{pilot component}"])
         self.assertEqual(
             graph["systems"][0]["content"],
-            "- Description: Pilot\n- Proposals:\n\t- Establish [[{pilot component}]]",
+            "- Description: Pilot\n\nProposals:\n\n- Establish [[{pilot component}]]",
         )
         self.assertEqual(node_by_id["Child"]["addressingSystemIds"], ["Pilot"])
         self.assertEqual(graph["components"][0]["links"], ["Child", "Root", "Child"])
@@ -98,10 +103,10 @@ class TopicMarkdownTests(unittest.TestCase):
         records = _parse_topic_markdown(markdown, Path("solutions.md"), "solutions")
         self.assertEqual(
             records[0]["content"],
-            "- Description: First\n- Proposals:\n\t- Establish [[{first}]]\n\t- Establish [[{second}]]",
+            "- Description: First\n\nProposals:\n\n- Establish [[{first}]]\n- Establish [[{second}]]",
         )
         self.assertEqual(records[3]["content"], "")
-        self.assertEqual(records[4]["content"], "- Proposals:\n\t- Establish [[{third}]]")
+        self.assertEqual(records[4]["content"], "\nProposals:\n\n- Establish [[{third}]]")
 
     def test_option_groups_are_removed_from_problem_view_content(self) -> None:
         markdown = """## System
@@ -124,15 +129,15 @@ class TopicMarkdownTests(unittest.TestCase):
         records = _parse_topic_markdown(markdown, Path("solutions.md"), "solutions")
         self.assertNotIn("OPTIONGROUP", records[1]["content"])
         self.assertIn(
-            "\t- Establish [[{first}]]\n\t- Establish [[{ordinary}]]\n\t- Establish [[{third}]]\n\t- Establish [[{second}]]\n\t- Establish [[{fourth}]]",
+            "- Establish [[{first}]]\n- Establish [[{ordinary}]]\n- Establish [[{third}]]\n- Establish [[{second}]]\n- Establish [[{fourth}]]",
             records[0]["content"],
         )
         grouped = _parse_topic_markdown(markdown, Path("solutions.md"), "solutions", group_options=True)
         self.assertIn(
-            "\t- Either,\n\t\t- [[{first}]] (selected), or\n\t\t- [[{second}]]\n\t- Establish [[{ordinary}]]",
+            "- Either,\n\t- [[{first}]] (selected), or\n\t- [[{second}]]\n- Establish [[{ordinary}]]",
             grouped[0]["content"],
         )
-        self.assertIn("\t\t- [[{third}]] (selected), or\n\t\t- [[{fourth}]]", grouped[0]["content"])
+        self.assertIn("\t- [[{third}]] (selected), or\n\t- [[{fourth}]]", grouped[0]["content"])
 
     def test_option_group_attribute_must_be_nonempty_and_unique(self) -> None:
         for attributes in ("- OPTIONGROUP:\n", "- OPTIONGROUP: 1\n- OPTIONGROUP: 2\n"):
