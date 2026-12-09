@@ -64,6 +64,11 @@ viewToggle.addEventListener("click", () => {
 
 backButton.addEventListener("click", () => navigateHistory(-1));
 forwardButton.addEventListener("click", () => navigateHistory(1));
+document.getElementById("sidePaneClose").addEventListener("click", () => {
+  clearNavigationHistory();
+  navigateToView(appElement.dataset.view);
+  viewToggle.focus();
+});
 
 window.WorldviewView = Object.freeze({
   navigate: navigateToView,

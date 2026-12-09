@@ -47,26 +47,36 @@ function initThemeToggle() {
   }
 }
 
-function getSidePaneWidthLimits() {
+const mobilePaneLayout = window.matchMedia("(orientation: portrait) and (max-height: 900px)");
+
+function getSidePaneSizeLimits() {
+  if (mobilePaneLayout.matches) {
+    return {
+      min: Math.min(200, window.innerHeight / 2),
+      max: window.innerHeight * 0.85,
+    };
+  }
   return {
     min: Math.min(260, window.innerWidth / 2),
     max: window.innerWidth * 0.75,
   };
 }
 
-function updateSidePaneResizerAria(width = sidePaneEl.getBoundingClientRect().width) {
-  const { min, max } = getSidePaneWidthLimits();
-  const value = Math.round(Math.max(min, Math.min(max, width)));
+function updateSidePaneResizerAria(size) {
+  const { min, max } = getSidePaneSizeLimits();
+  const rect = sidePaneEl.getBoundingClientRect();
+  const value = Math.round(Math.max(min, Math.min(max, size ?? (mobilePaneLayout.matches ? rect.height : rect.width))));
+  sidePaneResizerEl.setAttribute("aria-orientation", mobilePaneLayout.matches ? "horizontal" : "vertical");
   sidePaneResizerEl.setAttribute("aria-valuemin", String(Math.round(min)));
   sidePaneResizerEl.setAttribute("aria-valuemax", String(Math.round(max)));
   sidePaneResizerEl.setAttribute("aria-valuenow", String(value));
 }
 
-function setSidePaneWidth(width) {
-  const { min, max } = getSidePaneWidthLimits();
-  const clampedWidth = Math.round(Math.max(min, Math.min(max, width)));
-  sidePaneEl.style.setProperty("--side-pane-width", `${clampedWidth}px`);
-  updateSidePaneResizerAria(clampedWidth);
+function setSidePaneSize(size) {
+  const { min, max } = getSidePaneSizeLimits();
+  const clampedSize = Math.round(Math.max(min, Math.min(max, size)));
+  sidePaneEl.style.setProperty(mobilePaneLayout.matches ? "--side-pane-height" : "--side-pane-width", `${clampedSize}px`);
+  updateSidePaneResizerAria(clampedSize);
 }
 
 function initSidePaneResizer() {
@@ -87,30 +97,33 @@ function initSidePaneResizer() {
     sidePaneResizerEl.setPointerCapture(event.pointerId);
     appEl.classList.add("resizing-pane");
     sidePaneResizerEl.classList.add("resizing");
-    setSidePaneWidth(event.clientX);
+    setSidePaneSize(mobilePaneLayout.matches ? window.innerHeight - event.clientY : event.clientX);
     event.preventDefault();
   });
 
   sidePaneResizerEl.addEventListener("pointermove", (event) => {
-    if (event.pointerId === activePointerId) setSidePaneWidth(event.clientX);
+    if (event.pointerId === activePointerId) {
+      setSidePaneSize(mobilePaneLayout.matches ? window.innerHeight - event.clientY : event.clientX);
+    }
   });
   sidePaneResizerEl.addEventListener("pointerup", stopResizing);
   sidePaneResizerEl.addEventListener("pointercancel", stopResizing);
   sidePaneResizerEl.addEventListener("lostpointercapture", stopResizing);
 
   sidePaneResizerEl.addEventListener("keydown", (event) => {
-    const currentWidth = sidePaneEl.getBoundingClientRect().width;
+    const rect = sidePaneEl.getBoundingClientRect();
+    const currentSize = mobilePaneLayout.matches ? rect.height : rect.width;
     const step = event.shiftKey ? 40 : 10;
-    const nextWidth = {
-      ArrowLeft: currentWidth - step,
-      ArrowRight: currentWidth + step,
-      Home: getSidePaneWidthLimits().min,
-      End: getSidePaneWidthLimits().max,
+    const nextSize = {
+      [mobilePaneLayout.matches ? "ArrowDown" : "ArrowLeft"]: currentSize - step,
+      [mobilePaneLayout.matches ? "ArrowUp" : "ArrowRight"]: currentSize + step,
+      Home: getSidePaneSizeLimits().min,
+      End: getSidePaneSizeLimits().max,
     }[event.key];
 
-    if (nextWidth === undefined) return;
+    if (nextSize === undefined) return;
     event.preventDefault();
-    setSidePaneWidth(nextWidth);
+    setSidePaneSize(nextSize);
   });
 }
 
@@ -665,7 +678,12 @@ async function main() {
     clearSelection();
   });
 
-  const fuse = new Fuse(nodes, {
+  const searchItems = [
+    ...nodes.map(({ id, title }) => ({ id, title, view: "problems", type: "Problem" })),
+    ...systems.map(({ id, title }) => ({ id, title, view: "solutions", type: "System" })),
+    ...components.map(({ id, title }) => ({ id, title, view: "solutions", type: "Proposal" })),
+  ];
+  const fuse = new Fuse(searchItems, {
     keys: ["title"],
     includeScore: true,
     threshold: 0.38,
@@ -679,11 +697,11 @@ async function main() {
       const btn = document.createElement("button");
       btn.className = "searchResult";
       btn.type = "button";
-      btn.textContent = r.item.title;
+      btn.textContent = `${r.item.title} (${r.item.type})`;
       btn.addEventListener("click", () => {
         searchResultsEl.innerHTML = "";
         updateClearButton();
-        window.WorldviewView.navigate("problems", r.item.id);
+        window.WorldviewView.navigate(r.item.view, r.item.id);
       });
       searchResultsEl.appendChild(btn);
     });

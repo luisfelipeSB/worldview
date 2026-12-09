@@ -44,6 +44,12 @@
       <div id="sidePane">
         <div id="sidePaneHeader">
           <div id="noteTitle">Select a node</div>
+          <button id="sidePaneClose" type="button" aria-label="Close note pane" title="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
         <div id="parentReferences"></div>
         <div id="noteContent"></div>
@@ -80,7 +86,7 @@
         <div id="toolbar">
           <div id="search">
             <div class="search-container">
-              <input id="searchInput" type="text" placeholder="Search problems or solutions..." />
+              <input id="searchInput" type="text" placeholder="Search problems, systems, or proposals..." />
               <button id="clearSearch" class="clear-button" aria-label="Clear search">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
