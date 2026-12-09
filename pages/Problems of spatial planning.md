@@ -1,2 +1,0 @@
-- [[Low efficacy of regional planning]]
-- [[Low efficacy of urban planning]]

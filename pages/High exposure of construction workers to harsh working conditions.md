@@ -1,5 +1,0 @@
-- Affected entities:
-	- Construction Workers
-- Influences:
-	- [[High rate of occupational injury among construction workers]]
-	- [[High rate of chronic conditions among construction workers]]

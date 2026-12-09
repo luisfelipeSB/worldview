@@ -1,5 +1,0 @@
-- Affected entities:
-	- Learners
-- Influences:
-	- [[Low relevance of curricula in authentic contexts]]
-	- [[High degree of imbalance between rote and meaningful learning and teaching methods]]

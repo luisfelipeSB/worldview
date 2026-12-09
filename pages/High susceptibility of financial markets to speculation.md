@@ -1,4 +1,0 @@
-- Affected entities:
-	- Financial Market Participants
-- Influences:
-	- [[Low degree of alignment between financial asset prices and their fundamental value]]

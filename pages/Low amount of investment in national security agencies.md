@@ -1,8 +1,0 @@
-- Affected entities:
-	- Armed Forces
-	- Intelligence Agencies
-	- Border Control Agencies
-- Influences:
-	- [[Low efficacy of intelligence cycle management]]
-	- [[Low efficacy of an incident command system]]
-	- [[Low degree of combat readiness]]

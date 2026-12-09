@@ -1,7 +1,0 @@
-- [[High cost of social assistance benefits]]
-- [[Low accessibility to social assistance programs]]
-- [[High complexity of social assistance enrollment processes]]
-- [[Low portability of social assistance benefits across regions]]
-- [[High administrative complexity of social assistance programs]]
-- [[Low efficacy of social assistance program targeting]]
-- [[High degree of stigmatization of social assistance beneficiaries]]

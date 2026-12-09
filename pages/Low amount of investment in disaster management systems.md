@@ -1,5 +1,0 @@
-- Affected entities:
-	- Administrative Agencies
-- Influences:
-	- [[Low availability of disaster management infrastructures]]
-	-

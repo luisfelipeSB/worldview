@@ -1,8 +1,0 @@
-- Affected entities:
-	- All Entities
-- Influences:
-	- [[Low efficacy of a continuity of governance strategy]]
-	- [[Low efficacy of national disaster recovery strategy]]
-	- [[Low efficacy of interagency coordination protocols during disasters]]
-	- [[Low degree of community readiness for disasters]]
-	- [[High response time of first responders]]

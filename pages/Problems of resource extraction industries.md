@@ -1,6 +1,0 @@
-- [[Low amount of some raw materials]]
-- [[Low amount of extraction industry workers]]
-- [[High cost of resource extraction infrastructures]]
-- [[Low efficacy of environmental remediation systems]]
-- [[High degree of legal ambiguity of resource ownership and usage rights]]
-- [[High degree of reliance on critically depleting natural resources]]

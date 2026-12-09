@@ -1,7 +1,0 @@
-- Affected entities:
-	- Citizens
-	- Private Enterprises
-	- Financial Institutions
-	- Financial Market Participants
-- Influences:
-	- [[Low economic power]]

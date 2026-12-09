@@ -1,5 +1,0 @@
-- Affected entities:
-	- Students in Primary/Secondary Education
-- Influences:
-	- [[Low accuracy of market participant understanding of market dynamics]]
-	- [[Low accuracy of market participant understanding of financial instruments]]

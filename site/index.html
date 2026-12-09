@@ -9,9 +9,36 @@
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script>
+      try {
+        if (localStorage.getItem("worldview-splash-seen") !== "true") {
+          document.documentElement.classList.add("splash-open");
+        }
+      } catch {}
+    </script>
   </head>
   <body>
-    <div id="app">
+    <div id="splash" role="dialog" aria-modal="true" aria-label="Welcome to Worldview">
+      <button id="splashClose" class="splash-close" type="button" aria-label="Close" title="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <button id="splashThemeToggle" class="theme-button splash-theme" type="button" aria-pressed="false">Dark mode</button>
+      <div id="splashIntro" class="splash-screen">
+        <h1>Worldview</h1>
+        <p>Let's rethink society together. Where should we begin?</p>
+        <div class="splash-actions">
+          <a id="forewordLink" href="#foreword">Foreword</a>
+          <button id="startButton" class="splash-start" type="button"><span class="splash-noise" aria-hidden="true"></span><span>Start exploring</span></button>
+        </div>
+      </div>
+      <div id="splashForeword" class="splash-screen" hidden>
+        <article id="forewordContent"></article>
+      </div>
+    </div>
+    <div id="app" data-view="solutions">
       <div id="sidePane">
         <div id="sidePaneHeader">
           <div id="noteTitle">Select a node</div>
@@ -30,30 +57,64 @@
             </svg>
           </button>
         </div>
+        <div
+          id="sidePaneResizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-controls="sidePane"
+          aria-label="Resize note pane"
+          aria-valuemin="160"
+          aria-valuemax="960"
+          aria-valuenow="420"
+          tabindex="0"
+          title="Drag to resize the note pane"
+        ></div>
       </div>
       <div id="graphPane">
         <details id="entityFilter">
           <summary>Entities</summary>
           <div id="entityFilterBody"></div>
         </details>
-        <div id="search">
-          <div class="search-container">
-            <input id="searchInput" type="text" placeholder="Search problems or solutions..." />
-            <button id="clearSearch" class="clear-button" aria-label="Clear search">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
+        <div id="toolbar">
+          <div id="search">
+            <div class="search-container">
+              <input id="searchInput" type="text" placeholder="Search problems or solutions..." />
+              <button id="clearSearch" class="clear-button" aria-label="Clear search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <div id="searchResults"></div>
+            </div>
           </div>
-          <div id="searchResults"></div>
+          <button id="viewToggle" class="view-button" type="button">
+            Problem view
+          </button>
+          <button id="themeToggle" class="theme-button" type="button" aria-pressed="false">
+            Dark mode
+          </button>
+          <button id="infoButton" class="theme-button" type="button" aria-label="About Worldview" title="About Worldview">ℹ️</button>
         </div>
         <svg id="graph"></svg>
+        <svg id="solutionGraph"></svg>
+        <div id="solutionLegend" role="group" aria-label="Solution relationship types">
+          <div>
+            <svg viewBox="0 0 34 10" aria-hidden="true">
+              <line class="uses" x1="0" y1="5" x2="34" y2="5"></line>
+            </svg>
+            <span>Uses</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <script src="utils.js"></script>
     <script src="graph_layout.js"></script>
+    <script src="graph_layout_solutions.js"></script>
+    <script src="view_controller.js"></script>
     <script src="app.js"></script>
+    <script src="splash.js"></script>
+    <script src="solutions_app.js"></script>
   </body>
 </html>

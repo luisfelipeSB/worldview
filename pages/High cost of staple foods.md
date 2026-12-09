@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[Low degree of food security]]
-	- [[High degree of malnutrition]]

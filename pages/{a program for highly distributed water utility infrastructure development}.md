@@ -1,3 +1,0 @@
-- The government invests in the development of, and incentivizes citizens to install water water collection, purification, storage, and treatment equipment on a per-household or per-building basis, encouraging systematic water independence.
-- The government invests in the development of, and installs water utility nodes in public spaces, to further weave water collection, purification, storage, and treatment infrastructures into the fabric of cities. Integrates directly with public water fountains.
-- Integrates with [[{a program for highly distributed waste management infrastructure development}]] to supply waste management utility nodes with water.

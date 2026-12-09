@@ -1,6 +1,0 @@
-- [[Low transparency and traceability across pharmaceutical supply chains]]
-- [[High rate of pharmaceutical supply chain disruptions]]
-- [[Low degree of incentive for drug development in alignment for societal needs]]
-- [[Low transparency of clinical trial data and research outcomes]]
-- [[High cost and long timelines of drug research and development]]
-- [[High risk of patient dependency on pain management medications]]

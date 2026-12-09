@@ -1,6 +1,0 @@
-- Affected entities:
-	- Producers
-	- Supply Chains
-- Influences:
-	- [[Low efficacy of supply chain resilience planning]]
-	- [[Low efficacy of supply chain performance planning]]

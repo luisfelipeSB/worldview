@@ -1,4 +1,0 @@
-- Affected entities:
-	- Online Communities
-- Influences:
-	- [[Low public trust in law enforcement institutions]]

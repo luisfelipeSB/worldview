@@ -1,6 +1,0 @@
-- [[Low accessibility to broadband Internet in remote communities (the digital divide)]]
-- [[High complexity of Internet infrastructures]]
-- [[High cost of Internet infrastructure maintenance and operation]]
-- [[Low cooperation between Internet Service Providers]]
-- [[Low degree of net neutrality]]
-- [[The occurrence of state-mandated Internet censorship or outages]]

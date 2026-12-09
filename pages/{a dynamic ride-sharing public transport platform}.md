@@ -1,9 +1,0 @@
-- The government purchases a fleet of autonomous self-driving cars to serve as the primary transport fleet within urban areas.
-- Integrates with [[{an open decentralized digital platform for public legislation}]] to determine the transport service pricing strategy.
-- Transport shuttles come in various sizes to support various passenger capacities.
-- Transport shuttles come in various comfort and priority levels to provide quality of service.
-- Transport shuttles communicate with each other and [[{a smart road network}]] to optimize routing decisions and provide quality of service, especially for emergency, freight, and courier service transport vehicles.
-- Transport shuttles come with signaling mechanisms for pedestrians and micromobility users, unburdening the government from manually installing traffic lights at pedestrian crossings.
-- Integrates with [[{a program for highly distributed electrical utility infrastructure development}]] to direct transport shuttles to charging stations when needed.
-- Integrates with [[{a spatial planning platform}]] to preemptively distribute transport shuttles over urban areas in order to dynamically meet demand.
-- Transport shuttles can be hailed easily through smart devices.

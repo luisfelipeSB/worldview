@@ -1,8 +1,0 @@
-- Contexts:
-	- Nations with legacy education institutions
-- Affected entities:
-	- Students in Primary/Secondary Education
-	- Students in Tertiary Education
-	- Educators
-- Influences:
-	- [[High rate of attrition between secondary and tertiary education]]

@@ -1,3 +1,0 @@
-- Affected entities:
-	- Administrative Agencies
-- Influences:

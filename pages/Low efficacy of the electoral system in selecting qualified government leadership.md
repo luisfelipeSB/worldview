@@ -1,7 +1,0 @@
-- Affected entities:
-	- The Legislative
-	- The Executive
-- Influences:
-	- [[Low degree of subject-matter expertise among legislators]]
-	- [[Low degree of subject-matter expertise among executive officials]]
-	- [[Low efficacy of translation of policies into actionable executive actions]]

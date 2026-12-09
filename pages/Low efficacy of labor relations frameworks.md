@@ -1,9 +1,0 @@
-- Affected entities:
-	- The Working Class
-	- Private Enterprises
-- Influences:
-	- [[High degree of difficulty in unionization]]
-	- [[Low degree of union density]]
-	- [[Low degree of difficulty in union busting]]
-	- [[Low degree of worker bargaining power]]
-	- [[High rate of labor disputes in unionized industries]]

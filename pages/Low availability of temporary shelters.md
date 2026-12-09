@@ -1,6 +1,0 @@
-- Affected entities:
-	- The Homeless
-	- Refugees
-- Influences:
-	- [[High rate of informal settlements]]
-	- [[High rate of homelessness]]

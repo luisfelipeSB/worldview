@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-	- Local Fauna
-- Influences:
-	- [[Low efficacy of mitigation systems for negative externalities of cars]]

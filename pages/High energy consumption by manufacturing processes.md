@@ -1,4 +1,0 @@
-- Affected entities:
-	- Manufacturing Companies
-- Influences:
-	- [[High cost of electricity for end consumers]]

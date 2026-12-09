@@ -1,6 +1,0 @@
-- Affected entities:
-	- The Executive
-- Influences:
-	- [[Low efficacy of resource allocation as a function of policy goals]]
-	- [[Low adoption of feedback mechanisms in executive action monitoring]]
-	- [[Low agility of executive response to emerging crises and societal needs]]

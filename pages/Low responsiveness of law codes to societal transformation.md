@@ -1,4 +1,0 @@
-- Affected entities:
-	- Any Entity
-- Influences:
-	- [[High rate of inadequate or obsolete laws]]

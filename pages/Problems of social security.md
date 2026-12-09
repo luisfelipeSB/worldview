@@ -1,7 +1,0 @@
-- [[High cost of social security benefits]]
-- [[Low coverage of social security systems]]
-- [[Low quality and flexibility of social security benefits]]
-- [[High complexity of social security enrollment processes]]
-- [[Low portability of social security benefits across regions]]
-- [[High administrative complexity of social security systems]]
-- [[Low sustainability of social security financing mechanisms]]

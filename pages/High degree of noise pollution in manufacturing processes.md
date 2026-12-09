@@ -1,6 +1,0 @@
-- Affected entities:
-	- Urban Populations
-	- Rural Populations
-	- Ecosystems
-- Influences:
-	- [[High environmental impact of manufacturing]]

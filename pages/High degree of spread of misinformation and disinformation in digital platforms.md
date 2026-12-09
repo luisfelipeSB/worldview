@@ -1,4 +1,0 @@
-- Affected entities:
-	- Online Communities
-- Influences:
-	- [[High degree of political polarization]]

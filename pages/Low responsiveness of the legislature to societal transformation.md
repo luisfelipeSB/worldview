@@ -1,4 +1,0 @@
-- Affected entities:
-	- Any Entity
-- Influences:
-	- [[Low responsiveness of law codes to societal transformation]]

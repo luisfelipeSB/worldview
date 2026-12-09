@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-	- Police
-- Influences:
-	- [[High rate of police misconduct]]

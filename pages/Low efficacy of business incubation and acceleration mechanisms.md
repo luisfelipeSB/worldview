@@ -1,5 +1,0 @@
-- Affected entities:
-	- Entrepreneurs
-	- Small-Medium Scale Private Enterprises
-- Influences:
-	- [[High rate of new business failure]]

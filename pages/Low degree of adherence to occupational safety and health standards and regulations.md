@@ -1,7 +1,0 @@
-- Affected entities:
-	- Workers
-- Influences:
-	- [[High rate of occupational injury among first responders]]
-	- [[High rate of occupational injury among construction workers]]
-	- [[High rate of occupational injury among miners]]
-	- [[High rate of occupational injury among loggers]]

@@ -1,3 +1,0 @@
-- Affected entities:
-	- Adult Learners
-	- The Unemployed

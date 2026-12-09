@@ -1,6 +1,0 @@
-- Affected entities:
-	- The Executive
-- Influences:
-	- [[The occurrence of overlapping responsibilities in executive bodies]]
-	- [[Low efficacy of interagency cooperation mechanisms]]
-	- [[Low flexibility in the structural organization of executive bodies]]

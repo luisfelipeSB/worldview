@@ -1,4 +1,0 @@
-- Affected entities:
-	- Waste Management Companies
-- Influences:
-	- [[Low degree of economic circularity]]

@@ -1,5 +1,0 @@
-- Affected entities:
-	- Urban Populations
-	- Road Networks
-- Influences:
-	- [[High rate of traffic collisions in transport networks]]

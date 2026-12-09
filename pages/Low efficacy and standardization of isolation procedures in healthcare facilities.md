@@ -1,6 +1,0 @@
-- Affected entities:
-	- Healthcare Workers
-	- General Public
-- Influences:
-	- [[High rate of contamination]]
-	- [[High rate of hospital-acquired infections]]

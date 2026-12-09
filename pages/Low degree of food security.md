@@ -1,3 +1,0 @@
-- Affected entities:
-	- The Lower Class
-	- Socially Vulnerable Groups

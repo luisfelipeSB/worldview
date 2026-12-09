@@ -1,21 +1,121 @@
 const GRAPH_URL = "data/graph.json";
+const THEME_STORAGE_KEY = "worldview-theme";
 
 const svg = d3.select("#graph");
 const appEl = document.getElementById("app");
 const graphPane = document.getElementById("graphPane");
+const sidePaneEl = document.getElementById("sidePane");
+const sidePaneResizerEl = document.getElementById("sidePaneResizer");
 
 const noteTitleEl = document.getElementById("noteTitle");
 const noteContentEl = document.getElementById("noteContent");
 const parentReferencesEl = document.getElementById("parentReferences");
-const navigationControlsEl = document.getElementById("navigationControls");
-const backButtonEl = document.getElementById("backButton");
-const forwardButtonEl = document.getElementById("forwardButton");
 
 const entityFilterEl = document.getElementById("entityFilter");
 const entityFilterBodyEl = document.getElementById("entityFilterBody");
 
 const searchInput = document.getElementById("searchInput");
 const searchResultsEl = document.getElementById("searchResults");
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = theme;
+  for (const el of document.querySelectorAll("#themeToggle, #splashThemeToggle")) {
+    el.textContent = isDark ? "☀️" : "🌙";
+    el.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+    el.setAttribute("aria-pressed", String(isDark));
+  }
+}
+
+function initThemeToggle() {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  const initialTheme =
+    savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+
+  applyTheme(initialTheme);
+
+  for (const el of document.querySelectorAll("#themeToggle, #splashThemeToggle")) {
+    el.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    });
+  }
+}
+
+function getSidePaneWidthLimits() {
+  return {
+    min: Math.min(260, window.innerWidth / 2),
+    max: window.innerWidth * 0.75,
+  };
+}
+
+function updateSidePaneResizerAria(width = sidePaneEl.getBoundingClientRect().width) {
+  const { min, max } = getSidePaneWidthLimits();
+  const value = Math.round(Math.max(min, Math.min(max, width)));
+  sidePaneResizerEl.setAttribute("aria-valuemin", String(Math.round(min)));
+  sidePaneResizerEl.setAttribute("aria-valuemax", String(Math.round(max)));
+  sidePaneResizerEl.setAttribute("aria-valuenow", String(value));
+}
+
+function setSidePaneWidth(width) {
+  const { min, max } = getSidePaneWidthLimits();
+  const clampedWidth = Math.round(Math.max(min, Math.min(max, width)));
+  sidePaneEl.style.setProperty("--side-pane-width", `${clampedWidth}px`);
+  updateSidePaneResizerAria(clampedWidth);
+}
+
+function initSidePaneResizer() {
+  let activePointerId = null;
+  updateSidePaneResizerAria();
+  window.addEventListener("resize", () => updateSidePaneResizerAria());
+
+  const stopResizing = (event) => {
+    if (event.pointerId !== activePointerId) return;
+    activePointerId = null;
+    appEl.classList.remove("resizing-pane");
+    sidePaneResizerEl.classList.remove("resizing");
+  };
+
+  sidePaneResizerEl.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    activePointerId = event.pointerId;
+    sidePaneResizerEl.setPointerCapture(event.pointerId);
+    appEl.classList.add("resizing-pane");
+    sidePaneResizerEl.classList.add("resizing");
+    setSidePaneWidth(event.clientX);
+    event.preventDefault();
+  });
+
+  sidePaneResizerEl.addEventListener("pointermove", (event) => {
+    if (event.pointerId === activePointerId) setSidePaneWidth(event.clientX);
+  });
+  sidePaneResizerEl.addEventListener("pointerup", stopResizing);
+  sidePaneResizerEl.addEventListener("pointercancel", stopResizing);
+  sidePaneResizerEl.addEventListener("lostpointercapture", stopResizing);
+
+  sidePaneResizerEl.addEventListener("keydown", (event) => {
+    const currentWidth = sidePaneEl.getBoundingClientRect().width;
+    const step = event.shiftKey ? 40 : 10;
+    const nextWidth = {
+      ArrowLeft: currentWidth - step,
+      ArrowRight: currentWidth + step,
+      Home: getSidePaneWidthLimits().min,
+      End: getSidePaneWidthLimits().max,
+    }[event.key];
+
+    if (nextWidth === undefined) return;
+    event.preventDefault();
+    setSidePaneWidth(nextWidth);
+  });
+}
+
+initThemeToggle();
+initSidePaneResizer();
 
 async function main() {
   const res = await fetch(GRAPH_URL, { cache: "no-store" });
@@ -25,7 +125,7 @@ async function main() {
   const nodes = graph.nodes.map((n) => ({ ...n }));
   const links = graph.links.map((l) => ({ ...l }));
   const roots = graph.roots || [];
-  const solutions = graph.solutions || [];
+  const systems = graph.systems || [];
   const components = graph.components || [];
 
   const entityTree = graph.entityTree || [];
@@ -34,11 +134,11 @@ async function main() {
   const outbound = graph.outbound || {};
 
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
-  const solutionById = new Map(solutions.map((s) => [s.id, s]));
+  const systemById = new Map(systems.map((s) => [s.id, s]));
   const componentById = new Map(components.map((c) => [c.id, c]));
 
-  // Map for looking up any node/solution/component by ID
-  const allById = new Map([...nodeById, ...solutionById, ...componentById]);
+  // Map for looking up any node/system/component by ID
+  const allById = new Map([...nodeById, ...systemById, ...componentById]);
 
   function setSvgSize() {
     const rect = graphPane.getBoundingClientRect();
@@ -53,8 +153,8 @@ async function main() {
   for (const n of nodes) {
     n.x = n.tx;
     n.y = n.ty;
-    // Pin README node to the center
-    if (n.id === "README") {
+    // Pin the solutions index to the center
+    if (n.id === "Solutions Index") {
       n.fx = n.tx;
       n.fy = n.ty;
     }
@@ -122,7 +222,7 @@ async function main() {
   const childrenByEntity = new Map();
 
   let selectedNeighborhoodIds = null;
-  let isFilteringBySolutionOrComponent = false;
+  let isFilteringBySystemOrComponent = false;
 
   function nodeMatchesSelectedEntities(nodeId) {
     const set = affectedEntitiesById.get(nodeId);
@@ -134,11 +234,11 @@ async function main() {
   }
 
   function updateFilterEffects() {
-    // Handle solution/component filtering
-    if (isFilteringBySolutionOrComponent) {
+    // Handle system/component filtering
+    if (isFilteringBySystemOrComponent) {
       nodeSel.classed("filter-dim", (d) => {
         if (!selectedNeighborhoodIds) return true; // Dim all if no neighborhood (component case)
-        return !selectedNeighborhoodIds.has(d.id); // Dim if not in the addressed set (solution case)
+        return !selectedNeighborhoodIds.has(d.id); // Dim if not in the addressed set (system case)
       });
 
       linkSel.classed("filter-dim", (l) => {
@@ -253,7 +353,7 @@ async function main() {
   function initEntityFilterUI() {
     if (!entityFilterEl || !entityFilterBodyEl) return;
     if (!entityTree?.length) {
-      entityFilterBodyEl.textContent = "No entities loaded (missing entityTree in data/graph.json). Re-run scripts/build_graph.py.";
+      entityFilterBodyEl.textContent = "No entities loaded (missing entityTree in data/graph.json). Re-run scripts/build_graph_problems.py.";
       return;
     }
     entityFilterBodyEl.innerHTML = "";
@@ -264,7 +364,7 @@ async function main() {
   }
 
   const getSizeMultiplier = (d) => {
-    if (d.id === "README") return 1.5;
+    if (d.id === "Solutions Index") return 1.5;
     const pathLen = d.ancestorPath?.length || 0;
     if (pathLen === 1) return 1.125;
     if (pathLen === 2) return 1.35;
@@ -281,12 +381,12 @@ async function main() {
     const baseSize = roots.includes(d.id) ? 14 : 9;
     const size = baseSize * multiplier;
 
-    if (d.id === "README") {
-      // Diamond shape for README
+    if (d.id === "Solutions Index") {
+      // Diamond shape for the solutions index
       d3.select(this)
         .append("path")
         .attr("d", diamondPath(size))
-        .attr("fill", (node) => node.color)
+        .attr("fill", (node) => "#cccccc")
         .style("stroke", "black")
         .style("stroke-width", 2);
     } else {
@@ -297,17 +397,17 @@ async function main() {
         .attr("fill", (node) => node.color);
     }
 
-    // Add outer circles for each addressing solution
-    if (d.addressingSolutionIds && d.addressingSolutionIds.length > 0) {
+    // Add outer circles for each addressing system
+    if (d.addressingSystemIds && d.addressingSystemIds.length > 0) {
       const addressingRadius = size + 5;
-      d.addressingSolutionIds.forEach((solId, index) => {
-        const solution = solutionById.get(solId);
-        if (solution) {
+      d.addressingSystemIds.forEach((systemId) => {
+        const system = systemById.get(systemId);
+        if (system) {
           d3.select(this)
             .append("circle")
             .attr("r", addressingRadius)
             .attr("fill", "none")
-            .style("stroke", solution.color)
+            .style("stroke", system.color)
             .style("stroke-width", 3);
         }
       });
@@ -320,35 +420,16 @@ async function main() {
     .attr("x", 0)
     .attr("y", (d) => {
       const multiplier = getSizeMultiplier(d);
-      return (roots.includes(d.id) ? 20 : 18) * multiplier;
+      return (roots.includes(d.id) ? 25 : 20) * multiplier;
     })
     .attr("font-weight", (d) => {
       const pathLen = d.ancestorPath?.length || 0;
-      return (pathLen >= 1 && pathLen <= 3) || d.id === "README" ? "bold" : "normal";
+      return (pathLen >= 1 && pathLen <= 3) || d.id === "Solutions Index" ? "bold" : "normal";
     })
     .text((d) => d.title);
 
-  wrapText(label, 105);
+  let labelsWrapped = false;
   nodeSel.append("title").text((d) => d.title);
-
-  const getNodeEl = (e) => e.sourceEvent?.target?.closest?.(".node");
-  const drag = d3.drag()
-    .on("start", (event, d) => {
-      if (!event.active) sim.alphaTarget(0.2).restart();
-      d.fx = d.x;
-      d.fy = d.y;
-      getNodeEl(event)?.classList.add("dragging");
-    })
-    .on("drag", (event, d) => {
-      d.fx = event.x;
-      d.fy = event.y;
-    })
-    .on("end", (event, d) => {
-      if (!event.active) sim.alphaTarget(0);
-      getNodeEl(event)?.classList.remove("dragging");
-    });
-
-  nodeSel.call(drag);
 
   const rootSet = new Set(roots);
   for (const n of nodes) {
@@ -386,8 +467,10 @@ async function main() {
     .alphaDecay(0.045)
     .on("tick", ticked);
 
+  nodeSel.call(createNodeDrag(sim));
+
   // Stop the simulation after 4 seconds to improve performance
-  setTimeout(() => sim.alphaDecay(0.99), 4000);
+  setTimeout(() => sim.alphaDecay(0.125), 4000);
   
   function ticked() {
     const getLineCoords = (d, isStart) => {
@@ -417,61 +500,10 @@ async function main() {
 
   let selectedId = null;
 
-  const navigationHistory = [];
-  let currentHistoryIndex = -1;
-  let isNavigating = false;
-
-  function updateNavigationButtons() {
-    const canGoBack = currentHistoryIndex > 0;
-    const canGoForward = currentHistoryIndex < navigationHistory.length - 1;
-    const hasHistory = navigationHistory.length > 0;
-
-    backButtonEl.disabled = !canGoBack;
-    forwardButtonEl.disabled = !canGoForward;
-
-    if (hasHistory) {
-      navigationControlsEl.classList.add("visible");
-    } else {
-      navigationControlsEl.classList.remove("visible");
-    }
-  }
-
-  function addToHistory(id) {
-    if (isNavigating) return;
-
-    if (currentHistoryIndex < navigationHistory.length - 1) {
-      navigationHistory.splice(currentHistoryIndex + 1);
-    }
-
-    navigationHistory.push(id);
-    currentHistoryIndex = navigationHistory.length - 1;
-    updateNavigationButtons();
-  }
-
-  function navigateBack() {
-    if (currentHistoryIndex > 0) {
-      currentHistoryIndex--;
-      isNavigating = true;
-      selectNode(navigationHistory[currentHistoryIndex], { zoomTo: true });
-      isNavigating = false;
-      updateNavigationButtons();
-    }
-  }
-
-  function navigateForward() {
-    if (currentHistoryIndex < navigationHistory.length - 1) {
-      currentHistoryIndex++;
-      isNavigating = true;
-      selectNode(navigationHistory[currentHistoryIndex], { zoomTo: true });
-      isNavigating = false;
-      updateNavigationButtons();
-    }
-  }
-
   function clearSelection() {
     selectedId = null;
     selectedNeighborhoodIds = null;
-    isFilteringBySolutionOrComponent = false;
+    isFilteringBySystemOrComponent = false;
     nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
     linkSel.classed("active", false).classed("dim", false);
     linkSel.attr("marker-end", "url(#arrow)");
@@ -480,10 +512,6 @@ async function main() {
     parentReferencesEl.classList.remove("visible");
     noteContentEl.innerHTML = "";
     appEl.classList.remove("pane-open");
-
-    navigationHistory.length = 0;
-    currentHistoryIndex = -1;
-    updateNavigationButtons();
 
     updateFilterEffects();
   }
@@ -528,15 +556,15 @@ async function main() {
       nodeSel.classed("selected", false).classed("neighbor", false).classed("dim", false);
       linkSel.classed("active", false).classed("dim", false);
 
-      // Handle filtering for solutions and components
-      const solution = solutionById.get(id);
-      if (solution && solution.addresses) {
-        selectedNeighborhoodIds = new Set(solution.addresses);
-        isFilteringBySolutionOrComponent = true;
-        zoomTo = true; // Will zoom out for solutions
+      // Handle filtering for systems and components
+      const system = systemById.get(id);
+      if (system && system.addresses) {
+        selectedNeighborhoodIds = new Set(system.addresses);
+        isFilteringBySystemOrComponent = true;
+        zoomTo = true; // Will zoom out for systems
       } else {
         selectedNeighborhoodIds = new Set();
-        isFilteringBySolutionOrComponent = true;
+        isFilteringBySystemOrComponent = true;
         zoomTo = false; // Don't zoom for components
       }
     }
@@ -569,8 +597,6 @@ async function main() {
 
     updateFilterEffects();
 
-    addToHistory(id);
-
     if (zoomTo && isGraphNode) {
       const node = nodeById.get(id);
       const rect = graphPane.getBoundingClientRect();
@@ -599,8 +625,8 @@ async function main() {
         .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
     }
 
-    // Zoom out for solutions to show the whole graph
-    if (zoomTo && !isGraphNode && solutionById.has(id)) {
+    // Zoom out for systems to show the whole graph
+    if (zoomTo && !isGraphNode && systemById.has(id)) {
       const rect = graphPane.getBoundingClientRect();
       const k = 0.25;
       const tx = rect.width / 2;
@@ -614,11 +640,8 @@ async function main() {
 
   nodeSel.on("click", (event, d) => {
     event.stopPropagation();
-    selectNode(d.id);
+    window.WorldviewView.navigate("problems", d.id);
   });
-
-  backButtonEl.addEventListener("click", navigateBack);
-  forwardButtonEl.addEventListener("click", navigateForward);
 
   const handleWikilinkClick = (event) => {
     const a = event.target && event.target.closest ? event.target.closest("a.wikilink") : null;
@@ -627,13 +650,18 @@ async function main() {
     event.stopPropagation();
     const targetId = a.getAttribute("data-note-id");
     if (!targetId) return;
-    selectNode(targetId);
+    if (systemById.has(targetId) || componentById.has(targetId)) {
+      window.WorldviewView.navigate("solutions", targetId);
+    } else {
+      window.WorldviewView.navigate("problems", targetId);
+    }
   };
 
   parentReferencesEl.addEventListener("click", handleWikilinkClick);
   noteContentEl.addEventListener("click", handleWikilinkClick);
 
   svg.on("click", () => {
+    window.WorldviewView.clearHistory();
     clearSelection();
   });
 
@@ -655,7 +683,7 @@ async function main() {
       btn.addEventListener("click", () => {
         searchResultsEl.innerHTML = "";
         updateClearButton();
-        selectNode(r.item.id);
+        window.WorldviewView.navigate("problems", r.item.id);
       });
       searchResultsEl.appendChild(btn);
     });
@@ -683,6 +711,22 @@ async function main() {
     updateClearButton();
   });
   updateClearButton();
+
+  window.addEventListener("worldview:navigate", (event) => {
+    if (event.detail.view !== "problems") return;
+    if (!labelsWrapped) {
+      wrapText(label, 105);
+      labelsWrapped = true;
+    }
+    if (event.detail.id) selectNode(event.detail.id);
+    else clearSelection();
+  });
+  const currentNavigation = window.WorldviewView.currentNavigation;
+  if (currentNavigation.view === "problems") {
+    wrapText(label, 105);
+    labelsWrapped = true;
+    if (currentNavigation.id) selectNode(currentNavigation.id);
+  }
 
   window.addEventListener("resize", debounce(() => {
     ({ width, height } = setSvgSize());

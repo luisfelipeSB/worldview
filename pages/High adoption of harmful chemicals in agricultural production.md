@@ -1,6 +1,0 @@
-- Affected entities:
-	- Consumers
-- Influences:
-	- [[High usage of synthetic fertilizers in agricultural production]]
-	- [[High usage of pesticides in agricultural production]]
-	- [[High usage of antibiotics for animal feed in animal farming]]

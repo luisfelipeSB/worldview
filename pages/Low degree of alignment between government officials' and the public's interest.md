@@ -1,9 +1,0 @@
-- Affected entities:
-	- Citizens
-- Affected entities:
-	- Citizens
-- Influences:
-	- [[Low degree of public participation in public governance processes]]
-	- [[Low degree of adherence to campaign promises by government officials]]
-	- [[Low efficacy of public opinion measurement mechanisms]]
-	- [[High susceptibility of government officials to corruption]]

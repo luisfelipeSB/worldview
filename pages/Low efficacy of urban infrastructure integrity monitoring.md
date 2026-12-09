@@ -1,8 +1,0 @@
-- Affected entities:
-	- Residential Buildings
-	- Commercial Buildings
-	- Office Buildings
-	- Public Buildings
-	- Public Spaces
-- Influences:
-	- [[Low efficacy of infrastructure integrity monitoring]]

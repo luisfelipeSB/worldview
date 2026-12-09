@@ -1,5 +1,0 @@
-- Affected entities:
-	- Financial Institutions
-	- Private Enterprises
-- Influences:
-	- [[Low accuracy and quality of economic indicators]]

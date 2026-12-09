@@ -1,4 +1,0 @@
-- Affected entities:
-	- Urban Populations
-- Influences:
-	- [[Low degree of walkability in urban areas]]

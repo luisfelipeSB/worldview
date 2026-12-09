@@ -1,6 +1,0 @@
-- Affected entities:
-	- General Public
-	- Private Enterprises
-- Influences:
-	- [[Low efficacy of mitigation systems for negative externalities of cars]]
-	- [[High rate of traffic collisions in transport networks]]

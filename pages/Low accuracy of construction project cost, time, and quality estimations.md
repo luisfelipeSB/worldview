@@ -1,4 +1,0 @@
-- Affected entities:
-	- Construction Companies
-- Influences:
-	- [[High rate of cost overruns and schedule delays in construction projects]]

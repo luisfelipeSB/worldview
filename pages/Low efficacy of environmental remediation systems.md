@@ -1,4 +1,0 @@
-- Affected entities:
-	- Ecosystems
-- Influences:
-	- [[High environmental impact of resource extraction]]

@@ -1,5 +1,0 @@
-- Affected entities:
-	- Consumers
-- Influences:
-	- [[High cost of staple foods]]
-	- [[High cost of essential medicines and vaccines]]

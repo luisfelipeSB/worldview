@@ -1,0 +1,206 @@
+- All Entities
+- Most Entities
+- Any Entity
+- Demographic Entities
+	- General Population Segments
+		- General Public
+		- Citizens
+		- Non-Citizens
+		- Urban Populations
+		- Rural Populations
+		- Indigenous Peoples
+		- Immigrants
+	- Age Groups
+		- Infants
+		- Children
+		- Adolescents
+		- Young Adults
+		- Adults
+		- Elders
+	- Households
+		- Single-Parent Families
+		- Nuclear Families
+		- Extended Families
+	- Social Classes
+		- The Lower Class
+		- The Lower-Middle Class
+		- The Middle Class
+		- The Middle-Upper Class
+		- The Upper Class
+	- Socially Vulnerable Groups
+		- Minorities
+		- People with Disabilities
+		- People with Chronic Conditions
+		- The Homeless
+		- Refugees
+		- Isolated Communities
+		- Marginalized Communities
+	- Incarcerated Populations
+- Governance Entities
+	- Governance Bodies
+		- The Legislative
+		- The Executive
+			- Executive Ministries
+			- Executive Agencies
+				- Administrative Agencies
+				- Regulatory Agencies
+				- Development Agencies
+				- Independent Bureaus
+		- The Judiciary
+		- Civil Servants
+	- Security Agencies
+		- Police
+		- Armed Forces
+		- Intelligence Agencies
+		- Border Control Agencies
+	- Social Service Institutions
+		- Schools
+		- Universities
+		- Hospitals/Clinics
+		- First Responders
+- Civil Society Entities
+	- Community Organizations
+		- Local Communities
+		- Community Associations
+		- Cooperative Societies
+		- Cultural Organizations
+		- Religious Organizations
+		- Online Communities
+			- Digital Platform Users
+			- Content Creators
+			- Influencers
+	- Non-Governmental Organizations
+		- Humanitarian Organizations
+		- Environmental Organizations
+		- Advocacy Groups
+		- Labor Unions
+- Economic Entities
+	- The Unemployed
+	- Workers
+		- Informal Workers
+		- Freelancers
+		- Outsourced Workers
+		- Entry-Level Workers
+		- The Precariat
+		- The Working Class
+		- The Professional-Managerial Class
+	- Trade Unions
+	- Employers
+	- Private Enterprises
+		- Small-Medium Scale Private Enterprises
+			- Startups
+			- Micro Enterprises
+			- Small and Medium Enterprises
+		- Large Scale Private Enterprises
+			- Large Enterprises
+			- Multinational Enterprises
+			- Monopolies/Oligopolies
+	- Industrial Actors
+		- R&D Labs
+		- Consumers
+		- Producers
+		- Suppliers
+		- Supply Chains
+		- Resource Extraction Companies
+		- Manufacturing Companies
+		- Agribusiness
+		- Food Companies
+		- Pharmaceutical Companies
+		- Industry Associations
+	- Financial Institutions
+		- Banks
+		- Central Banks
+		- Stock Exchanges
+		- Economic Authorities
+		- Fiscal Authorities
+	- Financial Market Participants
+		- Buyers
+		- Sellers
+		- Stockbrokers
+		- Shareholders
+		- Retail Investors
+		- Institutional Investors
+		- Creditors
+		- Lenders
+		- Borrowers
+- Infrastructural Entities
+	- Utility Infrastructure Providers & Systems
+		- Electrical Utility Companies
+		- Electrical Grids
+		- Water Utility Companies
+		- Water Supply Networks
+		- Sewage Networks
+		- Waste Management Companies
+		- Waste Management Systems
+	- Urban Infrastructure Providers & Buildings
+		- Construction Companies
+		- Construction Projects
+		- Residential Buildings
+		- Commercial Buildings
+		- Office Buildings
+		- Civil Construction Companies
+		- Public Buildings
+		- Public Spaces
+	- Transport Infrastructure Providers & Systems
+		- Road Authorities
+		- Road Construction Companies
+		- Road Networks
+		- Road Network Operators
+		- Bus Stations
+		- Rail Authorities
+		- Rail Construction Companies
+		- Rail Networks
+		- Rail Network Operators
+		- Train Stations
+		- Metro Stations
+		- Tram Stations
+		- Automotive Manufacturers
+		- Port Authorities
+		- Ports
+		- Airport Authorities
+		- Airports
+		- Postal Service Providers
+		- Public Transport Companies
+	- ICT Infrastructure Providers & Systems
+		- Internet Service Providers
+		- Telecommunications Networks
+		- Network Operators
+		- Cloud Service Providers
+		- Artificial Intelligence Companies
+		- Data Centers
+		- Cloud Operators
+		- Peer-to-Peer Networks
+		- Peer-to-Peer Node Operators
+		- Digital Platforms
+		- Payment Service Providers
+		- E-Commerce Platforms
+- Healthcare Entities
+	- Healthcare Institutions
+	- Healthcare Facilities
+	- Healthcare Workers
+- Academia
+	- Learners
+		- Students in Primary/Secondary Education
+		- Students in Tertiary Education
+		- Vocational Trainees
+		- Adult Learners
+	- Educators
+	- Education Institutions
+	- Knowledge Institutions
+		- Researchers & Academics
+		- Research Institutes
+		- Public Policy Institutes
+		- Learned Societies
+- Vocations
+	- Entrepreneurs
+	- Farmers
+	- Miners
+	- Loggers
+	- Extraction Industry Workers
+	- Factory Workers
+	- Construction Workers
+	- Couriers
+- Environmental Entities
+	- Ecosystems
+		- Local Fauna
+		- Local Flora

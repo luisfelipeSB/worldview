@@ -1,3 +1,0 @@
-- Affected entities:
-	- Citizens
-	- Private Enterprises

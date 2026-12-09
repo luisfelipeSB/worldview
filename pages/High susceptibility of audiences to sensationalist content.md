@@ -1,4 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[High degree of imbalance between attention economy incentives and social responsibility in content creation]]

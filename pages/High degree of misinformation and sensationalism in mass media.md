@@ -1,4 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[High degree of political polarization]]

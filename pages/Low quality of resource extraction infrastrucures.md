@@ -1,5 +1,0 @@
-- Affected entities:
-	- Resource Extraction Companies
-- Influences:
-	- [[Low efficiency of resource extraction processes]]
-	- [[Low efficacy of mitigation systems for negative externalities of resource extraction processes]]

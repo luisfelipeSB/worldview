@@ -1,4 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[Low continuity and granularity of personal health monitoring]]

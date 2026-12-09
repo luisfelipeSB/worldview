@@ -1,4 +1,0 @@
-- Affected entities:
-	- Urban Populations
-- Influences:
-	- [[Low public trust in law enforcement institutions]]

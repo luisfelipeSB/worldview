@@ -1,4 +1,0 @@
-- Affected entities:
-	- Learners
-- Influences:
-	- [[High degree of occupational stress and burnout among students]]

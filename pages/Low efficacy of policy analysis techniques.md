@@ -1,5 +1,0 @@
-- Affected entities:
-	- The Legislative
-- Influences:
-	- [[Low efficacy of a priori policy impact assessment mechanisms]]
-	- [[Low efficacy of a posteriori policy impact evaluation mechanisms]]

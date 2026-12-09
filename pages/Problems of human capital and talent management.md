@@ -1,4 +1,0 @@
-- [[Low efficacy of upskilling and reskilling programs]]
-- [[Low efficacy of internal worker training programs]]
-- [[Low accessibility to entry-level jobs]]
-- [[Low accuracy of job performance assessment and feedback systems]]

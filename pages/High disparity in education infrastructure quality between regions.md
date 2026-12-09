@@ -1,5 +1,0 @@
-- Affected entities:
-	- Rural Populations
-	- Urban Populations
-- Influences:
-	- [[Low accessibility to digital education resources in remote communities]]

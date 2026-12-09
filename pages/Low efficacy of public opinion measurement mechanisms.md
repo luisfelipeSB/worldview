@@ -1,4 +1,0 @@
-- Affected entities:
-	- Citizens
-- Influences:
-	- [[Low efficacy of problem identification mechanisms]]

@@ -1,4 +1,0 @@
-- Affected entities:
-	- Citizens
-	- Local Communities
-	- Private Enterprises

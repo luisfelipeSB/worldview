@@ -26,7 +26,10 @@ jobs:
           python-version: "3.11"
 
       - name: Build graph.json
-        run: python scripts/build_graph.py --notes-dir pages --exclude site/exclude.json --out site/data/graph.json
+        run: python scripts/build_graph_problems.py
+
+      - name: Build solutions_graph.json
+        run: python scripts/build_graph_solutions.py
 
       - uses: actions/configure-pages@v5
 

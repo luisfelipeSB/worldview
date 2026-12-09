@@ -1,3 +1,0 @@
-- Affected entities:
-	- Producers
-	- Consumers

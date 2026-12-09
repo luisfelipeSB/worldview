@@ -1,4 +1,0 @@
-- Affected entities:
-	- Water Utility Companies
-- Influences:
-	- [[High cost of water for end consumers]]

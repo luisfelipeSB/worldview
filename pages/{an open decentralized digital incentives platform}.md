@@ -1,5 +1,0 @@
-- Details:
-	- Uses [[{an open grid computing platform}]] for Web hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses itself to incentivize contributions to itself.
-	- Any entity in society may post work items for which they will grant rewards upon completion.

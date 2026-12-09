@@ -1,4 +1,0 @@
-- Affected entities:
-	- Citizens
-- Influences:
-	- [[Low public trust in government institutions]]

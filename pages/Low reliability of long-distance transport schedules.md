@@ -1,4 +1,0 @@
-- Affected entities:
-	- Most Entities
-- Influences:
-	- [[Low efficiency of long-distance transport systems]]

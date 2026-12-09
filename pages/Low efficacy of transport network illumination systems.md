@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[High rate of traffic collisions in transport networks]]
-	- [[Low degree of safety for vulnerable road users in urban transport networks]]

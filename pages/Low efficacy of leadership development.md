@@ -1,4 +1,0 @@
-- Affected entities:
-	- Workers
-- Influences:
-	- [[High degree of mismanagement in private enterprises]]

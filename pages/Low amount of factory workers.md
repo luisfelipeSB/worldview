@@ -1,3 +1,0 @@
-- Affected entities:
-	- Manufacturing Companies
-	- Factory Workers

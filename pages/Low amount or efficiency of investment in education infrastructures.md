@@ -1,6 +1,0 @@
-- Affected entities:
-	- Learners
-	- Educators
-- Influences:
-	- [[Low quality of physical education infrastructures]]
-	- [[Low quality of digital education infrastructures]]

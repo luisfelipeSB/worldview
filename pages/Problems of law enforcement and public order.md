@@ -1,8 +1,0 @@
-- [[Low police presence in crime hotspots]]
-- [[Low police presence in no-go zones dominated by criminal organizations]]
-- [[Low efficacy of mitigation mechanisms for police misconduct]]
-- [[Low efficacy of crime prevention programs]]
-- [[Low responsiveness of police to crime reports and alerts]]
-- [[Low degree of community engagement in public security initiatives]]
-- [[High susceptibility of police officers to corruption]]
-- [[Low interagency cooperation in maintaining public order]]

@@ -1,5 +1,0 @@
-- Affected entities:
-	- Healthcare Institutions
-- Influences:
-	- [[High rate of contamination]]
-	- [[High rate of hospital-acquired infections]]

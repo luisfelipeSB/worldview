@@ -1,5 +1,0 @@
-- Affected entities:
-	- Producers
-	- Supply Chains
-- Influences:
-	- [[Low redundancy of suppliers in supply chains]]

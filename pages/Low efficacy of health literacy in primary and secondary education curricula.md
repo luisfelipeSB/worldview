@@ -1,4 +1,0 @@
-- Affected entities:
-	- Students in Primary/Secondary Education
-- Influences:
-	- [[Low degree of health literacy among the general public]]

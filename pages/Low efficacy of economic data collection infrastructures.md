@@ -1,9 +1,0 @@
-- Affected entities:
-	- Financial Institutions
-- Influences:
-	- [[Low accuracy and quality of economic data]]
-	- [[Low accuracy and quality of informal economy data]]
-	- [[Low accuracy and quality of supply and demand data]]
-	- [[Low accuracy and quality of price and inflation data]]
-	- [[Low accuracy and quality of labor market data]]
-	- [[Low accuracy and quality of income and wealth distribution data]]

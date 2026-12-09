@@ -1,5 +1,0 @@
-- Affected entities:
-	- Healthcare Institutions
-	- Healthcare Facilities
-	- Healthcare Workers
-	- General Public

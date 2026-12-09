@@ -1,3 +1,0 @@
-- [[Low degree of combat readiness]]
-- [[Low efficacy of an incident command system]]
-- [[High susceptibility of the public to psychological warfare during national security crises]]

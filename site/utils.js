@@ -6,6 +6,38 @@ function debounce(fn, ms) {
   };
 }
 
+function createNodeDrag(simulation) {
+  const dragDistance = 5;
+  let activeDrags = 0;
+  return d3.drag()
+    .clickDistance(dragDistance)
+    .on("start", function (event, node) {
+      const element = this;
+      const pointer = (e) => e.sourceEvent.changedTouches
+        ? Array.from(e.sourceEvent.changedTouches).find((touch) => touch.identifier === e.identifier)
+        : e.sourceEvent;
+      const start = pointer(event);
+      const startX = start.clientX, startY = start.clientY;
+      let dragging = false;
+      event.on("drag", (e) => {
+        if (!dragging) {
+          const current = pointer(e);
+          if (Math.hypot(current.clientX - startX, current.clientY - startY) <= dragDistance) return;
+          dragging = true;
+          element.classList.add("dragging");
+          if (activeDrags++ === 0) simulation.alphaTarget(0.2).restart();
+        }
+        node.fx = e.x;
+        node.fy = e.y;
+      }).on("end", () => {
+        if (dragging) {
+          element.classList.remove("dragging");
+          if (--activeDrags === 0) simulation.alphaTarget(0);
+        }
+      });
+    });
+}
+
 function wrapText(textSelection, width) {
   textSelection.each(function () {
     const text = d3.select(this);

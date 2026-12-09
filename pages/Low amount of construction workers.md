@@ -1,5 +1,0 @@
-- Affected entities:
-	- Construction Companies
-	- Construction Workers
-- Influences:
-	- [[High degree of reliance on informal construction workers]]

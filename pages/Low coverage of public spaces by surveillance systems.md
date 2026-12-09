@@ -1,5 +1,0 @@
-- Affected entities:
-	- Police
-	- Intelligence Agencies
-- Influences:
-	- [[High rate of street crime]]

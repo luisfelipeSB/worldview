@@ -1,6 +1,0 @@
-- Affected entities:
-	- Research Institutes
-	- Researchers & Academics
-- Influences:
-	- [[High prevalence of fraud in published academic research]]
-	- [[Low degree of alignment between academic research investment and societal needs]]

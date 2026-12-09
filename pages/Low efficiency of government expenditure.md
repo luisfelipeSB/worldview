@@ -1,7 +1,0 @@
-- Affected entities:
-	- Citizens
-	- Local Communities
-	- Private Enterprises
-	- Governance Entities
-- Influences:
-	- my goodness, so many things

@@ -1,3 +1,0 @@
-- Affected entities:
-	- Development Agencies
-- Influences:

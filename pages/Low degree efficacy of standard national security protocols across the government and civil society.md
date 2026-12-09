@@ -1,5 +1,0 @@
-- Affected entities:
-	- Governance Entities
-	- Civil Society Entities
-- Influences:
-	- [[Low public trust in government institutions]]

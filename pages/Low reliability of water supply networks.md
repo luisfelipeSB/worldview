@@ -1,5 +1,0 @@
-- Affected entities:
-	- Water Utility Companies
-- Influences:
-	- [[High rate of water supply outages]]
-	- [[High cost of water for end consumers]]

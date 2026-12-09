@@ -1,3 +1,0 @@
-- [[High concentration of risk in centralized financial institutions]]
-- [[High degree of economic insecurity in households]]
-- [[The occurrence of use of low-information or misleading aggregate economic indicators in economic public discourse and policy-making]]

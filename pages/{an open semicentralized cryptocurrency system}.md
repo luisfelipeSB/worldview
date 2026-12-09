@@ -1,6 +1,0 @@
-- Details:
-	- Uses [[{an open grid computing platform}]] for Internet hosting.
-	- Uses [[{an open decentralized digital identity system}]] and [[{an open digital authorization system}]] for access control.
-	- Uses [[{an open decentralized digital incentives platform}]] for incentivizing contributions to this system.
-	- Transactions are anonymized before being recorded on a blockchain, but regulatory authorities may deanonymize transactions for investigative purposes, with any investigative action being recorded on the blockchain.
-	- Public budgeting transactions are not anonymized.

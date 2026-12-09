@@ -1,5 +1,0 @@
-- [[Low degree of simultaneous scalability, security, and decentralization in peer-to-peer networks]]
-- [[Low degree of accountability or High degree of legal ambiguity of peer-to-peer node operators]]
-- [[Low degree or efficacy of content moderation in peer-to-peer digital platforms]]
-- [[Low interoperability across peer-to-peer digital platforms]]
-- [[Low degree of persistence of content in peer-to-peer digital platforms]]

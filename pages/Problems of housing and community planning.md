@@ -1,5 +1,0 @@
-- [[Low availability of adequate housing]]
-- [[Low availability of temporary shelters]]
-- [[Low quality and diversity of housing]]
-- [[Low availability of community engagement infrastructures]]
-- [[Low degree of incentive for community engagement]]

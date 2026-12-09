@@ -1,8 +1,0 @@
-- Affected entities:
-	- Private Enterprises
-	- Governance Entities
-	- Regulatory Agencies
-- Influences:
-	- [[Low degree of cyber resilience]]
-	- [[High rate of Internet service outages]]
-	- [[Low efficacy of mobilization protocols during national security crises]]

@@ -1,4 +1,0 @@
-- [[Low efficacy of physical security controls for fog and edge nodes]]
-- [[High degree of fragmentation in fog and edge hardware and software standards]]
-- [[Low efficacy of dynamic resource orchestration across heterogeneous fog and edge nodes]]
-- [[High risk of data privacy leakage in multi-tenant fog and edge nodes]]

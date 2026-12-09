@@ -1,5 +1,0 @@
-- Affected entities:
-	- Entrepreneurs
-	- Small-Medium Scale Private Enterprises
-- Influences:
-	- [[Low rate of business incorporation]]

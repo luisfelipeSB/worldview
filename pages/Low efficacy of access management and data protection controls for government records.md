@@ -1,7 +1,0 @@
-- Affected entities:
-	- Administrative Agencies
-	- Regulatory Agencies
-- Influences:
-	- [[High vulnerability of governmental records management systems to cyberattacks]]
-	- [[High rate of unauthorized disclosure of governmental records]]
-	- [[High rate of unauthorized manipulation of governmental records]]

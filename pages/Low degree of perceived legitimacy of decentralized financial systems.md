@@ -1,7 +1,0 @@
-- Affected entities:
-	- Citizens (crypto account owners)
-	- Private Enterprises (crypto account owners)
-	- Civil Society Entities (crypto account owners)
-- Influences:
-	- [[Low degree of acceptability of crypto assets as payment for goods and services]]
-	- [[High degree of legal ambiguity of activities in decentralized markets]]

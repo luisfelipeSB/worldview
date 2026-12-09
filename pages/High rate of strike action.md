@@ -1,3 +1,0 @@
-- Affected entities:
-	- Trade Unions
-	- Private Enterprises

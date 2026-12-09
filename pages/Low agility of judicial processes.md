@@ -1,5 +1,0 @@
-- Affected entities:
-	- The Judiciary
-	- Citizens
-- Influences:
-	- [[High average duration of legal cases]]

@@ -1,7 +1,0 @@
-- [[High degree of fiscal noncompliance in informal markets]]
-- [[Low adherence to health, safety, and quality standards and regulations in informal markets]]
-- [[The occurrence of unfair competition between corporations and unincorporated entities]]
-- [[Low degree of labor rights protection for informal workers]]
-- [[High circulation of counterfeit and pirated goods]]
-- [[Low traceability of goods and services in informal supply chains]]
-- [[High degree of regulatory arbitrage between formal and informal markets]]

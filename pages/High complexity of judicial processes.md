@@ -1,3 +1,0 @@
-- Affected entity:
-	- The Judiciary
-	- Citizens

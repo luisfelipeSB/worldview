@@ -1,5 +1,0 @@
-- Influences:
-	- [[Low efficiency of construction processes]]
-	- [[Low efficacy of mitigation systems for negative externalities of construction processes]]
-	- [[Low scalability and adaptability of construction processes to changing demands]]
-	- [[Low durability of construction materials]]

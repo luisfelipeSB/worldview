@@ -1,7 +1,0 @@
-- Affected entities:
-	- Urban Populations
-- Influences:
-	- [[Low efficiency and flexibility of waste collection routes]]
-	- [[Low efficiency of emergency service routing]]
-	- [[Low efficiency of freight transport routing]]
-	- [[Low efficiency of courier service routing]]

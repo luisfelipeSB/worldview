@@ -1,5 +1,0 @@
-- Affected entities:
-	- Healthcare Institutions
-	- Healthcare Workers
-- Influences:
-	- [[High degree of occupational stress, burnout, and turnover among healthcare proffessionals]]

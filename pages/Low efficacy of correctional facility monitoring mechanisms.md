@@ -1,5 +1,0 @@
-- Affected entities:
-	- Incarcerated Populations
-- Influences:
-	- [[High rate of violence within correctional facilities]]
-	- [[High rate of escape of correctional facilities]]

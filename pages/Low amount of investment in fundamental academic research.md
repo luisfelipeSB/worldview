@@ -1,4 +1,0 @@
-- Affected entities:
-	- Research Institutes
-- Influences:
-	- [[Low amount of academic research and development activities]]

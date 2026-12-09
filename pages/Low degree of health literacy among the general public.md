@@ -1,5 +1,0 @@
-- Affected entities:
-	- General Public
-- Influences:
-	- [[Low adherence to preventive health guidelines]]
-	- [[Low adherence to vaccination and immunization programs]]

@@ -1,4 +1,0 @@
-- Affected entities:
-	- Online Communities
-- Influences:
-	- [[Low interoperability between digital platforms]]

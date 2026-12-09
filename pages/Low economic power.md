@@ -1,4 +1,0 @@
-- Affected entities:
-	- All Entities
-- Influences:
-	- [[Low disposable income and purchasing power]]

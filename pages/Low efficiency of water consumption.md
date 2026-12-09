@@ -1,8 +1,0 @@
-- Affected entities:
-	- General Public
-	- Private Enterprises
-	- Water Utility Companies
-- Influences:
-	- [[High water consumption by manufacturing processes]]
-	- [[High water consumption by industrial agriculture]]
-	- [[High water consumption by communities]]

@@ -1,4 +1,0 @@
-- Affected entities:
-	- Workers
-- Influences:
-	- [[Low degree of employee engagement]]
