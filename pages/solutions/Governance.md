@@ -2,11 +2,8 @@
 
 ## Legislative Systems
 
-Description: TODO
 
 ### {a public discourse platform}
-
-Overview: TODO
 
 Details:
 - Uses [[Core IT Systems]].
@@ -25,8 +22,6 @@ Fitness:
 - Efficiency: High
 
 ### {an open decentralized legislative platform}
-
-Overview: TODO
 
 Details:
 - Uses [[Core IT Systems]].
@@ -58,11 +53,8 @@ Fitness:
 
 ## Executive Systems
 
-Description: TODO
 
 ### {an open executive platform}
-
-Overview: TODO
 
 Details:
 - Uses [[Core IT Systems]].
@@ -86,8 +78,6 @@ Fitness:
 - Efficiency: High
 
 ### {a hierarchy of ministries with clear separation of duties}
-
-Overview: TODO
 
 Details
 - Ministry of the Economy
@@ -187,11 +177,8 @@ Fitness:
 
 ## Judiciary Systems
 
-Description: TODO
 
 ### {an decentralized judiciary platform}
-
-Overview: TODO
 
 Details:
 - Uses [[Core IT Systems]].
@@ -217,7 +204,6 @@ Fitness:
 	
 ## Records Management Systems
 
-Description: TODO
 
 ### {a unified records management platform}
 
@@ -252,3 +238,4 @@ Fitness:
 
 
 ## Public Security Systems
+

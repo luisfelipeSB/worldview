@@ -2,7 +2,6 @@
 
 ## Energy Infrastructure Systems
 
-Description: TODO
 
 ### {a program for highly distributed electrical utility infrastructure development}
 
@@ -34,7 +33,6 @@ Fitness:
 	
 ## Water Infrastructure Systems
 
-Description: TODO
 
 ### {a program for highly distributed water utility infrastructure development}
 
@@ -68,7 +66,6 @@ Fitness:
 
 ## Waste Management Systems
 
-Description: TODO
 
 ### {a program for highly distributed waste management infrastructure development}
 
@@ -100,7 +97,6 @@ Fitness:
 
 ## Transport Systems
 
-Description:
 
 ### {a dynamic ride-sharing public transport platform integrated with a smart road network}
 
@@ -139,7 +135,6 @@ Fitness:
 
 ## Urban Development Systems
 
-Description: TODO
 
 ### {a spatial planning platform}
 

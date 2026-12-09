@@ -2,7 +2,6 @@
 
 ## Economic Systems
 
-Description: TODO
 
 ### {an open semicentralized cryptocurrency system}
 

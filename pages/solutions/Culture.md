@@ -2,7 +2,6 @@
 
 ## Social Media
 
-Description: TODO
 
 ### {an open decentralized social media platform}
 
@@ -31,11 +30,8 @@ Fitness:
 
 ## Civic Engagement Systems
 
-Description: TODO
 
 ### {a community engagement platform}
-
-Overview: TODO
 
 Details:
 - Uses [[Core IT Systems]].
@@ -59,6 +55,3 @@ Fitness:
 - Scalability:
 - Incorruptibility:
 - Efficiency:
-
-<!-- some solution for tourism problems? -->
-<!-- some solution for bad society habits like gambling? -->

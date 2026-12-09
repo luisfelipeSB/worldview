@@ -2,7 +2,7 @@
 
 ## The short version
 
-This website introduces a novel graph-based approach to expressing [political arguments](https://en.wikipedia.org/wiki/Political_argument), and applies this approach to convey a vision of a possible organization of society based on principles of decentralization and transparency. The reader is invited to explore both the mechanism and the concepts detailed through it, and will hopefully be convinced, by the end of their experience, that we should rebuild the foundations of society for the modern age, taking full advantage of the technologies we now have available.
+This website introduces a graph-based approach to expressing [political arguments](https://en.wikipedia.org/wiki/Political_argument), and applies this approach to convey a vision of a possible organization of society based on principles of decentralization and transparency. The reader is invited to explore both the mechanism and the concepts detailed through it, and will hopefully be convinced, by the end of their experience, that we should rebuild the foundations of society for the modern age, taking full advantage of the technologies we now have available.
 
 ## The long version
 

@@ -2,7 +2,6 @@
 
 ## Education Systems
 
-Description: TODO
 
 ### {an open education platform}
 
@@ -34,3 +33,4 @@ Fitness:
 - Efficiency: High
 
 ## Healthcare Systems
+

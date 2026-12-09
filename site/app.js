@@ -386,7 +386,7 @@ async function main() {
       d3.select(this)
         .append("path")
         .attr("d", diamondPath(size))
-        .attr("fill", (node) => node.color)
+        .attr("fill", (node) => "#cccccc")
         .style("stroke", "black")
         .style("stroke-width", 2);
     } else {
@@ -420,7 +420,7 @@ async function main() {
     .attr("x", 0)
     .attr("y", (d) => {
       const multiplier = getSizeMultiplier(d);
-      return (roots.includes(d.id) ? 20 : 18) * multiplier;
+      return (roots.includes(d.id) ? 25 : 20) * multiplier;
     })
     .attr("font-weight", (d) => {
       const pathLen = d.ancestorPath?.length || 0;

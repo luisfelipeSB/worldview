@@ -2,7 +2,6 @@
 
 ## Core IT Systems
 
-Description: TODO
 
 ### {an open grid computing platform}
 
@@ -56,8 +55,6 @@ Fitness:
 - Efficiency: High	
 
 ### {a digital incentives platform}
-
-Overview: TODO
 
 Details:
 - Uses [[{an open grid computing platform}]] for Web hosting.
