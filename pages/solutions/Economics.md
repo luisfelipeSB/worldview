@@ -2,15 +2,12 @@
 
 ## Economic Systems
 
-
 ### {an open semicentralized cryptocurrency system}
 
 Overview: A nationally adopted open semicentralized cryptocurrency system that leverages the benefits of centralized and decentralized financial systems while avoiding their drawbacks.
 
 Details:
-- Uses [[{an open grid computing platform}]] for Internet hosting.
-- Uses [[{an open decentralized digital identity and access management system}]] for access control.
-- Uses [[{a digital incentives platform}]] for incentivizing contributions to this system.
+- Uses [[Core IT Systems]].
 - Transactions are anonymized before being recorded on a blockchain, but regulatory authorities may deanonymize transactions for investigative purposes, with any investigative action being recorded on the blockchain.
 - Public budgeting transactions are not anonymized.
 

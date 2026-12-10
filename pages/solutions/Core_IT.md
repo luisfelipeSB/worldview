@@ -2,7 +2,6 @@
 
 ## Core IT Systems
 
-
 ### {an open grid computing platform}
 
 Overview: An open grid computing platform for digital public infrastructure.
@@ -33,7 +32,7 @@ Fitness:
 
 ### {an open decentralized digital identity and access management system}
 
-Overview: An authentication and authorization ecosystem based on open standards.
+Overview: An authentication and an authorization system based on open standards.
 
 Details:
 - Uses [[{an open grid computing platform}]] for Internet hosting.

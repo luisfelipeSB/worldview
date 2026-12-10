@@ -2,7 +2,6 @@
 
 ## Social Media
 
-
 ### {an open decentralized social media platform}
 
 Overview: A social media platform that adopts an open governance model.
@@ -29,7 +28,6 @@ Fitness:
 - Efficiency:
 
 ## Civic Engagement Systems
-
 
 ### {a community engagement platform}
 

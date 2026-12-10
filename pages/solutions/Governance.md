@@ -2,7 +2,6 @@
 
 ## Legislative Systems
 
-
 ### {a public discourse platform}
 
 Details:
@@ -52,7 +51,6 @@ Fitness:
 - Efficiency: High
 
 ## Executive Systems
-
 
 ### {an open executive platform}
 
@@ -177,7 +175,6 @@ Fitness:
 
 ## Judiciary Systems
 
-
 ### {an decentralized judiciary platform}
 
 Details:
@@ -203,7 +200,6 @@ Fitness:
 - Efficiency: High
 	
 ## Records Management Systems
-
 
 ### {a unified records management platform}
 
@@ -236,6 +232,8 @@ Fitness:
 
 ## National Defense Systems
 
+Work in progress. Check back soon or contribute!
 
 ## Public Security Systems
 
+Work in progress. Check back soon or contribute!

@@ -2,7 +2,6 @@
 
 ## Energy Infrastructure Systems
 
-
 ### {a program for highly distributed electrical utility infrastructure development}
 
 Overview: A model for electrical utility development focused on highly distributed infrastructures.
@@ -32,7 +31,6 @@ Fitness:
 - Efficiency: Medium
 	
 ## Water Infrastructure Systems
-
 
 ### {a program for highly distributed water utility infrastructure development}
 
@@ -66,7 +64,6 @@ Fitness:
 
 ## Waste Management Systems
 
-
 ### {a program for highly distributed waste management infrastructure development}
 
 Overview: A model for waste management focused on highly distributed infrastructures.
@@ -96,7 +93,6 @@ Fitness:
 - Efficiency: Medium
 
 ## Transport Systems
-
 
 ### {a dynamic ride-sharing public transport platform integrated with a smart road network}
 
@@ -135,15 +131,12 @@ Fitness:
 
 ## Urban Development Systems
 
-
 ### {a spatial planning platform}
 
 Overview: An urban development approach based on a spatial planning platform that seeks to balance several quality of life metrics.
 
 Details:
-- Uses [[{an open grid computing platform}]] for Web hosting.
-- Uses [[{an open decentralized digital identity and access management system}]] for access control.
-- Uses [[{a digital incentives platform}]] for incentivizing contributions to this platform.
+- Uses [[Core IT Systems]].
 - The government uses this platform for spatial planning, including the design of new settlements, and to expand or reorganize existing urban areas.
 - Uses artificial intelligence systems to obtain context and enable iterative development.
 - Mechanisms of this platform analyze an existing rural or urban area, and propose spatial planning arrangements to satisfy geography and habitation requirements while balancing several quality of life metrics, such as:

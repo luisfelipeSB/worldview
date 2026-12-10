@@ -2,7 +2,6 @@
 
 ## Education Systems
 
-
 ### {an open education platform}
 
 Overview: An education system based on an open decentralized digital platform that provides learners and educators with extensive flexibility without compromising education quality.
@@ -34,3 +33,4 @@ Fitness:
 
 ## Healthcare Systems
 
+Work in progress. Check back soon or contribute!
